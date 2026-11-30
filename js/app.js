@@ -9,20 +9,48 @@
     var saved = localStorage.getItem('wt-theme');
     if (saved) root.dataset.theme = saved;
   } catch (e) {}
+  function setTheme(t) {
+    root.dataset.theme = t;
+    try { localStorage.setItem('wt-theme', t); } catch (err) {}
+    syncTog();
+  }
   function syncTog() {
     var d = root.dataset.theme === 'dark';
-    document.querySelectorAll('.tog').forEach(function (b) {
-      b.textContent = d ? '☀' : '☾';
-      b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
-    });
+    document.querySelectorAll('.tog').forEach(function (b) { b.setAttribute('aria-checked', d); });
   }
   syncTog();
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('.tog');
-    if (!t) return;
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('wt-theme', root.dataset.theme); } catch (err) {}
-    syncTog();
+
+  /* switch: tap toggles; drag/swipe the knob and it snaps to the nearer side */
+  document.querySelectorAll('.tog').forEach(function (t) {
+    var sx = null, base = 0, x = 0, moved = false, travel = 30;
+    t.addEventListener('pointerdown', function (e) {
+      sx = e.clientX; moved = false;
+      base = root.dataset.theme === 'dark' ? travel : 0; x = base;
+      t.setPointerCapture(e.pointerId);
+    });
+    t.addEventListener('pointermove', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) < 4) return;
+      moved = true; t.classList.add('dragging');
+      x = Math.max(0, Math.min(travel, base + dx));
+      t.style.setProperty('--drag', x + 'px');
+    });
+    function end() {
+      if (sx === null) return;
+      sx = null; t.classList.remove('dragging');
+      if (moved) setTheme(x > travel / 2 ? 'dark' : 'light');
+    }
+    t.addEventListener('pointerup', end);
+    t.addEventListener('pointercancel', end);
+    t.addEventListener('click', function () {
+      if (moved) { moved = false; return; }   /* the drag already decided */
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); setTheme('dark'); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setTheme('light'); }
+    });
   });
 
   /* ── mobile nav ────────────────────────────────────────── */

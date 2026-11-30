@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground — Wenyi Tsai</title>
+<title>Play — Wenyi Tsai</title>
 <meta name="description" content="Posters, photography, motion and everything that isn't a case study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,108 +28,246 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
   <div class="nlinks">
     <a href="index.html#work">Work</a>
     <a href="index.html#about">About</a>
-    <a href="playground.html">Playground</a>
-    <a href="mailto:wenyitsai6@gmail.com" class="cta">Contact me</a>
-    <button class="tog" aria-label="Toggle dark mode">&#9790;</button>
+    <a href="playground.html">Play</a>
+    <button class="tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="tog-ico tog-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="tog-ico tog-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span>
+      <span class="tog-knob"><span class="k-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="k-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span></span>
+    </button>
   </div>
 </nav>
 
-<div class="cs-hero">
-  <div class="wrap">
-    <span class="label">Playground</span>
-    <h1>Everything that isn't a case study.</h1>
-    <p class="lede">The things I make when there's no research question attached — posters, film
-      photos, edits, doodles at 1am. It's where the taste comes from. Drag them around.</p>
+<div class="cs-hero pg-hero">
+  <div class="wrap wide">
+    <span class="label">Play</span>
+    <h1>A collection of my art experiments</h1>
+    <p class="lede">Side projects, club work and class briefs: where I play with type, color and
+      illustration with no research question attached. Most of it comes from SASE at UW, where I was
+      Media Director, then Creative Director, designing everything from officer intros to event
+      posters. It's how I keep my creativity going beyond product work.</p>
   </div>
 </div>
 
-<div class="wrap">
-  <section style="padding-top:36px">
-    <div class="board" id="board"></div>
-    <div class="gv" id="gv">
-      <div class="sec-head"><h2 id="gvTitle">—</h2>
-        <button class="btn ghost" id="gvClose">← All shelves</button></div>
-      <div class="masonry" id="gvGrid"></div>
+<section class="pg">
+    <div class="desk" id="desk">
+      <span class="desk-glow g1" aria-hidden="true"></span>
+      <span class="desk-glow g2" aria-hidden="true"></span>
+      <span class="desk-glow g3" aria-hidden="true"></span>
+      <button class="desk-tidy" id="deskTidy" type="button">Tidy up</button>
     </div>
-  </section>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-panel">
+    <div class="lb-head">
+      <div><h2 id="lbTitle"></h2><span id="lbMeta"></span></div>
+      <button class="lb-x" id="lbX" aria-label="Close">&times;</button>
+    </div>
+    <div class="lb-grid" id="lbGrid"></div>
+  </div>
 </div>
 
 <script>
-/* Add work here — see portfolio-content-spec.md §7b for the schema.
-   items: {type:'image',src,alt} | {type:'video',src,poster} | {type:'note',text} */
-var SHELVES = [
-  { id:'posters', title:'Posters & Social', emoji:'🎨', x:3,  y:2,  rot:-4, items:[] },
-  { id:'photo',   title:'Photography',      emoji:'📷', x:29, y:22, rot:3,  items:[] },
-  { id:'motion',  title:'Motion & Edits',   emoji:'🎞️', x:55, y:1,  rot:-2, items:[] },
-  { id:'sketch',  title:'Sketches',         emoji:'✏️', x:14, y:52, rot:5,  items:[] },
-  { id:'life',    title:'The Collage',      emoji:'🌱', x:47, y:48, rot:-6, items:[] }
+/* ── Add work here ─────────────────────────────────────────────
+   Each entry is one print on the desk. Its preview plays through every slide on its own;
+   clicking (without dragging) opens every piece at once. Web copies live in img/playground/
+   (made from the Artwork folder: 1080px wide, never cropped).
+   at: where it sits on the desk — x in % of desk width, y in px, r = tilt in degrees
+   slide: {src, w, h, title?} */
+var P = 'img/playground/';
+function seq(dir, n){ var a=[]; for(var i=1;i<=n;i++)
+  a.push({src:P+dir+'/'+(i<10?'0':'')+i+'.webp', w:1080, h:1350}); return a; }
+function poster(file, title, h){ return {src:P+'posters/'+file, w:1080, h:h, title:title}; }
+
+var WORK = [
+  /* Board 25-26 cover + Wenyi's card, Core 24-25 cover, General Officers cover, Wenyi's Core intro */
+  {id:'officers', title:'SASE Officer Intros', meta:'Club projects · 2024–2026', tape:'leaf',
+   at:{x:5, y:90, r:-4}, slides:seq('officers',5)},
+  {id:'posters', title:'SASE Event Posters', meta:'Club projects · 2024–2026', tape:'lime',
+   at:{x:38, y:50, r:-2.5}, slides:[
+    poster('ice-skate.webp', 'Ice Skate with SASE', 1397),
+    poster('makers-fair-smiski.webp', "Maker's Fair", 1440),
+    poster('industry-networking-night.webp', 'Industry Networking Night', 1397),
+    poster('sase-17th-birthday.webp', 'SASE turns 17', 1080),
+    poster('pots-and-paints.webp', 'Pots & Paints · Spring General Meeting', 1350),
+    poster('labubu-fundraiser.webp', 'Labubu Fundraiser', 1350),
+    poster('fall-general-meeting.webp', 'Fall General Meeting', 1080),
+    poster('professional-headshots.jpg', 'Free Professional Headshots', 1303),
+    poster('makers-fair-miffy-ticket.webp', 'Makers Fair', 1397),
+    poster('winter-general-meeting.webp', 'Winter General Meeting', 1080),
+    poster('officer-application.webp', 'General Officer Application', 1080),
+    poster('red-square-collectibles.webp', 'Collectibles & Free Cookies', 1080),
+    poster('makers-fair-miffy-keychains.webp', 'Miffy in STEM', 1350),
+    poster('stickers-and-totes.webp', 'Stickers & Tote Bags', 1080)
+  ]},
+  /* frames cropped from the case-study slides, told in order: identity → print → wayfinding → on site */
+  {id:'love', title:'Love Festival', meta:'Event branding & wayfinding · Class project · Fall 2024', tape:'leaf',
+   at:{x:70, y:150, r:5}, slides:[
+    {src:P+'love-festival/01.webp', w:1080, h:1350, title:'The wordmark'},
+    {src:P+'love-festival/02.webp', w:1080, h:1350, title:'Wordmark system: B&W, color and variations'},
+    {src:P+'love-festival/03.webp', w:1080, h:1350, title:'Poster iterations'},
+    {src:P+'love-festival/04.webp', w:1080, h:1350, title:'Final poster'},
+    {src:P+'love-festival/05.webp', w:1080, h:1350, title:'Festival map'},
+    {src:P+'love-festival/06.webp', w:1080, h:1350, title:'Freestanding sign · 3 × 7 ft'},
+    {src:P+'love-festival/07.webp', w:1080, h:1350, title:'The sign on campus, to scale'}
+  ]}
+];
+/* little things on the desk — draggable, purely decorative */
+var STICKERS = [
+  {id:'dumpling', html:'<img src="'+P+'stickers/dumpling.webp" alt="" draggable="false">',
+   cls:'stk', at:{x:37, y:740, r:14}},
+  {id:'logo', html:'<img src="img/wt-logo.png" alt="" draggable="false">',
+   cls:'stk logo', at:{x:88, y:24, r:-12}},
+  {id:'dumpling2', html:'<img src="'+P+'stickers/dumpling.webp" alt="" draggable="false">',
+   cls:'stk small', at:{x:8, y:720, r:-24}}
 ];
 
 (function(){
-  var board=document.getElementById('board'), gv=document.getElementById('gv'),
-      grid=document.getElementById('gvGrid'), title=document.getElementById('gvTitle'),
-      cur=document.getElementById('cur'), H=[300,210,380,250,330,190];
+  var DUR=1600, still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      flat=function(){ return matchMedia('(max-width:860px)').matches; },
+      desk=document.getElementById('desk'), cur=document.getElementById('cur'),
+      players=[], items=[], top=10, KEY='wt-play-desk-4', saved={};
+  try { saved=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e) {}
 
-  SHELVES.forEach(function(s){
-    var el=document.createElement('div');
-    el.className='shelf'; el.tabIndex=0; el.setAttribute('role','button');
-    el.style.left=s.x+'%'; el.style.top=s.y+'%'; el.style.transform='rotate('+s.rot+'deg)';
-    el.innerHTML='<div class="th">'+s.emoji+'</div><h3>'+s.title+'</h3>'+
-      '<div class="cnt">'+(s.items.length?s.items.length+' pieces':'Empty — add yours')+'</div>';
-    el.addEventListener('click',function(){ if(!el.dataset.moved) open(s); });
-    el.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(s); }});
-    drag(el); board.appendChild(el);
+  /* ── prints ── */
+  WORK.forEach(function(g, gi){
+    var tall=g.slides.reduce(function(m,s){ return s.h/s.w>m.h/m.w?s:m; });
+    var el=document.createElement('button'); el.type='button'; el.className='print';
+    el.setAttribute('aria-label',g.title+', '+g.meta+'. '+g.slides.length+' pieces, opens a gallery');
+    el.innerHTML='<span class="tape t-'+g.tape+'" aria-hidden="true"></span>'+
+      '<span class="print-photo" style="aspect-ratio:'+tall.w+'/'+tall.h+'">'+
+      '<img class="on" alt="" decoding="async" draggable="false"><img alt="" decoding="async" draggable="false">'+
+      '<span class="print-count">1 / '+g.slides.length+'</span></span>'+
+      '<span class="print-cap"><b>'+g.title+'</b><span>'+g.meta+'</span></span>';
+    desk.appendChild(el);
+
+    var imgs=el.querySelectorAll('img'), badge=el.querySelector('.print-count'),
+        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el};
+    imgs[0].src=g.slides[0].src;
+    function go(n){
+      var s=g.slides[n], pre=new Image();
+      pre.onload=function(){
+        var next=imgs[1-p.cur]; next.src=s.src;
+        next.classList.add('on'); imgs[p.cur].classList.remove('on');
+        p.cur=1-p.cur; p.i=n; badge.textContent=(n+1)+' / '+g.slides.length;
+      };
+      pre.src=s.src;
+    }
+    p.start=function(){ if(still||p.timer) return;
+      p.timer=setInterval(function(){ go((p.i+1)%g.slides.length); },DUR); };
+    p.stop=function(){ clearInterval(p.timer); p.timer=null; };
+    players.push(p);
+    items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }});
   });
 
-  function open(s){
-    title.textContent=s.title; grid.innerHTML='';
-    if(!s.items.length){
-      H.forEach(function(h,i){
-        var d=document.createElement('div'); d.className='slot'; d.style.height=h+'px';
-        d.innerHTML='<div><em>Slot '+String(i+1).padStart(2,'0')+'</em>'+
-                    '<span class="label">'+s.title+'</span></div>';
-        grid.appendChild(d);
-      });
-    } else {
-      s.items.forEach(function(it){
-        var d=document.createElement('div'); d.className='slot';
-        if(it.type==='note'){ d.style.padding='26px';
-          d.innerHTML='<p style="margin:0;font-size:.95rem">'+it.text+'</p>'; }
-        else { d.style.cssText='padding:0;border-style:solid;overflow:hidden';
-          d.innerHTML = it.type==='video'
-            ? '<video src="'+it.src+'" poster="'+(it.poster||'')+'" muted loop playsinline autoplay style="width:100%;display:block"></video>'
-            : '<img src="'+it.src+'" alt="'+(it.alt||'')+'" style="width:100%;display:block" loading="lazy">'; }
-        grid.appendChild(d);
-      });
-    }
-    board.classList.add('off'); gv.classList.add('on');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  document.getElementById('gvClose').onclick=function(){
-    gv.classList.remove('on'); board.classList.remove('off'); };
+  /* ── stickers ── */
+  STICKERS.forEach(function(s){
+    var el=document.createElement('div'); el.className='desk-item '+s.cls;
+    el.setAttribute('aria-hidden','true'); el.innerHTML=s.html;
+    desk.appendChild(el); items.push({el:el, id:s.id, at:s.at});
+  });
 
-  function drag(el){
-    var sx,sy,ox,oy,on=false;
-    el.addEventListener('pointerdown',function(e){
-      if(matchMedia('(max-width:860px)').matches) return;
-      on=true; delete el.dataset.moved; el.setPointerCapture(e.pointerId);
-      el.classList.add('drag'); if(cur) cur.classList.add('grabbing');
-      sx=e.clientX; sy=e.clientY;
-      var r=el.getBoundingClientRect(), p=board.getBoundingClientRect();
-      ox=r.left-p.left; oy=r.top-p.top;
-    });
-    el.addEventListener('pointermove',function(e){
-      if(!on) return;
-      var dx=e.clientX-sx, dy=e.clientY-sy;
-      if(Math.abs(dx)>4||Math.abs(dy)>4) el.dataset.moved='1';
-      el.style.left=(ox+dx)+'px'; el.style.top=(oy+dy)+'px';
-    });
-    function end(){ if(!on) return; on=false; el.classList.remove('drag');
-      if(cur) cur.classList.remove('grabbing');
-      setTimeout(function(){ delete el.dataset.moved; },60); }
-    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  /* ── placement ── */
+  function place(it, x, y, r){
+    it.x=x; it.y=y; it.r=r;
+    it.el.style.left=x+'%'; it.el.style.top=y+'px'; it.el.style.setProperty('--r', r+'deg');
   }
+  function layout(fresh){
+    items.forEach(function(it){
+      var s=!fresh&&saved[it.id];
+      place(it, s?s.x:it.at.x, s?s.y:it.at.y, s?s.r:it.at.r);
+      it.el.style.zIndex=s&&s.z?s.z:'';
+      if(s&&s.z>top) top=s.z;
+    });
+  }
+  function save(){
+    var o={}; items.forEach(function(it){ o[it.id]={x:it.x, y:it.y, r:it.r, z:+it.el.style.zIndex||0}; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {}
+  }
+  layout(false);
+  document.getElementById('deskTidy').onclick=function(){
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    saved={}; top=10; desk.classList.add('tidying');
+    layout(true); setTimeout(function(){ desk.classList.remove('tidying'); },700);
+  };
+
+  /* ── drag: pick up, tilt with the motion, settle where dropped ── */
+  items.forEach(function(it){
+    var sx, sy, ox, oy, lx, moving=false, down=false, W, H;
+    it.el.addEventListener('pointerdown', function(e){
+      if(flat()||e.button>0) return;
+      down=true; moving=false; sx=lx=e.clientX; sy=e.clientY;
+      var d=desk.getBoundingClientRect(), r=it.el.getBoundingClientRect();
+      W=d.width; H=d.height;
+      ox=it.el.offsetLeft; oy=it.el.offsetTop;
+      it.el.setPointerCapture(e.pointerId);
+    });
+    it.el.addEventListener('pointermove', function(e){
+      if(!down) return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(!moving){ if(Math.abs(dx)<5&&Math.abs(dy)<5) return;
+        moving=true; it.el.classList.add('lifted'); it.el.style.zIndex=++top;
+        if(cur) cur.classList.add('grabbing'); }
+      var nx=Math.max(-40, Math.min(W-it.el.offsetWidth+40, ox+dx)),
+          ny=Math.max(-20, Math.min(H-it.el.offsetHeight+20, oy+dy));
+      it.el.style.left=(nx/W*100)+'%'; it.el.style.top=ny+'px';
+      var tilt=Math.max(-14, Math.min(14, (e.clientX-lx)*0.9));
+      it.el.style.setProperty('--tilt', tilt+'deg'); lx=e.clientX;
+    });
+    function end(){
+      if(!down) return; down=false;
+      if(cur) cur.classList.remove('grabbing');
+      if(!moving) return;
+      it.el.classList.remove('lifted'); it.el.style.setProperty('--tilt','0deg');
+      it.x=parseFloat(it.el.style.left); it.y=parseFloat(it.el.style.top);
+      it.r=Math.round((it.r+(Math.random()*4-2))*10)/10; it.el.style.setProperty('--r', it.r+'deg');
+      save();
+    }
+    it.el.addEventListener('pointerup', end);
+    it.el.addEventListener('pointercancel', end);
+    it.el.addEventListener('click', function(e){
+      if(moving){ moving=false; e.preventDefault(); return; }   /* that was a drag */
+      if(it.open) it.open();
+    });
+  });
+
+  /* ── background drifts gently with the cursor ── */
+  if(!still) desk.addEventListener('pointermove', function(e){
+    var d=desk.getBoundingClientRect();
+    desk.style.setProperty('--mx', ((e.clientX-d.left)/d.width-.5).toFixed(3));
+    desk.style.setProperty('--my', ((e.clientY-d.top)/d.height-.5).toFixed(3));
+  });
+
+  /* previews play only while on screen; staggered so they don't flip in unison */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    var p=players.filter(function(x){ return x.el===e.target; })[0];
+    if(e.isIntersecting){ if(!p.seen){ p.seen=true; setTimeout(p.start, p.gi*400); } else p.start(); }
+    else p.stop();
+  }); },{threshold:.25});
+  players.forEach(function(p){ io.observe(p.el); });
+  document.addEventListener('visibilitychange',function(){
+    players.forEach(function(p){ if(document.hidden) p.stop(); else if(p.seen) p.start(); }); });
+
+  /* ── gallery: every piece in the folder at once, natural size, never cropped ── */
+  var lb=document.getElementById('lb'), grid=document.getElementById('lbGrid'), opener=null;
+  function openViewer(g, from){
+    opener=from;
+    document.getElementById('lbTitle').textContent=g.title;
+    document.getElementById('lbMeta').textContent=g.meta+' · '+g.slides.length+' pieces';
+    grid.innerHTML=g.slides.map(function(s,k){
+      var alt=(s.title||g.title+', '+(k+1)+' of '+g.slides.length);
+      return '<figure><img src="'+s.src+'" width="'+s.w+'" height="'+s.h+'" alt="'+alt.replace(/"/g,'&quot;')+
+        '" loading="lazy" decoding="async">'+(s.title?'<figcaption>'+s.title+'</figcaption>':'')+'</figure>';
+    }).join('');
+    lb.hidden=false; lb.scrollTop=0;
+    players.forEach(function(p){ p.stop(); });
+    document.documentElement.classList.add('lb-open'); document.getElementById('lbX').focus();
+  }
+  function close(){ lb.hidden=true; grid.innerHTML='';
+    document.documentElement.classList.remove('lb-open');
+    players.forEach(function(p){ if(p.seen) p.start(); }); if(opener) opener.focus(); }
+  document.getElementById('lbX').onclick=close;
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.hidden&&e.key==='Escape') close(); });
 })();
 </script>
 <div class="wrap"><footer>
