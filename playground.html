@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/demo.js"></script>
 <script>document.documentElement.classList.add('js');
 try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -39,11 +40,10 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
 <div class="cs-hero pg-hero">
   <div class="wrap wide">
     <span class="label">Play</span>
-    <h1>A collection of my art experiments</h1>
-    <p class="lede">Side projects, club work and class briefs: where I play with type, color and
-      illustration with no research question attached. Most of it comes from SASE at UW, where I was
-      Media Director, then Creative Director, designing everything from officer intros to event
-      posters. It's how I keep my creativity going beyond product work.</p>
+    <h1>Making things for the fun of it</h1>
+    <p class="lede">Posters, social graphics, event branding and app prototypes: the work I make
+      outside of research, where I get to play with type, color and illustration. Drag the pieces
+      around, or click one to see it all.</p>
   </div>
 </div>
 
@@ -81,9 +81,9 @@ function poster(file, title, h){ return {src:P+'posters/'+file, w:1080, h:h, tit
 var WORK = [
   /* Board 25-26 cover + Wenyi's card, Core 24-25 cover, General Officers cover, Wenyi's Core intro */
   {id:'officers', title:'SASE Officer Intros', meta:'Club projects · 2024–2026', tape:'leaf',
-   at:{x:5, y:90, r:-4}, slides:seq('officers',5)},
+   at:{x:2.5, y:70, r:-4}, slides:seq('officers',5)},
   {id:'posters', title:'SASE Event Posters', meta:'Club projects · 2024–2026', tape:'lime',
-   at:{x:38, y:50, r:-2.5}, slides:[
+   at:{x:26.5, y:190, r:3}, slides:[
     poster('ice-skate.webp', 'Ice Skate with SASE', 1397),
     poster('makers-fair-smiski.webp', "Maker's Fair", 1440),
     poster('industry-networking-night.webp', 'Industry Networking Night', 1397),
@@ -101,7 +101,7 @@ var WORK = [
   ]},
   /* frames cropped from the case-study slides, told in order: identity → print → wayfinding → on site */
   {id:'love', title:'Love Festival', meta:'Event branding & wayfinding · Class project · Fall 2024', tape:'leaf',
-   at:{x:70, y:150, r:5}, slides:[
+   at:{x:74.5, y:170, r:5}, slides:[
     {src:P+'love-festival/01.webp', w:1080, h:1350, title:'The wordmark'},
     {src:P+'love-festival/02.webp', w:1080, h:1350, title:'Wordmark system: B&W, color and variations'},
     {src:P+'love-festival/03.webp', w:1080, h:1350, title:'Poster iterations'},
@@ -109,6 +109,36 @@ var WORK = [
     {src:P+'love-festival/05.webp', w:1080, h:1350, title:'Festival map'},
     {src:P+'love-festival/06.webp', w:1080, h:1350, title:'Freestanding sign · 3 × 7 ft'},
     {src:P+'love-festival/07.webp', w:1080, h:1350, title:'The sign on campus, to scale'}
+  ]},
+  /* FigBuild 2025 hackathon, team Pigma. Screens exported from the team's Figma deck */
+  /* demo: the cover runs the Figma prototype on its own. Screens are the prototype frames
+     (393 wide, h = frame height); each tap is [screen, x, y, next screen] using the hotspot
+     centres from the prototype's own links, in frame px. */
+  {id:'emokin', title:'Emotion Kin', meta:'Hackathon project · FigBuild 2025', tape:'butter',
+   at:{x:50.5, y:40, r:-2.5}, badge:'Prototype demo',
+   demo:{vw:393, vh:852, fit:'contain', screens:[914,961,852,852,853,852,852,852,852].map(function(h,i){
+           return {src:P+'emotion-kin/proto/0'+(i+1)+'.webp', h:h}; }),
+         /* [screen, x, y, w, h, next, what happens]: the tapped element's box in frame px,
+            from the prototype's own hotspots (checked against the screens) */
+         taps:[[0, 16,374,361,88, 1, 'Tap the Anxiety check-in'],
+               [1,103,847, 88,80, 2, 'Open Talk'],
+               [2,287,220, 76,32, 3, 'Tap “Let’s talk”'],
+               [3,341, 68, 48,48, 4, 'Start a video call'],
+               [4,311,745, 52,52, 3, 'End the call'],
+               [3,  4, 68, 48,48, 2, 'Back to Chats'],
+               [2,297,738, 88,80, 5, 'Open Shelter'],
+               [5,147,664,232,50, 6, 'Tap “Set Time”'],
+               [6, 16,342,361,40, 7, 'Rest for 3 hours'],
+               [7,147,664,232,50, 8, 'Tap “Activate Shelter”'],
+               [8,204,550,144,40, 0, 'Tap “Exit Shelter”']]},
+   slides:[
+    {src:P+'emotion-kin/01.webp', w:1080, h:1350, title:'Emotion Kin: emotions, your closest companions'},
+    {src:P+'emotion-kin/02.webp', w:1080, h:1350, title:'Home: check current events & emotions'},
+    {src:P+'emotion-kin/03.webp', w:1080, h:1350, title:'Emotion Center: tracking the emotional flow'},
+    {src:P+'emotion-kin/04.webp', w:1080, h:1350, title:'Chat: talking with your Emotion Kin'},
+    {src:P+'emotion-kin/05.webp', w:1080, h:1350, title:'Video call with Anxiety'},
+    {src:P+'emotion-kin/06.webp', w:1080, h:1350, title:'Shelter: setting a pause'},
+    {src:P+'emotion-kin/07.webp', w:1080, h:1350, title:'Shelter: resting, then returning'}
   ]}
 ];
 /* little things on the desk — draggable, purely decorative */
@@ -125,7 +155,7 @@ var STICKERS = [
   var DUR=1600, still=matchMedia('(prefers-reduced-motion: reduce)').matches,
       flat=function(){ return matchMedia('(max-width:860px)').matches; },
       desk=document.getElementById('desk'), cur=document.getElementById('cur'),
-      players=[], items=[], top=10, KEY='wt-play-desk-4', saved={};
+      players=[], items=[], top=10, KEY='wt-play-desk-6', saved={};
   try { saved=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e) {}
 
   /* ── prints ── */
@@ -136,28 +166,38 @@ var STICKERS = [
     el.innerHTML='<span class="tape t-'+g.tape+'" aria-hidden="true"></span>'+
       '<span class="print-photo" style="aspect-ratio:'+tall.w+'/'+tall.h+'">'+
       '<img class="on" alt="" decoding="async" draggable="false"><img alt="" decoding="async" draggable="false">'+
-      '<span class="print-count">1 / '+g.slides.length+'</span></span>'+
+      '<span class="print-count">'+(g.badge||'1 / '+g.slides.length)+'</span></span>'+
       '<span class="print-cap"><b>'+g.title+'</b><span>'+g.meta+'</span></span>';
     desk.appendChild(el);
 
+    if(g.demo){ players.push(demoPlayer(g, el, gi));
+      items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }}); return; }
     var imgs=el.querySelectorAll('img'), badge=el.querySelector('.print-count'),
-        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el};
-    imgs[0].src=g.slides[0].src;
+        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el}, seq=g.preview||g.slides;
+    imgs[0].src=seq[0].src;
     function go(n){
-      var s=g.slides[n], pre=new Image();
+      var s=seq[n], pre=new Image();
       pre.onload=function(){
         var next=imgs[1-p.cur]; next.src=s.src;
         next.classList.add('on'); imgs[p.cur].classList.remove('on');
-        p.cur=1-p.cur; p.i=n; badge.textContent=(n+1)+' / '+g.slides.length;
+        p.cur=1-p.cur; p.i=n; if(!g.badge) badge.textContent=(n+1)+' / '+g.slides.length;
       };
       pre.src=s.src;
     }
     p.start=function(){ if(still||p.timer) return;
-      p.timer=setInterval(function(){ go((p.i+1)%g.slides.length); },DUR); };
+      p.timer=setInterval(function(){ go((p.i+1)%seq.length); },g.dur||DUR); };
     p.stop=function(){ clearInterval(p.timer); p.timer=null; };
     players.push(p);
     items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }});
   });
+
+  /* ── prototype demo (js/demo.js): the tapped element lights up, a finger presses it ── */
+  function demoPlayer(g, el, gi){
+    var photo=el.querySelector('.print-photo');
+    photo.querySelectorAll('img').forEach(function(i){ i.remove(); });
+    var p=window.wtDemo(photo, g.demo);
+    p.gi=gi; p.el=el; return p;
+  }
 
   /* ── stickers ── */
   STICKERS.forEach(function(s){

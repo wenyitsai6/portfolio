@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static portfolio. Run:  python3 -I build.py"""
+import html, json
 import os, pathlib
 
 _here = pathlib.Path(__file__).parent
@@ -48,6 +49,7 @@ SHELL = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/demo.js"></script>
 <script>document.documentElement.classList.add('js');
 try{{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
@@ -72,66 +74,142 @@ def page(slug, title, desc, body):
 # ═══════════════════════════════════════════════════════════════
 # project card helper
 # ═══════════════════════════════════════════════════════════════
-def card(href, cover, fans, tags, h3, p, nums, soon=False, vid=None):
+def card(href, cover, fans, tags, h3, p, nums, soon=False, vid=None, demo=None, film=False, reel='', layers=''):
     """vid: path to a looping screen recording, e.g. 'media/rvfb-preview.mp4'.
     It is lazy-loaded (no src until hover/in-view) exactly like rachelchen.tech,
-    and falls back to the fanned stills when no video is supplied."""
-    fan_html = "".join(
-        f'<div class="fan"><img src="{s_}" alt="" loading="lazy"></div>' for s_ in fans)
+    and falls back to the cover image when no video is supplied.
+    fans: unused since the covers became composed artwork (img/cover-*.webp)."""
     tag_html = "".join(
         f'<span class="tag{" win" if w else ""}">{t}</span>' for t, w in tags)
     num_html = "".join(
         f'<div class="num"><b>{b}</b><span>{s_}</span></div>' for b, s_ in nums)
-    cover_html = (f'<div class="cover"><img src="{cover}" alt="" loading="lazy"></div>'
-                  if cover else '')
-    vid_html = (f'<video class="preview" data-src="{vid}" muted loop playsinline '
-                f'preload="none" aria-hidden="true"></video>' if vid else '')
+    # film=True: the clip is the cover — it loops whenever the card is on screen (not just on
+    # hover), under a soft gradient with a small "Project film" tag
+    film_cls = " film" if film else ""
+    loop_attr = "" if reel else "loop "
+    cut_attr = ' data-cut="9.5"' if reel else ""
+    vid_html = (f'<video class="preview{film_cls}" data-src="{vid}" muted playsinline '
+                f'{loop_attr}preload="none" aria-hidden="true"{cut_attr}></video>' if vid else '')
+    if film:
+        vid_html += reel + '<span class="film-tag"><i></i>Project film</span>'
+    elif vid and layers:     # graphic cover that swaps to the film on hover
+        vid_html += '<span class="film-tag hover-tag"><i></i>Hover to play film</span>'
+    demo_html = (f'<div class="pdemo" data-demo="{html.escape(demo)}"></div>' if demo else '')
     cls = "proj rv soon" if soon else "proj rv"
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     return f"""<a class="{cls}" href="{href}"{ext}>
-  <div class="blob">
-    <svg viewBox="0 0 100 91.78" aria-hidden="true"><use href="#bp" class="blobfill"/></svg>
-    <div class="stage">{cover_html}{vid_html}{fan_html}</div>
+  <div class="pcover">
+    {layers or f'<img src="{cover}" alt="" loading="lazy">'}{vid_html}{demo_html}
     {'<div class="hint">In progress</div>' if soon else ''}
+    <span class="pgo" aria-hidden="true">View case study <span>&rarr;</span></span>
   </div>
   <div>
     <div class="tagrow">{tag_html}</div>
     <h3>{h3}</h3>
     <p>{p}</p>
-    <div class="nums">{num_html}</div>
   </div>
 </a>"""
 
 
+
+# RVFB cover: the print-system composition (same layout as img/cover-rvfb.webp) built from
+# the real pieces as layers, so it can assemble, float and fan out. Positions are % of the cover.
+RVFB_LAYERS = """<div class="stack" aria-hidden="true">
+  <span class="st-glow g1"></span><span class="st-glow g2"></span>
+  <img class="pc pc-banner" src="img/rvfb-banner.jpg" alt="">
+  <img class="pc pc-flyer" src="img/rvfb-flyer.jpg" alt="">
+  <img class="pc pc-bus" src="img/rvfb-busad.jpg" alt="">
+  <img class="pc pc-stk" src="img/rvfb-sticker1.jpg" alt="">
+</div>"""
+
 RVFB_CARD = card(
-    "work-rvfb.html", "img/rvfb-d-busbanner.jpg",
+    "work-rvfb.html", "img/cover-rvfb.webp",
     ["img/rvfb-flyer.jpg", "img/rvfb-banner.jpg", "img/rvfb-sticker2.jpg"],
-    [("🏆 Engagement Award", True), ("Field study", False),
-     ("Segmentation", False), ("Print systems", False)],
+    [("🏆 Engagement Award", True), ("Lead designer", False), ("UX research", False),
+     ("Human-centered design", False)],
     "Covalence × Rainier Valley Food Bank",
     "Neighbors who qualified for a food bank three blocks away weren't showing up. Not a supply "
     "problem — a trust problem. Two quarters of fieldwork, then a physical outreach system the "
     "organization is now pricing with King County Metro.",
-    [("53.8%", "Had never heard of it"), ("6", "Languages surveyed"), ("15", "Deliverables shipped")])
+    [("53.8%", "Had never heard of it"), ("6", "Languages surveyed"), ("15", "Deliverables shipped")],
+    layers=RVFB_LAYERS, vid="media/rvfb-cover.mp4")
+
+
+# Loko cover demo: the Local Cafe Figma prototype, run by js/demo.js. Screens are the
+# prototype frames (402 x 874, two are long scrolling pages); each tap is the hotspot
+# box from the prototype's own links: [screen, x, y, w, h, next, what, extra].
+LOKO_DEMO = json.dumps({
+    "vw": 402, "vh": 874, "fit": "top",
+    "screens": [{"src": f"img/loko-proto/{i:02d}.webp", "h": h}
+                for i, h in enumerate([874, 874, 2696, 874, 874, 874, 874, 874, 1517], 1)],
+    "taps": [
+        [0, 11, 241, 374, 358, 1, "Swipe a cafe card", {"drag": [-150, 0], "zoom": 1.45}],
+        [1, 17, 238, 364, 348, 2, "Open their profile", {"zoom": 1.45}],
+        [2, 133, 2621, 31, 31, 3, "Scroll, then Explore", {"scroll": 1822}],
+        [3, 336, 121, 31, 31, 4, "Open filters", {"zoom": 2.1}],
+        [4, 210, 773, 154, 35, 3, "Apply filters", {"zoom": 1.9}],
+        [3, 230, 806, 34, 28, 5, "Messages"],
+        [5, 320, 803, 25, 32, 6, "Account"],
+        [6, 32, 474, 343, 58, 7, "My Collaborations", {"zoom": 1.8}],
+        [7, 18, 210, 367, 111, 8, "Open the pop-up", {"zoom": 1.7}],
+        [8, 48, 1442, 45, 40, 0, "Scroll, then Home", {"scroll": 643}],
+    ]}, ensure_ascii=True)
 
 LOKO_CARD = card(
-    "work-loko.html", "img/loko-ui-explore.jpg",
+    "work-loko.html", "img/cover-loko.webp",
     ["img/loko-ui-home.jpg", "img/loko-ui-messages.jpg", "img/loko-ui-filter.jpg"],
-    [("Product design", False), ("Project lead", False), ("Co-design", False)],
+    [("Product design", False), ("Project lead", False), ("Service design", False)],
     "Loko — collaboration for local business",
     "Café owners wanted to collaborate and couldn't find each other. Five DMs, an email, a Reddit "
     "post, no replies. I'd worked behind the counter, so I went back with a research protocol — "
     "and designed swipe-to-collaborate for small businesses.",
-    [("4", "Research themes"), ("7", "Testing takeaways"), ("10", "Screens designed")])
+    [("4", "Research themes"), ("7", "Testing takeaways"), ("10", "Screens designed")],
+    demo=LOKO_DEMO)
+
+
+# Hinge cover: a walkthrough of the study's findings on the team's own session screenshots
+# (Final Report, HCDE 417, Dec 2025). Boxes are in screen px (442 x 903); each note cites
+# the report's finding number and evidence.
+HINGE_DEMO = json.dumps({
+    "vw": 442, "vh": 903, "fit": "top",
+    "screens": [{"src": f"img/hinge-proto/{i:02d}.webp", "h": 903} for i in range(1, 7)],
+    "taps": [
+        [0, 10, 165, 420, 80, 0, "Life partner vs long-term", {"look": True, "zoom": 1.9,
+            "note": {"n": "1.5", "t": "Unclear terminology",
+                     "s": "2 participants couldn't tell “life partner” from “long-term”"}}],
+        [0, 383, 843, 50, 50, 1, "Next"],
+        [1, 6, 22, 52, 52, 1, "Try to go back", {"fail": True, "zoom": 2.3,
+            "note": {"n": "1.2", "t": "No back button",
+                     "s": "All 10 participants were frustrated they couldn't go back"}}],
+        [1, 377, 842, 56, 56, 2, "Next"],
+        [2, 150, 700, 110, 40, 3, "Not now", {"zoom": 2.1,
+            "note": {"n": "1.4", "t": "Skip is barely visible",
+                     "s": "P8 didn't see a way out and tapped anywhere else"}}],
+        [3, 352, 37, 36, 36, 4, "Find preferences", {"zoom": 1.6, "path": [[230, 270], [370, 270], [405, 55]],
+            "note": {"n": "2.1", "t": "Preferences are hard to find",
+                     "s": "All 6 asked took multiple tries to find the icon"}}],
+        [4, 300, 236, 136, 30, 4, "Only Age Range says Dealbreaker", {"look": True, "zoom": 2.2,
+            "note": {"n": "2.2", "t": "Only one visible dealbreaker",
+                     "s": "5/10 couldn't easily find the other dealbreaker options"}}],
+        [4, 8, 706, 428, 52, 4, "Locked after onboarding", {"look": True, "zoom": 1.9,
+            "note": {"n": "3.1", "t": "Locked after onboarding",
+                     "s": "Dating Intentions, set free at sign-up, now needs a subscription"}}],
+        [4, 8, 172, 428, 46, 5, "Maximum distance"],
+        [5, 52, 226, 330, 24, 5, "The definition", {"look": True, "zoom": 2.3,
+            "note": {"n": "2.3", "t": "Definition goes unnoticed",
+                     "s": "4/10 missed what a dealbreaker does"}}],
+        [5, 2, 4, 40, 40, 0, "Back"],
+    ]}, ensure_ascii=True)
 
 HINGE_CARD = card(
-    "work-hinge.html", "img/hinge-cover.jpg", [],
+    "work-hinge.html", "img/cover-hinge.webp", [],
     [("Usability study", False), ("Think-aloud", False), ("N=10", False)],
     "Hinge — onboarding &amp; dealbreakers",
     "Ten think-aloud sessions on Hinge's new-user experience. Every single participant hit the "
     "same wall: there's no back button during onboarding. We turned that — and seven other "
     "issues — into a prioritized fix list ranked by how many users each one actually affected.",
-    [("10/10", "Blocked by one missing button"), ("3", "Core findings"), ("8", "Ranked fixes")])
+    [("10/10", "Blocked by one missing button"), ("3", "Core findings"), ("8", "Ranked fixes")],
+    demo=HINGE_DEMO)
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -139,20 +217,37 @@ HINGE_CARD = card(
 # ═══════════════════════════════════════════════════════════════
 home = f"""
 <header class="hero">
-  <div class="hero-bg">
-    <img src="img/grass-poster.jpg" alt="" aria-hidden="true">
-    <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg"
-           autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero-bg" aria-hidden="true">
+    <img src="img/grass-poster.jpg" alt="">
+    <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg" autoplay muted loop playsinline></video>
   </div>
-  <div class="wrap">
-    <h1>Wenyi Tsai</h1>
-    <div class="roles" id="roles">
-      <i class="on">a product designer</i><i>a UX researcher</i><i>a storyteller</i>
-      <i>a first-gen creative</i><i>a former barista</i>
-      <i class="final">Product Designer &amp; UX Researcher</i>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="wrap wide hero-grid">
+    <div class="hero-copy">
+      <h1>Wenyi Tsai</h1>
+      <div class="roles" id="roles">
+        <i class="on">a product designer</i><i>a UX researcher</i><i>a storyteller</i>
+        <i>a first-gen creative</i><i>a former barista</i>
+        <i class="final">Product Designer &amp; UX Researcher</i>
+      </div>
+      <p class="turn">I turn products into something people
+        <span class="typer" id="typer" aria-hidden="true"><b>understand</b><i></i></span><span class="sr-only">understand, want, need, relate to, use and trust.</span></p>
+      <p class="lede">Drawn to the voices behind the products we use and the experiences
+        that shape them.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">See my work &darr;</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
     </div>
-    <p class="lede">Drawn to the voices behind the products we use and the experiences
-      that shape them.</p>
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <span class="chip c1">UX research</span>
+      <span class="chip c2">Product design</span>
+      <span class="chip c3">Storytelling</span>
+      <span class="chip c4">Visual craft</span>
+      <span class="chip c5">Prototyping</span>
+      <img class="hero-logo" src="img/wt-logo.png" alt="" draggable="false">
+      <span class="fcursor"><svg viewBox="0 0 20 22"><path d="M2 1.5V17l4.2-3.8 2.8 6.4 2.6-1.1-2.7-6.3 5.7-.2Z"/></svg><b>Wenyi</b></span>
+    </div>
   </div>
 </header>
 
@@ -518,7 +613,7 @@ loko = """
 
 <div class="narrow cs-body">
   <section style="padding-top:44px">
-    <h2>The problem, in an owner's words</h2>
+    <h2 data-toc="The problem">The problem, in an owner's words</h2>
     <blockquote><p>I have sent like 5 DMs already. I also emailed people, posted on Reddit, even
       tried reaching out through Instagram and nobody replies.</p>
       <cite>Café owner — narrative prototype, Scene 1</cite></blockquote>
@@ -532,7 +627,7 @@ loko = """
       <figcaption>Journey map — from the frustration of cold outreach to a completed pop-up event.</figcaption>
     </figure>
 
-    <h2>What we found in the field</h2>
+    <h2 data-toc="What we found">What we found in the field</h2>
     <p>We ran field studies and co-design sessions across independent cafés in the U-District,
       then synthesized findings into four themes.</p>
 
@@ -775,7 +870,7 @@ hinge = f"""
     <p>Afterwards we open-coded the recordings and migrated everything to Miro for affinity
       diagramming: one sticky color per participant, ten categories, then grouped into themes.</p>
 
-    <h2>Finding 01 — Onboarding is long, rigid, and overwhelming</h2>
+    <h2 data-toc="Finding 1: Onboarding">Finding 01 — Onboarding is long, rigid, and overwhelming</h2>
     <p>This was the biggest section of the study and produced the most severe issues. Six separate
       problems compound into one bad first impression.</p>
 
@@ -809,7 +904,7 @@ hinge = f"""
       low-contrast that P8 assumed it didn't exist and tapped at random until something worked.</p>
     <blockquote><p>Oh, I can skip some questions, but it's not obvious that I can.</p><cite>P1</cite></blockquote>
 
-    <h2>Finding 02 — Dealbreakers are hard to find and harder to understand</h2>
+    <h2 data-toc="Finding 2: Dealbreakers">Finding 02 — Dealbreakers are hard to find and harder to understand</h2>
     <p>Dating Preferences and Dealbreakers are how you control your match pool. Both fail at the
       first step: discovery.</p>
     <ul>
@@ -829,7 +924,7 @@ hinge = f"""
     <blockquote><p>I don't know, that one says Dealbreaker, and nothing else says Dealbreaker,
       so…</p><cite>P8</cite></blockquote>
 
-    <h2>Finding 03 — People can't tell what's free</h2>
+    <h2 data-toc="Finding 3: What's free">Finding 03 — People can't tell what's free</h2>
     <p>Participants weren't hostile to premium features. They were frustrated by not knowing where
       the line was until they hit it.</p>
     <ul>
@@ -976,11 +1071,10 @@ playground = """
 <div class="cs-hero pg-hero">
   <div class="wrap wide">
     <span class="label">Play</span>
-    <h1>A collection of my art experiments</h1>
-    <p class="lede">Side projects, club work and class briefs: where I play with type, color and
-      illustration with no research question attached. Most of it comes from SASE at UW, where I was
-      Media Director, then Creative Director, designing everything from officer intros to event
-      posters. It's how I keep my creativity going beyond product work.</p>
+    <h1>Making things for the fun of it</h1>
+    <p class="lede">Posters, social graphics, event branding and app prototypes: the work I make
+      outside of research, where I get to play with type, color and illustration. Drag the pieces
+      around, or click one to see it all.</p>
   </div>
 </div>
 
@@ -1018,9 +1112,9 @@ function poster(file, title, h){ return {src:P+'posters/'+file, w:1080, h:h, tit
 var WORK = [
   /* Board 25-26 cover + Wenyi's card, Core 24-25 cover, General Officers cover, Wenyi's Core intro */
   {id:'officers', title:'SASE Officer Intros', meta:'Club projects · 2024–2026', tape:'leaf',
-   at:{x:5, y:90, r:-4}, slides:seq('officers',5)},
+   at:{x:2.5, y:70, r:-4}, slides:seq('officers',5)},
   {id:'posters', title:'SASE Event Posters', meta:'Club projects · 2024–2026', tape:'lime',
-   at:{x:38, y:50, r:-2.5}, slides:[
+   at:{x:26.5, y:190, r:3}, slides:[
     poster('ice-skate.webp', 'Ice Skate with SASE', 1397),
     poster('makers-fair-smiski.webp', "Maker's Fair", 1440),
     poster('industry-networking-night.webp', 'Industry Networking Night', 1397),
@@ -1038,7 +1132,7 @@ var WORK = [
   ]},
   /* frames cropped from the case-study slides, told in order: identity → print → wayfinding → on site */
   {id:'love', title:'Love Festival', meta:'Event branding & wayfinding · Class project · Fall 2024', tape:'leaf',
-   at:{x:70, y:150, r:5}, slides:[
+   at:{x:74.5, y:170, r:5}, slides:[
     {src:P+'love-festival/01.webp', w:1080, h:1350, title:'The wordmark'},
     {src:P+'love-festival/02.webp', w:1080, h:1350, title:'Wordmark system: B&W, color and variations'},
     {src:P+'love-festival/03.webp', w:1080, h:1350, title:'Poster iterations'},
@@ -1046,6 +1140,36 @@ var WORK = [
     {src:P+'love-festival/05.webp', w:1080, h:1350, title:'Festival map'},
     {src:P+'love-festival/06.webp', w:1080, h:1350, title:'Freestanding sign · 3 × 7 ft'},
     {src:P+'love-festival/07.webp', w:1080, h:1350, title:'The sign on campus, to scale'}
+  ]},
+  /* FigBuild 2025 hackathon, team Pigma. Screens exported from the team's Figma deck */
+  /* demo: the cover runs the Figma prototype on its own. Screens are the prototype frames
+     (393 wide, h = frame height); each tap is [screen, x, y, next screen] using the hotspot
+     centres from the prototype's own links, in frame px. */
+  {id:'emokin', title:'Emotion Kin', meta:'Hackathon project · FigBuild 2025', tape:'butter',
+   at:{x:50.5, y:40, r:-2.5}, badge:'Prototype demo',
+   demo:{vw:393, vh:852, fit:'contain', screens:[914,961,852,852,853,852,852,852,852].map(function(h,i){
+           return {src:P+'emotion-kin/proto/0'+(i+1)+'.webp', h:h}; }),
+         /* [screen, x, y, w, h, next, what happens]: the tapped element's box in frame px,
+            from the prototype's own hotspots (checked against the screens) */
+         taps:[[0, 16,374,361,88, 1, 'Tap the Anxiety check-in'],
+               [1,103,847, 88,80, 2, 'Open Talk'],
+               [2,287,220, 76,32, 3, 'Tap “Let’s talk”'],
+               [3,341, 68, 48,48, 4, 'Start a video call'],
+               [4,311,745, 52,52, 3, 'End the call'],
+               [3,  4, 68, 48,48, 2, 'Back to Chats'],
+               [2,297,738, 88,80, 5, 'Open Shelter'],
+               [5,147,664,232,50, 6, 'Tap “Set Time”'],
+               [6, 16,342,361,40, 7, 'Rest for 3 hours'],
+               [7,147,664,232,50, 8, 'Tap “Activate Shelter”'],
+               [8,204,550,144,40, 0, 'Tap “Exit Shelter”']]},
+   slides:[
+    {src:P+'emotion-kin/01.webp', w:1080, h:1350, title:'Emotion Kin: emotions, your closest companions'},
+    {src:P+'emotion-kin/02.webp', w:1080, h:1350, title:'Home: check current events & emotions'},
+    {src:P+'emotion-kin/03.webp', w:1080, h:1350, title:'Emotion Center: tracking the emotional flow'},
+    {src:P+'emotion-kin/04.webp', w:1080, h:1350, title:'Chat: talking with your Emotion Kin'},
+    {src:P+'emotion-kin/05.webp', w:1080, h:1350, title:'Video call with Anxiety'},
+    {src:P+'emotion-kin/06.webp', w:1080, h:1350, title:'Shelter: setting a pause'},
+    {src:P+'emotion-kin/07.webp', w:1080, h:1350, title:'Shelter: resting, then returning'}
   ]}
 ];
 /* little things on the desk — draggable, purely decorative */
@@ -1062,7 +1186,7 @@ var STICKERS = [
   var DUR=1600, still=matchMedia('(prefers-reduced-motion: reduce)').matches,
       flat=function(){ return matchMedia('(max-width:860px)').matches; },
       desk=document.getElementById('desk'), cur=document.getElementById('cur'),
-      players=[], items=[], top=10, KEY='wt-play-desk-4', saved={};
+      players=[], items=[], top=10, KEY='wt-play-desk-6', saved={};
   try { saved=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e) {}
 
   /* ── prints ── */
@@ -1073,28 +1197,38 @@ var STICKERS = [
     el.innerHTML='<span class="tape t-'+g.tape+'" aria-hidden="true"></span>'+
       '<span class="print-photo" style="aspect-ratio:'+tall.w+'/'+tall.h+'">'+
       '<img class="on" alt="" decoding="async" draggable="false"><img alt="" decoding="async" draggable="false">'+
-      '<span class="print-count">1 / '+g.slides.length+'</span></span>'+
+      '<span class="print-count">'+(g.badge||'1 / '+g.slides.length)+'</span></span>'+
       '<span class="print-cap"><b>'+g.title+'</b><span>'+g.meta+'</span></span>';
     desk.appendChild(el);
 
+    if(g.demo){ players.push(demoPlayer(g, el, gi));
+      items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }}); return; }
     var imgs=el.querySelectorAll('img'), badge=el.querySelector('.print-count'),
-        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el};
-    imgs[0].src=g.slides[0].src;
+        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el}, seq=g.preview||g.slides;
+    imgs[0].src=seq[0].src;
     function go(n){
-      var s=g.slides[n], pre=new Image();
+      var s=seq[n], pre=new Image();
       pre.onload=function(){
         var next=imgs[1-p.cur]; next.src=s.src;
         next.classList.add('on'); imgs[p.cur].classList.remove('on');
-        p.cur=1-p.cur; p.i=n; badge.textContent=(n+1)+' / '+g.slides.length;
+        p.cur=1-p.cur; p.i=n; if(!g.badge) badge.textContent=(n+1)+' / '+g.slides.length;
       };
       pre.src=s.src;
     }
     p.start=function(){ if(still||p.timer) return;
-      p.timer=setInterval(function(){ go((p.i+1)%g.slides.length); },DUR); };
+      p.timer=setInterval(function(){ go((p.i+1)%seq.length); },g.dur||DUR); };
     p.stop=function(){ clearInterval(p.timer); p.timer=null; };
     players.push(p);
     items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }});
   });
+
+  /* ── prototype demo (js/demo.js): the tapped element lights up, a finger presses it ── */
+  function demoPlayer(g, el, gi){
+    var photo=el.querySelector('.print-photo');
+    photo.querySelectorAll('img').forEach(function(i){ i.remove(); });
+    var p=window.wtDemo(photo, g.demo);
+    p.gi=gi; p.el=el; return p;
+  }
 
   /* ── stickers ── */
   STICKERS.forEach(function(s){

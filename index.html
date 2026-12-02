@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/demo.js"></script>
 <script>document.documentElement.classList.add('js');
 try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -37,20 +38,37 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
 </nav>
 
 <header class="hero">
-  <div class="hero-bg">
-    <img src="img/grass-poster.jpg" alt="" aria-hidden="true">
-    <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg"
-           autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero-bg" aria-hidden="true">
+    <img src="img/grass-poster.jpg" alt="">
+    <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg" autoplay muted loop playsinline></video>
   </div>
-  <div class="wrap">
-    <h1>Wenyi Tsai</h1>
-    <div class="roles" id="roles">
-      <i class="on">a product designer</i><i>a UX researcher</i><i>a storyteller</i>
-      <i>a first-gen creative</i><i>a former barista</i>
-      <i class="final">Product Designer &amp; UX Researcher</i>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="wrap wide hero-grid">
+    <div class="hero-copy">
+      <h1>Wenyi Tsai</h1>
+      <div class="roles" id="roles">
+        <i class="on">a product designer</i><i>a UX researcher</i><i>a storyteller</i>
+        <i>a first-gen creative</i><i>a former barista</i>
+        <i class="final">Product Designer &amp; UX Researcher</i>
+      </div>
+      <p class="turn">I turn products into something people
+        <span class="typer" id="typer" aria-hidden="true"><b>understand</b><i></i></span><span class="sr-only">understand, want, need, relate to, use and trust.</span></p>
+      <p class="lede">Drawn to the voices behind the products we use and the experiences
+        that shape them.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">See my work &darr;</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
     </div>
-    <p class="lede">Drawn to the voices behind the products we use and the experiences
-      that shape them.</p>
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <span class="chip c1">UX research</span>
+      <span class="chip c2">Product design</span>
+      <span class="chip c3">Storytelling</span>
+      <span class="chip c4">Visual craft</span>
+      <span class="chip c5">Prototyping</span>
+      <img class="hero-logo" src="img/wt-logo.png" alt="" draggable="false">
+      <span class="fcursor"><svg viewBox="0 0 20 22"><path d="M2 1.5V17l4.2-3.8 2.8 6.4 2.6-1.1-2.7-6.3 5.7-.2Z"/></svg><b>Wenyi</b></span>
+    </div>
   </div>
 </header>
 
@@ -59,42 +77,45 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
 <div class="wrap">
   <section id="work">
     <a class="proj rv" href="work-rvfb.html">
-  <div class="blob">
-    <svg viewBox="0 0 100 91.78" aria-hidden="true"><use href="#bp" class="blobfill"/></svg>
-    <div class="stage"><div class="cover"><img src="img/rvfb-d-busbanner.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/rvfb-flyer.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/rvfb-banner.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/rvfb-sticker2.jpg" alt="" loading="lazy"></div></div>
+  <div class="pcover">
+    <div class="stack" aria-hidden="true">
+  <span class="st-glow g1"></span><span class="st-glow g2"></span>
+  <img class="pc pc-banner" src="img/rvfb-banner.jpg" alt="">
+  <img class="pc pc-flyer" src="img/rvfb-flyer.jpg" alt="">
+  <img class="pc pc-bus" src="img/rvfb-busad.jpg" alt="">
+  <img class="pc pc-stk" src="img/rvfb-sticker1.jpg" alt="">
+</div><video class="preview" data-src="media/rvfb-cover.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="film-tag hover-tag"><i></i>Hover to play film</span>
     
+    <span class="pgo" aria-hidden="true">View case study <span>&rarr;</span></span>
   </div>
   <div>
-    <div class="tagrow"><span class="tag win">🏆 Engagement Award</span><span class="tag">Field study</span><span class="tag">Segmentation</span><span class="tag">Print systems</span></div>
+    <div class="tagrow"><span class="tag win">🏆 Engagement Award</span><span class="tag">Lead designer</span><span class="tag">UX research</span><span class="tag">Human-centered design</span></div>
     <h3>Covalence × Rainier Valley Food Bank</h3>
     <p>Neighbors who qualified for a food bank three blocks away weren't showing up. Not a supply problem — a trust problem. Two quarters of fieldwork, then a physical outreach system the organization is now pricing with King County Metro.</p>
-    <div class="nums"><div class="num"><b>53.8%</b><span>Had never heard of it</span></div><div class="num"><b>6</b><span>Languages surveyed</span></div><div class="num"><b>15</b><span>Deliverables shipped</span></div></div>
   </div>
 </a>
     <a class="proj rv" href="work-loko.html">
-  <div class="blob">
-    <svg viewBox="0 0 100 91.78" aria-hidden="true"><use href="#bp" class="blobfill"/></svg>
-    <div class="stage"><div class="cover"><img src="img/loko-ui-explore.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/loko-ui-home.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/loko-ui-messages.jpg" alt="" loading="lazy"></div><div class="fan"><img src="img/loko-ui-filter.jpg" alt="" loading="lazy"></div></div>
+  <div class="pcover">
+    <img src="img/cover-loko.webp" alt="" loading="lazy"><div class="pdemo" data-demo="{&quot;vw&quot;: 402, &quot;vh&quot;: 874, &quot;fit&quot;: &quot;top&quot;, &quot;screens&quot;: [{&quot;src&quot;: &quot;img/loko-proto/01.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/02.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/03.webp&quot;, &quot;h&quot;: 2696}, {&quot;src&quot;: &quot;img/loko-proto/04.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/05.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/06.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/07.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/08.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/09.webp&quot;, &quot;h&quot;: 1517}], &quot;taps&quot;: [[0, 11, 241, 374, 358, 1, &quot;Swipe a cafe card&quot;, {&quot;drag&quot;: [-150, 0], &quot;zoom&quot;: 1.45}], [1, 17, 238, 364, 348, 2, &quot;Open their profile&quot;, {&quot;zoom&quot;: 1.45}], [2, 133, 2621, 31, 31, 3, &quot;Scroll, then Explore&quot;, {&quot;scroll&quot;: 1822}], [3, 336, 121, 31, 31, 4, &quot;Open filters&quot;, {&quot;zoom&quot;: 2.1}], [4, 210, 773, 154, 35, 3, &quot;Apply filters&quot;, {&quot;zoom&quot;: 1.9}], [3, 230, 806, 34, 28, 5, &quot;Messages&quot;], [5, 320, 803, 25, 32, 6, &quot;Account&quot;], [6, 32, 474, 343, 58, 7, &quot;My Collaborations&quot;, {&quot;zoom&quot;: 1.8}], [7, 18, 210, 367, 111, 8, &quot;Open the pop-up&quot;, {&quot;zoom&quot;: 1.7}], [8, 48, 1442, 45, 40, 0, &quot;Scroll, then Home&quot;, {&quot;scroll&quot;: 643}]]}"></div>
     
+    <span class="pgo" aria-hidden="true">View case study <span>&rarr;</span></span>
   </div>
   <div>
-    <div class="tagrow"><span class="tag">Product design</span><span class="tag">Project lead</span><span class="tag">Co-design</span></div>
+    <div class="tagrow"><span class="tag">Product design</span><span class="tag">Project lead</span><span class="tag">Service design</span></div>
     <h3>Loko — collaboration for local business</h3>
     <p>Café owners wanted to collaborate and couldn't find each other. Five DMs, an email, a Reddit post, no replies. I'd worked behind the counter, so I went back with a research protocol — and designed swipe-to-collaborate for small businesses.</p>
-    <div class="nums"><div class="num"><b>4</b><span>Research themes</span></div><div class="num"><b>7</b><span>Testing takeaways</span></div><div class="num"><b>10</b><span>Screens designed</span></div></div>
   </div>
 </a>
     <a class="proj rv" href="work-hinge.html">
-  <div class="blob">
-    <svg viewBox="0 0 100 91.78" aria-hidden="true"><use href="#bp" class="blobfill"/></svg>
-    <div class="stage"><div class="cover"><img src="img/hinge-cover.jpg" alt="" loading="lazy"></div></div>
+  <div class="pcover">
+    <img src="img/cover-hinge.webp" alt="" loading="lazy"><div class="pdemo" data-demo="{&quot;vw&quot;: 442, &quot;vh&quot;: 903, &quot;fit&quot;: &quot;top&quot;, &quot;screens&quot;: [{&quot;src&quot;: &quot;img/hinge-proto/01.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/02.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/03.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/04.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/05.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/06.webp&quot;, &quot;h&quot;: 903}], &quot;taps&quot;: [[0, 10, 165, 420, 80, 0, &quot;Life partner vs long-term&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 1.9, &quot;note&quot;: {&quot;n&quot;: &quot;1.5&quot;, &quot;t&quot;: &quot;Unclear terminology&quot;, &quot;s&quot;: &quot;2 participants couldn&#x27;t tell \u201clife partner\u201d from \u201clong-term\u201d&quot;}}], [0, 383, 843, 50, 50, 1, &quot;Next&quot;], [1, 6, 22, 52, 52, 1, &quot;Try to go back&quot;, {&quot;fail&quot;: true, &quot;zoom&quot;: 2.3, &quot;note&quot;: {&quot;n&quot;: &quot;1.2&quot;, &quot;t&quot;: &quot;No back button&quot;, &quot;s&quot;: &quot;All 10 participants were frustrated they couldn&#x27;t go back&quot;}}], [1, 377, 842, 56, 56, 2, &quot;Next&quot;], [2, 150, 700, 110, 40, 3, &quot;Not now&quot;, {&quot;zoom&quot;: 2.1, &quot;note&quot;: {&quot;n&quot;: &quot;1.4&quot;, &quot;t&quot;: &quot;Skip is barely visible&quot;, &quot;s&quot;: &quot;P8 didn&#x27;t see a way out and tapped anywhere else&quot;}}], [3, 352, 37, 36, 36, 4, &quot;Find preferences&quot;, {&quot;zoom&quot;: 1.6, &quot;path&quot;: [[230, 270], [370, 270], [405, 55]], &quot;note&quot;: {&quot;n&quot;: &quot;2.1&quot;, &quot;t&quot;: &quot;Preferences are hard to find&quot;, &quot;s&quot;: &quot;All 6 asked took multiple tries to find the icon&quot;}}], [4, 300, 236, 136, 30, 4, &quot;Only Age Range says Dealbreaker&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 2.2, &quot;note&quot;: {&quot;n&quot;: &quot;2.2&quot;, &quot;t&quot;: &quot;Only one visible dealbreaker&quot;, &quot;s&quot;: &quot;5/10 couldn&#x27;t easily find the other dealbreaker options&quot;}}], [4, 8, 706, 428, 52, 4, &quot;Locked after onboarding&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 1.9, &quot;note&quot;: {&quot;n&quot;: &quot;3.1&quot;, &quot;t&quot;: &quot;Locked after onboarding&quot;, &quot;s&quot;: &quot;Dating Intentions, set free at sign-up, now needs a subscription&quot;}}], [4, 8, 172, 428, 46, 5, &quot;Maximum distance&quot;], [5, 52, 226, 330, 24, 5, &quot;The definition&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 2.3, &quot;note&quot;: {&quot;n&quot;: &quot;2.3&quot;, &quot;t&quot;: &quot;Definition goes unnoticed&quot;, &quot;s&quot;: &quot;4/10 missed what a dealbreaker does&quot;}}], [5, 2, 4, 40, 40, 0, &quot;Back&quot;]]}"></div>
     
+    <span class="pgo" aria-hidden="true">View case study <span>&rarr;</span></span>
   </div>
   <div>
     <div class="tagrow"><span class="tag">Usability study</span><span class="tag">Think-aloud</span><span class="tag">N=10</span></div>
     <h3>Hinge — onboarding &amp; dealbreakers</h3>
     <p>Ten think-aloud sessions on Hinge's new-user experience. Every single participant hit the same wall: there's no back button during onboarding. We turned that — and seven other issues — into a prioritized fix list ranked by how many users each one actually affected.</p>
-    <div class="nums"><div class="num"><b>10/10</b><span>Blocked by one missing button</span></div><div class="num"><b>3</b><span>Core findings</span></div><div class="num"><b>8</b><span>Ranked fixes</span></div></div>
   </div>
 </a>
   </section>
