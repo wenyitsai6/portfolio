@@ -16,6 +16,7 @@
                 extra.note:   {n, t, s} — a callout beside the phone: number, title, evidence
                 extra.zoom:   s — the camera moves in s times on the element (close-up), and
                               back out on the next step that has no zoom
+   d.bg         optional CSS background for the stage (e.g. the product's brand colors)
    opts.bare    no backdrop behind the phone (the host supplies one) */
 window.wtDemo = function (host, d, opts) {
   opts = opts || {};
@@ -36,6 +37,7 @@ window.wtDemo = function (host, d, opts) {
     '<img class="on" alt="" decoding="async" draggable="false"><img alt="" decoding="async" draggable="false">' +
     '<span class="demo-hl"></span><span class="demo-tap"></span></span></span>' +
     (hasNotes ? '<span class="demo-note"><b></b><strong></strong><em></em></span><span class="demo-wire"></span>' : '');
+  if (d.bg) stage.style.background = d.bg;            /* a demo can bring its own backdrop */
   host.insertBefore(stage, host.firstChild);
 
   var imgs = stage.querySelectorAll('img'), hl = stage.querySelector('.demo-hl'),

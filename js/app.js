@@ -227,7 +227,8 @@
   var body = document.querySelector('.cs-body');
   if (!body) return;
   var marks = [], figs = body.querySelector('.figs');
-  if (figs) marks.push({ el: figs, label: 'Highlights', id: 'highlights' });
+  var introduced = figs && figs.previousElementSibling && figs.previousElementSibling.tagName === 'H2';
+  if (figs && !introduced) marks.push({ el: figs, label: 'Highlights', id: 'highlights' });
   body.querySelectorAll('h2').forEach(function (h) {
     if (h.closest('.contact')) return;
     var label = h.getAttribute('data-toc') || h.textContent.trim();
@@ -394,3 +395,21 @@
     cover.addEventListener('pointerleave', function () { st.style.setProperty('--mx', 0); st.style.setProperty('--my', 0); });
   });
 })();
+
+/* ── click-to-zoom for case study visuals (a[data-zoom]) ── */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-zoom]');
+    if (!a) return;
+    e.preventDefault();
+    var o = document.createElement('div'); o.className = 'zoom';
+    o.innerHTML = '<img alt="">'; o.firstChild.src = a.getAttribute('href');
+    o.firstChild.alt = (a.querySelector('img') || {}).alt || '';
+    document.body.appendChild(o); requestAnimationFrame(function () { o.classList.add('show'); });
+    function close() { o.classList.remove('show'); setTimeout(function () { o.remove(); }, 250);
+      document.removeEventListener('keydown', esc); }
+    function esc(k) { if (k.key === 'Escape') close(); }
+    o.addEventListener('click', close); document.addEventListener('keydown', esc);
+  });
+})();
+
