@@ -955,12 +955,12 @@ blockquote.hmw p{font-size:1.14rem;font-weight:600;line-height:1.5}
 .cs-body .lessons li b{display:block;margin-bottom:2px;font-size:1.04rem;color:var(--olive);opacity:1}
 
 /* ── Loko case study ── */
-.loko-hero{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,34px);margin-top:34px;
+.phone-trio{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,34px);margin-top:34px;
   padding:clamp(22px,4vw,44px) 20px 0;border-radius:var(--r-card);overflow:hidden;
   background:url(../img/cover-loko.webp) center/cover}
-.loko-hero img{width:clamp(110px,22vw,230px);border-radius:22px 22px 0 0;border:6px solid #1f1f1f;border-bottom:0;
+.phone-trio img{width:clamp(110px,22vw,230px);border-radius:22px 22px 0 0;border:6px solid #1f1f1f;border-bottom:0;
   box-shadow:0 18px 40px rgba(72,89,34,.18);display:block}
-.loko-hero img:nth-child(2){width:clamp(124px,25vw,262px)}
+.phone-trio img:nth-child(2){width:clamp(124px,25vw,262px)}
 .shot.phone{aspect-ratio:4/5}
 .media-text h3{margin:0 0 8px}
 .cs-body .media-text .keys{margin-top:12px}
@@ -1045,3 +1045,164 @@ blockquote:not(.hmw) p:last-of-type::after{content:"”"}
 .shot.bare{background:none;border:0;box-shadow:none}
 .keys.plain li{background:none;padding:0;border:0;color:var(--sage-ink)}
 .keys.plain li::before{display:none}
+/* ── Case study landing: cover first, then title | summary + facts ── */
+.cs-hero{background:none;padding:26px 0 54px}
+.cs-cover .hero-shot{margin:0}
+.cs-cover .hero-shot img{aspect-ratio:16/8;object-fit:cover;object-position:center 38%;box-shadow:none}
+.cs-cover .hero-shot figcaption{font-size:.8rem;color:var(--sage-ink)}
+.cs-cover .phone-trio{margin-top:0;padding-top:clamp(28px,5vw,56px)}
+.phone-trio.hinge{background:url(../img/cover-hinge.webp) center/cover}
+.phone-trio.hinge img{border-color:#111}
+.cs-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);
+  margin-top:clamp(32px,5vw,52px);align-items:start}
+.cs-title .label{display:block}
+.cs-hero .cs-title h1{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.12;margin:12px 0 0;max-width:none}
+.cs-meta .lede{margin:0;max-width:none}
+.cs-meta .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:28px}
+@media(max-width:860px){.cs-intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cs-cover .phone-trio{gap:8px;padding-left:10px;padding-right:10px}.cs-cover .phone-trio img{width:28vw;border-width:4px}.cs-cover .phone-trio img:nth-child(2){width:31vw}}
+/* Hinge cover: the Hinge wordmark on its lavender */
+.hinge-cover{border-radius:var(--r-card);aspect-ratio:16/8;display:grid;place-items:center;background:#D5CFF5;overflow:hidden}
+.hc-logo{width:clamp(160px,34%,420px);height:auto;display:block}
+@media(max-width:520px){.hinge-cover{aspect-ratio:4/3}}
+
+/* ════ Visual storytelling pass ════ */
+/* Takeaway line under a heading: readable on a skim */
+.gist{margin:6px 0 18px;padding:12px 18px;border-left:3px solid var(--lime);background:var(--sage-bg);
+  border-radius:0 14px 14px 0;font-size:1.04rem;font-weight:600;color:var(--olive);line-height:1.45}
+.gist span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-ink);margin-bottom:3px}
+
+/* RVFB barrier → fix rows, in RVFB's brand colors */
+.bxs{display:grid;gap:16px;margin:22px 0 8px}
+.bx{display:grid;grid-template-columns:minmax(0,1fr) 34px 180px minmax(0,1fr);align-items:center;gap:16px;
+  padding:16px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--rule)}
+.bx-q{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px;border-radius:16px;
+  background:#2E3192;color:#fff}
+.bx-q b{font-family:var(--display);font-weight:400;font-size:1.22rem;line-height:1.25}
+.bx-q span:last-child{font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.82)}
+.bx-k{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.bx-q .bx-k{color:#F7A84A}
+.bx-arr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#12A39A;color:#fff;font-weight:700}
+.bx-fix{display:block;height:170px;border-radius:12px;overflow:hidden;background:#EAF6F4;cursor:zoom-in}
+.bx-fix img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s ease}
+.bx-fix:hover img{transform:scale(1.04)}
+.bx-f{display:flex;flex-direction:column;gap:5px}
+.bx-f .bx-k{color:#12A39A}
+.bx-f b{font-size:1.02rem;color:var(--olive);line-height:1.3}
+.bx-f span:last-child{font-size:.9rem;line-height:1.5}
+@media(max-width:760px){
+  .bx{grid-template-columns:110px minmax(0,1fr)}
+  .bx-q{grid-column:1/-1}.bx-arr{display:none}.bx-fix{height:120px}
+}
+
+/* Dropped directions: idea, crossed out, with the verdict */
+.dxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+@media(max-width:620px){.dxs{grid-template-columns:1fr}}
+.dx{padding:20px 20px 18px;border-radius:var(--r-card);background:var(--card);border:1px dashed var(--rule)}
+.dx-ic{width:46px;height:46px;padding:6px;border-radius:14px;background:#EAF6F4;display:block;margin-bottom:12px}
+.dx-ic g{fill:none;stroke:#2E3192;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dx-x{stroke:#E5197A;stroke-width:3;stroke-linecap:round}
+.dx h3{font-size:1rem;margin:0 0 8px;line-height:1.3}
+.dx p{font-size:.88rem;line-height:1.5;margin:0 0 6px}
+.dx p b{color:var(--olive)}
+.dx-in{padding-top:8px;border-top:1px solid var(--rule);margin-top:8px!important}
+.dx-in b{color:#12A39A!important}
+
+/* What I owned: role chips + four role cards */
+.rc-top{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.rc-top span{padding:8px 16px;border-radius:999px;background:var(--sage-bg);font-size:.9rem;color:var(--olive)}
+.rcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:10px}
+.rc{padding:20px 22px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--rule)}
+.rc-k{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--lime);color:#485922}
+.rc h3{font-size:1.02rem;margin:10px 0 8px;line-height:1.3}
+.rc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rc li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.45}
+.rc li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--sage-ink)}
+@media(max-width:700px){.rcs{grid-template-columns:1fr}}
+
+/* ── Loko visuals, in the app's palette: cream #E7E6DA, espresso #2B2015, forest #3A5214 ── */
+.lk-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#3A5214;margin-bottom:8px}
+.lk-spots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.lk-spots span{padding:7px 14px;border-radius:999px;background:#E7E6DA;color:#2B2015;font-size:.85rem;font-weight:600}
+.lk-spots span.on{background:#2B2015;color:#F3F1E7}
+.lk-spots i{font-style:normal;font-weight:500;opacity:.7;margin-left:4px;font-size:.78rem}
+.lk-obs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.lk-obs-col{padding:18px 20px;border-radius:var(--r-card);background:#E7E6DA}
+.lk-obs-col.no{background:#2B2015;color:#F3F1E7}
+.lk-obs-col.no .lk-k{color:#E2C48E}
+.lk-obs ul,.lk-land ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.lk-obs li,.lk-land li{position:relative;padding-left:20px;font-size:.92rem;line-height:1.45}
+.lk-obs .yes li::before,.lk-land .yes li::before{content:"\2713";position:absolute;left:0;color:#3A5214;font-weight:700}
+.lk-obs .no li::before,.lk-land .no li::before{content:"\2715";position:absolute;left:0;color:#E2C48E;font-weight:700}
+.lk-obs-q{grid-column:1/-1;margin:0;padding:12px 18px;border-radius:14px;background:var(--sage-bg);font-size:.93rem;color:var(--olive)}
+
+.lk-ppl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 18px}
+.lk-p{padding:20px 22px;border-radius:var(--r-card);background:#E7E6DA;display:flex;flex-direction:column;gap:8px}
+.lk-p .lk-k{margin:0}
+.lk-p-sub{margin:0;font-size:.86rem;color:#5b5446}
+.lk-p blockquote{margin:4px 0;padding:14px 16px;background:#F7F6EF;border-left:3px solid #3A5214}
+.lk-p blockquote p{font-size:.98rem;margin:0}
+.lk-tags{display:flex;flex-wrap:wrap;gap:6px}
+.lk-tags i{font-style:normal;font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px;background:#2B2015;color:#F3F1E7}
+.lk-p-want{margin:0;font-size:.88rem;line-height:1.45}
+
+.lk-pilot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.lk-pilot>div{padding:16px 18px;border-radius:var(--r-card);background:#F7F6EF;border:1px dashed #C9C6B4;display:flex;flex-direction:column;gap:4px}
+.lk-pilot b{font-size:.98rem;color:#2B2015}
+.lk-pilot>div>span:last-child{font-size:.86rem;line-height:1.45}
+.lk-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2B2015;color:#F3F1E7;font-size:.78rem;font-weight:700;margin-bottom:4px}
+.lk-pilot-fix{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;background:#3A5214;color:#F3F1E7;font-size:.93rem;line-height:1.5}
+.lk-pilot-fix b{color:#D6E9A6}
+
+.lk-fr{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:14px;align-items:center;margin:20px 0 14px;
+  padding:18px;border-radius:var(--r-card);background:#E7E6DA}
+.lk-fr-col{display:grid;gap:8px;align-content:start}
+.lk-fr-i{padding:10px 14px;border-radius:12px;background:#F7F6EF;display:flex;flex-direction:column;gap:2px}
+.lk-fr-i b{font-size:.92rem;color:#2B2015}
+.lk-fr-i span{font-size:.8rem;line-height:1.4;color:#5b5446}
+.lk-fr-i.hi{background:#3A5214}
+.lk-fr-i.hi b{color:#fff}.lk-fr-i.hi span{color:rgba(255,255,255,.82)}
+.lk-fr-i em{font-style:normal;align-self:flex-start;margin-top:5px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#D6E9A6;color:#2B3D0E}
+.lk-fr-arr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2B2015;color:#F3F1E7;font-weight:700}
+
+.lk-flow{display:grid;gap:10px;margin:16px 0 18px}
+.lk-flow-row{padding:14px 18px;border-radius:var(--r-card);background:#E7E6DA}
+.lk-flow-row.new{background:#3A5214}
+.lk-flow-row.new .lk-k{color:#D6E9A6}
+.lk-flow ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lk-flow li{padding:7px 14px;border-radius:999px;background:#F7F6EF;color:#2B2015;font-size:.88rem;font-weight:600}
+.lk-flow li+li::before{content:"\2192";margin:0 10px 0 -2px;color:#8a8574}
+.lk-flow li{display:flex;align-items:center}
+.lk-flow .old li:last-child{background:#2B2015;color:#F3F1E7}
+.lk-flow .new li{background:rgba(255,255,255,.14);color:#fff}
+.lk-flow .new li+li::before{color:#D6E9A6}
+.lk-flow .new li:last-child{background:#D6E9A6;color:#2B3D0E}
+
+.lk-door{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 18px}
+.lk-door>div{padding:16px 18px;border-radius:var(--r-card);background:#E7E6DA;display:flex;flex-direction:column;gap:3px}
+.lk-door>div.on{background:#2B2015;color:#F3F1E7}
+.lk-door>div.on .lk-k{color:#E2C48E}
+.lk-door .lk-k{margin-bottom:4px}
+.lk-door b{font-size:1rem}
+.lk-door>div>span:last-child{font-size:.86rem;line-height:1.45}
+
+.lk-land{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+.lk-land>div{padding:18px 20px;border-radius:var(--r-card);background:#E7E6DA}
+.lk-land>div.no{background:#2B2015;color:#F3F1E7}
+.lk-land>div.no .lk-k{color:#E2C48E}
+.lk-land-q{grid-column:1/-1;margin:0;padding:12px 18px;border-radius:14px;background:var(--sage-bg);font-size:.93rem;color:var(--olive)}
+
+@media(max-width:700px){
+  .lk-obs,.lk-ppl,.lk-land{grid-template-columns:1fr}
+  .lk-pilot{grid-template-columns:1fr}
+  .lk-fr,.lk-door{grid-template-columns:1fr}.lk-fr-arr{transform:rotate(90deg);justify-self:center}
+}
+/* Loko feature demos: a phone running each screen's own short loop */
+.feat-stage{position:relative;aspect-ratio:1/2;max-width:280px;width:100%;margin:0 auto}
+/* clean phone frame (after annie-chang.com): thin black bezel, slim silver rim, soft shadow, no buttons */
+.feat-stage .demo.bare .demo-phone{height:97%;background:#0d0d0f;
+  box-shadow:0 0 0 1.5px #d4d6da,0 0 0 3px #a9acb2,0 0 0 3.5px rgba(0,0,0,.18),0 18px 36px -16px rgba(30,30,20,.28)}
+.feat-stage .pb{display:none}
+.feat-stage .demo-screen{background:#E4E4D8}
+.feat-stage .demo-screen::after{display:none}
