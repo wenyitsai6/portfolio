@@ -12,10 +12,12 @@
                 extra.drag:   [dx, dy] — the finger drags instead of tapping (a swipe)
                 extra.fail:   the tap lands but nothing happens (red ripple) — a dead end
                 extra.look:   no tap: the element is only pointed out
+                extra.glide:  slowly scroll to this offset over extra.ms, no tap
                 extra.path:   [[x, y], ...] — the finger wanders here first (searching)
                 extra.note:   {n, t, s} — a callout beside the phone: number, title, evidence
                 extra.zoom:   s — the camera moves in s times on the element (close-up), and
                               back out on the next step that has no zoom
+   d.speed      optional pace multiplier (default 1; higher is faster)
    d.bg         optional CSS background for the stage (e.g. the product's brand colors)
    opts.bare    no backdrop behind the phone (the host supplies one) */
 window.wtDemo = function (host, d, opts) {
@@ -63,7 +65,8 @@ window.wtDemo = function (host, d, opts) {
     var a = pct(t[0], t[1], t[2]), b = pct(t[0], t[1] + t[3], t[2] + t[4]);
     return { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] };
   }
-  function at(fn, ms) { p.timers.push(setTimeout(fn, ms)); }
+  var pace = d.speed || 1;                                   /* d.speed: 1.4 = 40% faster */
+  function at(fn, ms) { p.timers.push(setTimeout(fn, ms / pace)); }
   function dotAt(x, y) { dot.style.left = x + '%'; dot.style.top = y + '%'; }
   function lift() { dot.classList.remove('show', 'press', 'moving', 'fail'); }
   function clearMarks() {
@@ -136,6 +139,19 @@ window.wtDemo = function (host, d, opts) {
   function step() {
     if (!p.on) return;
     var t = d.taps[p.k], ex = t[7] || {}, ms = camera(t, ex.zoom, !!ex.note);
+    if (ex.glide != null) {                                     /* slow read-through scroll, no tap */
+      var dur = (ex.ms || 4000) / pace;
+      at(function () {
+        var im = imgs[p.cur];
+        im.style.transition = 'opacity .3s ease,transform ' + dur + 'ms ease-in-out';
+        p.scroll = ex.glide; scrollTo(im, t[0], p.scroll, true);
+      }, ms + 600);
+      at(function () {
+        imgs[p.cur].style.transition = '';
+        p.k = (p.k + 1) % d.taps.length; at(step, 250);
+      }, ms + 600 + (ex.ms || 4000) + 500);
+      return;
+    }
     if (ex.scroll != null && ex.scroll !== p.scroll) {          /* drag the page up */
       dotAt(50, 74);
       at(function () { dot.classList.add('show'); }, ms + 120);

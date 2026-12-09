@@ -169,25 +169,15 @@ LOKO_FEATS = {
         "taps": [
             [0, 90, 538, 225, 36, 1, "Create account"],
             [1, 98, 550, 205, 45, 2, "My Profile"],
-            [2, 22, 60, 374, 200, 2, "Business name and location", {"look": True}],
-            [2, 22, 290, 374, 100, 2, "What type of business", {"look": True}],
-            [2, 22, 400, 374, 290, 2, "A short description", {"look": True}],
-            [2, 20, 705, 375, 180, 2, "Who you want to work with", {"scroll": 543, "look": True}],
-            [2, 20, 920, 375, 110, 2, "Collaboration goals", {"look": True}],
-            [2, 20, 1060, 375, 90, 2, "Photos of the space", {"look": True}],
-            [2, 20, 1165, 375, 95, 2, "Social media", {"look": True}],
+            [2, 0, 0, 0, 0, 2, "Scroll the profile setup", {"glide": 543, "ms": 2500}],
             [2, 88, 1307, 225, 36, 3, "Save profile"],
             [3, 11, 241, 374, 358, 0, "Straight to the first matches"]]}, ensure_ascii=True),
     "FEAT_HOME": _lk([1, 2, 3], [
         [0, 11, 241, 374, 358, 1, "Swipe a cafe card", {"drag": [-150, 0]}],
         [1, 17, 238, 364, 348, 2, "Open their profile"],
-        [2, 28, 2605, 52, 44, 0, "Back home", {"scroll": 1822}]]),
-    "FEAT_PROFILE": _lk([3], [
-        [0, 14, 540, 372, 240, 0, "What they do", {"look": True}],
-        [0, 14, 1225, 372, 260, 0, "Collaboration goals", {"scroll": 1000, "look": True}],
-        [0, 16, 1800, 384, 290, 0, "Hosting and past collaborations", {"scroll": 1450, "look": True}],
-        [0, 16, 2108, 382, 280, 0, "You have a lot in common", {"scroll": 1822, "look": True}],
-        [0, 0, 140, 402, 260, 0, "Back to the top", {"scroll": 0, "look": True}]]),
+        [2, 0, 0, 0, 0, 2, "Read the profile", {"glide": 1822, "ms": 6000}],
+        [2, 16, 2108, 382, 280, 2, "You have a lot in common", {"look": True}],
+        [2, 28, 2605, 52, 44, 0, "Back home"]]),
     "FEAT_EXPLORE": _lk([4, 5], [
         [0, 336, 121, 31, 31, 1, "Open filters"],
         [1, 210, 773, 154, 35, 0, "Apply filters"]]),
@@ -222,10 +212,10 @@ LOKO_CARD = card(
 # (Final Report, HCDE 417, Dec 2025). Boxes are in screen px (442 x 903); each note cites
 # the report's finding number and evidence.
 HINGE_DEMO = json.dumps({
-    "vw": 442, "vh": 903, "fit": "top",
+    "vw": 442, "vh": 903, "fit": "top", "speed": 1.4,
     "screens": [{"src": f"img/hinge-proto/{i:02d}.webp", "h": 903} for i in range(1, 7)],
     "taps": [
-        [0, 10, 165, 420, 80, 0, "Life partner vs long-term", {"look": True, "zoom": 1.9,
+        [0, 10, 215, 420, 122, 0, "Life partner vs long-term", {"look": True, "zoom": 1.9,
             "note": {"n": "1.5", "t": "Unclear terminology",
                      "s": "2 participants couldn't tell “life partner” from “long-term”"}}],
         [0, 383, 843, 50, 50, 1, "Next"],
@@ -470,7 +460,7 @@ work = f"""
 # RVFB CASE STUDY
 # ═══════════════════════════════════════════════════════════════
 rvfb = """
-<div class="cs-hero">
+<div class="cs-hero t-rvfb">
   <div class="wrap">
     <div class="cs-cover">
       <figure class="hero-shot"><img src="img/rvfb/team.webp" alt="Team Covalence at the HCDE Capstone Showcase in matching shirts, beside the RVFB pole banner and project poster">
@@ -489,46 +479,42 @@ rvfb = """
           <div class="fact"><span class="label">My role</span><b class="fact-list"><span>Lead Designer</span><span>UX Researcher</span><span>Project Manager (Phase 3)</span></b></div>
           <div class="fact"><span class="label">Skills</span><b class="fact-list"><span>User Research</span><span>Prototyping</span><span>Project Management</span><span>Cross-functional Collaboration</span></b></div>
           <div class="fact"><span class="label">Team</span><b class="fact-list"><span>Wenyi Tsai</span><span>Michelle Nguyen</span><span>Justis Peppin</span><span>Angel Torres-Puga</span></b></div>
-          <div class="fact"><span class="label">Timeline</span><b class="fact-list"><span>Winter–Spring 2026</span><span>2 quarters</span></b></div>
+          <div class="fact"><span class="label">Timeline</span><b class="fact-list"><span>Jan–Jun 2026</span></b></div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="narrow cs-body">
+<div class="narrow cs-body t-rvfb">
   <section style="padding-top:44px">
 
+    <p class="sx-eb">Overview</p>
     <h2 data-toc="Overview">At a glance</h2>
-    <div class="figs rv">
-      <div class="fig"><b>53.8%</b><span>of surveyed residents had never heard of RVFB</span></div>
-      <div class="fig"><b>6</b><span>languages our community survey ran in</span></div>
-      <div class="fig"><b>15</b><span>conversations: 10 on site, 5 in-depth interviews</span></div>
+    <div class="sx-stats rvfb rv">
+      <div><b>53.8%</b><span>of surveyed residents had never heard of RVFB</span></div>
+      <div><b>6</b><span>languages our community survey ran in</span></div>
+      <div><b>15</b><span>conversations: 10 on site, 5 in-depth interviews</span></div>
     </div>
-    <div class="tldr rv">
-      <p><b>Problem.</b> People traveling across Seattle used the food bank more than the neighbors on
-        its doorstep. Supply and hours didn't explain it.</p>
-      <p><b>What we learned.</b> Neighbors didn't know it was there, felt ashamed to be seen going,
-        couldn't find the entrance, and rarely saw information in their language. It was a trust
-        problem, not a logistics one.</p>
-      <p><b>What I designed.</b> A physical, multilingual outreach system that meets people where they
-        already are: bus shelters and transit, pole banners on Rainier Avenue, flyers with QR codes, and
-        a tote bag that makes the food bank look like any other neighborhood resource.</p>
-      <p><b>Outcome.</b> RVFB is using the work as the roadmap for its future outreach strategy, and its
-        leaders have reached out to King County Metro for pricing to run our bus ads. The project won
-        HCDE's 2026 Undergraduate Capstone Award for Engagement.</p>
+    <div class="sx-glance rvfb rv">
+      <div><span class="sx-k">The problem</span><b>Neighbors on its doorstep used the food bank less than people traveling across Seattle.</b></div>
+      <div><span class="sx-k">What we learned</span><b>A trust problem, not logistics: unknown, stigmatized, hard to find, and not in their language.</b></div>
+      <div class="on"><span class="sx-k">What I designed</span><b>A multilingual outreach system: bus shelters, transit, pole banners, QR flyers and a tote.</b></div>
+      <div><span class="sx-k">Outcome</span><b>RVFB's outreach roadmap, with Metro pricing requested. Won HCDE's 2026 Capstone Award for Engagement.</b></div>
     </div>
 
-    <h2 data-toc="The Challenge">The Challenge: the closest neighbors weren't walking in</h2>
-    <p class="gist"><span>In short</span>Neighbors living steps away were the least likely to walk in.</p>
-    <p>RVFB serves one of Seattle's most diverse neighborhoods, and anyone can use it, regardless of
-      income, housing or immigration status. Yet staff noticed something odd: most of their in-person
-      shoppers traveled in from outside the neighborhood, while residents living nearby were
-      underrepresented.</p>
-    <p>RVFB's brief asked us to find out <em>why</em> neighbors weren't using the food bank, and
-      <em>how</em> to change it. We framed one question for the whole project:</p>
-    <blockquote class="hmw"><p>How might we increase engagement, trust and perceived accessibility among
-      nearby residents who are not currently using RVFB's services?</p></blockquote>
+    <p class="sx-eb">The Challenge</p>
+    <h2 data-toc="The Challenge">The closest neighbors weren't walking in</h2>
+    <p class="sx-sub">RVFB serves anyone, in one of Seattle's most diverse neighborhoods. Staff noticed who was
+      missing.</p>
+    <div class="sx-vs rvfb rv">
+      <div><span class="sx-k">Who shopped in person</span><b>Mostly people traveling in from outside the neighborhood</b></div>
+      <span class="vs">vs</span>
+      <div class="on"><span class="sx-k">Who was missing</span><b>Residents living steps away</b></div>
+    </div>
+    <div class="sx-ps rvfb rv"><span class="sx-k">Problem statement</span>
+      <p>How might we increase <mark>engagement</mark>, <mark>trust</mark> and <mark>perceived accessibility</mark>
+        among <mark>nearby residents</mark> who are not currently using RVFB's services?</p></div>
 
     <h2 data-toc-skip>What neighbors struggled with, and what I changed</h2>
     <p>Our field study, survey and interviews pointed to the same four barriers. Each design decision
@@ -697,17 +683,6 @@ rvfb = """
           code for other languages.</p></div>
     </div>
 
-    <h2 data-toc-skip>Tested with the community and RVFB</h2>
-    <p class="gist"><span>In short</span>Residents responded to dignity over need, and to materials in their own languages and faces.</p>
-    <div class="impact rv">
-      <div class="imp"><span class="imp-k">Community feedback sessions</span><b>Does it lower the barrier?</b>
-        <span>Structured 30–45 minute sessions testing each concept against stigma, visibility, wayfinding
-          and language. The feedback decided which concepts we refined for the final set.</span></div>
-      <div class="imp"><span class="imp-k">Stakeholder review</span><b>Will RVFB use it?</b>
-        <span>We presented the final mockups to RVFB's marketing team and senior leadership, who took the
-          work forward into their outreach planning.</span></div>
-    </div>
-
     <h2 data-toc="Impact">Impact</h2>
     <p>The work didn't stop at the showcase. RVFB's leadership took the designs forward into real
       planning:</p>
@@ -751,7 +726,7 @@ rvfb = """
     <div class="rc-top rv"><span><b>Design lead</b> · the whole project</span><span><b>Project manager</b> · Phase 3, research to real designs</span></div>
     <div class="rcs">
       <div class="rc rv"><span class="rc-k">Design leadership</span><h3>Led the outreach system from concept to printed pieces</h3>
-        <ul><li>Set the visual direction for bus, transit, banner, flyer, tote and stickers</li><li>Tested every piece: <em>legible</em>, <em>realistic</em> to produce, tied to a real barrier</li><li>Brought concepts to community sessions and RVFB leadership</li></ul></div>
+        <ul><li>Set the visual direction for bus, transit, banner, flyer, tote and stickers</li><li>Held every piece to three checks: <em>legible</em>, <em>realistic</em> to produce, tied to a real barrier</li><li>Presented the designs to RVFB's marketing team and leadership for feedback and approval</li></ul></div>
       <div class="rc rv"><span class="rc-k">Research</span><h3>Grounded the work in what we observed</h3>
         <ul><li>Field study walkthrough and photo documentation</li><li>Contributed to the cultural synthesis behind our segments</li><li>Ran an in-depth interview; reviewed the translated surveys</li></ul></div>
       <div class="rc rv"><span class="rc-k">Recruitment</span><h3>Got the right people into the study</h3>
@@ -768,10 +743,9 @@ rvfb = """
         with interpreters.</li>
       <li><b>Have native speakers check every translation.</b> Our six-language surveys were translated with
         AI. I reviewed them, but I'd have native speakers check each version and pilot it before launch.</li>
-      <li><b>Bring RVFB and community partners in before designs are set.</b> I'd share early sketches, and
-        treat faith groups and childcare providers as research partners, not just places to post flyers.</li>
-      <li><b>Plan for what RVFB can produce and measure.</b> Multilingual materials at scale take capacity RVFB
-        doesn't have yet. I'd plan translation and printing with them from day one, and track first visits.</li>
+      <li><b>Design with stakeholders, not just present to them.</b> With a busy RVFB team and a tight
+        timeline, we mostly shared finished designs for feedback and approval. Next time I'd bring RVFB and
+        community partners in early to co-design.</li>
       <li><b>Set expectations earlier as PM.</b> When replies were slow, recruitment slipped. I'd set owners
         and deadlines on day one and ask for help sooner.</li>
     </ol>
@@ -793,7 +767,8 @@ rvfb = """
 # LOKO CASE STUDY
 # ═══════════════════════════════════════════════════════════════
 loko = """
-<div class="cs-hero">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+<div class="cs-hero t-loko">
   <div class="wrap">
     <div class="cs-cover">
       <div class="phone-trio" aria-hidden="true">
@@ -823,126 +798,90 @@ loko = """
   </div>
 </div>
 
-<div class="narrow cs-body">
+<div class="narrow cs-body sx t-loko">
   <section style="padding-top:44px">
 
+    <p class="sx-eb">Overview</p>
     <h2 data-toc="Overview">At a glance</h2>
-    <div class="tldr rv">
-      <p><b>The need.</b> Getting a small business off the ground is slow and lonely. Owners want to team
-        up with neighbors for pop-ups, events and shared customers, but there's no structured way to find
-        out who's a good fit, and no time to go looking.</p>
-      <p><b>My part.</b> Helping shape the project plan and research questions, a field study, two owner
-        interviews and both co-design sessions. I proposed the swipe-based matching concept and designed
-        the core screens and visual style.</p>
-      <p><b>What we designed.</b> Loko, a service that helps local businesses discover compatible partners,
-        start a conversation and plan collaborations together, delivered as a mobile app prototype and a
-        narrative video.</p>
-      <p><b>Where it landed.</b> A course concept, presented to 15+ classmates, professors and industry
-        guests at our final showcase. Feedback praised the idea and the craft, and pushed us to make the
-        matching smarter and give owners a reason to keep coming back.</p>
+    <div class="sx-glance rv">
+      <div><span class="sx-k">The need</span><b>Owners want local partners, but have no time or easy way to find a good fit.</b></div>
+      <div><span class="sx-k">My part</span><b>Shaped the research, ran a field study, two interviews and both co-design sessions. Proposed swipe matching and designed the core screens.</b></div>
+      <div><span class="sx-k">What we made</span><b>Loko: a mobile app to match, message and plan collaborations, plus a narrative video.</b></div>
+      <div><span class="sx-k">Where it landed</span><b>Presented to 15+ classmates, professors and industry guests at our final showcase.</b></div>
     </div>
 
-    <h2 data-toc="The Challenge">The Challenge: owners want partners, not another chore</h2>
-    <p class="gist"><span>In short</span>Owners already wanted to collaborate. What was missing was an easy way to find the right people.</p>
-    <p>Our course brief was broad: help small, local businesses build stronger connections with their
-      communities. Around Seattle's U-District, the cafés and shops we looked at already had what community
-      needs: welcoming spaces, people who stayed, and owners who wanted to work with other local brands.</p>
-    <p>What they didn't have was time. Owners run the business in the gaps of a shift, and finding, vetting and reaching out to partners is one more job that never gets done. The wish to
-      collaborate was already there. What was missing was an easy way to find the right people.</p>
-    <blockquote class="hmw"><p>How might we help local businesses build stronger community engagement
-      through events, collaborations and social connection?</p></blockquote>
+    <p class="sx-eb">The Challenge</p>
+    <h2 data-toc="The Challenge">Owners want partners, not another chore</h2>
+    <p class="sx-sub">Around Seattle's U-District, cafés already had the space and the will to collaborate. What
+      they lacked was time to find the right people.</p>
+    <div class="sx-ps rv"><span class="sx-k">Problem statement</span>
+      <p>How might we help <mark>local businesses</mark> build stronger community engagement through
+        <mark>events</mark>, <mark>collaborations</mark> and <mark>social connection</mark>?</p></div>
 
-    <h2 data-toc="Research">How we researched it</h2>
-    <p>We used four methods, each one building on what the last had shown us.</p>
+    <p class="sx-eb">Research</p>
+    <h2 data-toc="Research">Four methods, each building on the last</h2>
+    <div class="sx-stats rv">
+      <div><b>4</b><span>U-District spots observed</span></div>
+      <div><b>4</b><span>interviews with owners and a customer</span></div>
+      <div><b>2</b><span>co-design sessions, piloted first</span></div>
+      <div><b>387</b><span>notes synthesized</span></div>
+    </div>
 
-    <h3>1 · Field studies at four U-District spots</h3>
-    <p>We split up to observe four businesses, looking at how people use the space, how staff and customers
-      interact, and any sign of events or partnerships. I spent an hour at Mee Sum.</p>
+    <h3><i class="sx-n">01</i> Field study · I observed Mee Sum for an hour</h3>
     <div class="lk-spots rv"><span class="on">Mee Sum <i>mine</i></span><span>Bulldog News</span><span>Cafe Allegro</span><span>Leon Coffee House</span></div>
     <div class="lk-obs rv">
       <div class="lk-obs-col yes"><span class="lk-k">Ready for community</span>
-        <ul><li>Students stayed and studied for close to an hour</li><li>Board games and a shelf of comics</li>
-          <li>Warm lighting and enough quiet to talk</li></ul></div>
+        <ul><li>Students stayed close to an hour</li><li>Board games and comics</li><li>Warm and quiet enough to talk</li></ul></div>
       <div class="lk-obs-col no"><span class="lk-k">But no way to make it happen</span>
-        <ul><li>No flyers on the walls</li><li>The cashier sweeping between orders</li>
-          <li>Seemingly the only staff member fluent in English</li></ul></div>
-      <p class="lk-obs-q">My field note: <b>“would be a good space for social events.”</b> The people running it had no time or channel to make it happen.</p>
+        <ul><li>No flyers on the walls</li><li>The cashier sweeping between orders</li><li>One staff member fluent in English</li></ul></div>
+      <p class="lk-obs-q">My field note: <b>“would be a good space for social events.”</b></p>
     </div>
 
-    <h3>2 · Interviews</h3>
-    <p>I wrote our interview guide from what the field studies raised, then interviewed two owners, with
-      teammates taking notes and asking follow-ups. Teammates interviewed George Coffee &amp; Pastries and a
-      café customer, and we added secondary research on Seattle cafés such as Offline Coffee and Yoka Tea.</p>
+    <h3><i class="sx-n">02</i> Interviews · I wrote the guide and interviewed two owners</h3>
     <div class="lk-ppl">
       <div class="lk-p rv"><span class="lk-k">Café co-owner · Grean Matcha</span>
-        <p class="lk-p-sub">Grew the café out of a pop-up</p>
-        <blockquote><p>Time and capacity are probably the biggest challenges. Running the day-to-day business
-          already takes a lot of energy.</p></blockquote>
-        <div class="lk-tags"><i>Time</i><i>Capacity</i></div>
-        <p class="lk-p-want"><b>Wants:</b> “stronger connections with local organizations or student groups.”</p></div>
+        <blockquote><p>Time and capacity are probably the biggest challenges.</p></blockquote>
+        <div class="lk-tags"><i>Time</i><i>Capacity</i></div></div>
       <div class="lk-p rv"><span class="lk-k">HCDE PhD graduate · opening a café</span>
-        <p class="lk-p-sub">Three years in; weekly pay-it-forward pop-ups in a church space</p>
         <blockquote><p>Everything is in one place.</p></blockquote>
-        <div class="lk-tags"><i>Time</i><i>Money</i><i>Permits</i></div>
-        <p class="lk-p-want"><b>Hard part:</b> other owners were too busy to ask for advice, and getting a community onto one more platform is hard.</p></div>
+        <div class="lk-tags"><i>Time</i><i>Money</i><i>Permits</i></div></div>
     </div>
 
-    <h3>3 · Co-design, piloted first</h3>
-    <p>I designed our co-design protocol: the activities, session structure and who to invite. We piloted
-      it in class first, and it broke in three places:</p>
-    <div class="lk-pilot rv">
-      <div><span class="lk-n">1</span><b>Grouping was unclear</b><span>Participants weren't sure how to group their sticky notes.</span></div>
-      <div><span class="lk-n">2</span><b>Jargon got in the way</b><span>Our design language confused people.</span></div>
-      <div><span class="lk-n">3</span><b>Role-play fell flat</b><span>People couldn't act out a job they'd never done.</span></div>
-      <p class="lk-pilot-fix"><b>So I</b> simplified the language and reworked the activities, then facilitated
-        two real sessions: a student organization (RSO) group, and Grean Matcha's co-owner and manager with a customer.</p>
+    <h3><i class="sx-n">03</i> Co-design · I designed the protocol and piloted it first</h3>
+    <div class="sx-proc rv">
+      <div><span class="sx-k">Step 1</span><b>Pilot in class</b><span>I tested the protocol on classmates first.</span></div>
+      <div class="bad"><span class="sx-k">It broke</span><ul><li>Grouping was unclear</li><li>Jargon got in the way</li><li>Role-play fell flat</li></ul></div>
+      <div><span class="sx-k">I fixed it</span><ul><li>Simplified the language</li><li>Reworked the activities</li></ul></div>
+      <div class="good"><span class="sx-k">2 real sessions</span><ul><li>A student organization (RSO)</li><li>Grean Matcha's co-owner, manager and a customer</li></ul></div>
     </div>
-    <p>Mixing owners, staff, customers and students was deliberate. Loko had to work for everyone on both
-      sides of a collaboration, and those sessions gave us the sharpest findings of the project:</p>
     <div class="media-row rv">
       <figure class="shot-fig"><a class="shot tall" href="img/loko/cd-0.webp" data-zoom><img src="img/loko/cd-0.webp" alt="Participants gathered around a table writing and sorting sticky notes during a co-design session" loading="lazy"></a>
-        <figcaption><b>A session in progress</b> · participants writing and sorting ideas together.</figcaption></figure>
+        <figcaption><b>Two sessions</b> · students, owners, staff and a customer.</figcaption></figure>
       <div class="media-text">
-    <ul class="keys">
-      <li><b>Profit comes first.</b> A collaboration has to be a win-win. One example was a fundraiser where
-        the café gave a student club a share of drink sales.</li>
-      <li><b>Not with competitors.</b> The owner wouldn't partner with another matcha shop, so “similar” isn't
-        always “compatible.”</li>
-      <li><b>Track record matters.</b> Owners judge a potential partner by their history and past
-        turnout.</li>
-      <li><b>Downloads are a barrier.</b> <em>“If I had to download an app to use it, it's
-        inconvenient… maybe a directory or a website.”</em></li>
-    </ul>
+        <span class="lk-k">What owners told us</span>
+        <ol class="sx-list dots">
+          <li><b>Profit comes first.</b> It has to be a win-win.</li>
+          <li><b>Not with competitors.</b> “Similar” isn't “compatible.”</li>
+          <li><b>Track record matters.</b> Past turnout decides.</li>
+          <li><b>Downloads are a barrier.</b> <em>“maybe a directory or a website.”</em></li>
+        </ol>
       </div>
     </div>
-    <div class="shots two cd-notes">
+    <div class="shots three cd-notes">
       <figure class="shot-fig rv"><a class="shot" href="img/loko/cd-3.webp" data-zoom><img src="img/loko/cd-3.webp" alt="Sticky notes listing what makes a good partner: past collaborations, alignment with the business, whether they can draw an audience, a win-win, average turnout per pop-up" loading="lazy"></a>
-        <figcaption><b>What makes a good partner</b> · past collaborations, alignment, whether they can draw
-          an audience, and a win-win.</figcaption></figure>
+        <figcaption><b>A good partner</b> · history, alignment, audience.</figcaption></figure>
       <figure class="shot-fig rv"><a class="shot" href="img/loko/cd-1.webp" data-zoom><img src="img/loko/cd-1.webp" alt="Sticky notes from the student organization session grouped under customer incentives, club and business incentives, marketing, and constraints" loading="lazy"></a>
-        <figcaption><b>The student club's view</b> · incentives for members and businesses, marketing
-          channels, and constraints like campus policies.</figcaption></figure>
+        <figcaption><b>The student club</b> · incentives and constraints.</figcaption></figure>
+      <figure class="shot-fig rv"><a class="shot" href="img/loko/cd-4.webp" data-zoom><img src="img/loko/cd-4.webp" alt="Customer sticky notes grouped under Learning, Familiarity and Friends" loading="lazy"></a>
+        <figcaption><b>Why customers come</b> · learning, familiarity, friends.</figcaption></figure>
     </div>
-    <div class="media-row rv cd-flip">
-      <div class="media-text">
-        <p>We also asked participants to think as customers. Their notes were clear about what gets them to
-          an event: learning something new, <em>“a brand I already know about,”</em> and going with
-          friends.</p>
-      </div>
-      <figure class="shot-fig"><a class="shot" href="img/loko/cd-4.webp" data-zoom><img src="img/loko/cd-4.webp" alt="Customer sticky notes grouped under Learning, Familiarity and Friends" loading="lazy"></a>
-        <figcaption><b>Why customers show up</b> · learning, familiarity, friends.</figcaption></figure>
-    </div>
-    <p class="cap-note">Click any photo to read the notes up close.</p>
 
-    <h3>4 · Synthesis</h3>
-    <p>Together, we sorted 387 notes into an affinity diagram, then distilled six findings and five design
-      recommendations.</p>
+    <h3><i class="sx-n">04</i> Synthesis · 387 notes became 6 findings and 5 recommendations</h3>
     <div class="shots two">
       <figure class="shot-fig rv"><a class="shot tall" href="img/loko/affinity.webp" data-zoom><img src="img/loko/affinity.webp" alt="Affinity diagram of research notes grouped into themes" loading="lazy"></a>
-        <figcaption><b>Affinity diagram</b> · 387 notes from field studies and interviews.</figcaption></figure>
+        <figcaption><b>Affinity diagram</b> · click to enlarge.</figcaption></figure>
       <figure class="shot-fig rv"><a class="shot tall" href="img/loko/findings.webp" data-zoom><img src="img/loko/findings.webp" alt="Findings board: six categories of research findings from the FigJam file" loading="lazy"></a>
-        <figcaption><b>Findings by category</b> · the six clusters we pulled from the affinity diagram.
-          Click either to enlarge.</figcaption></figure>
+        <figcaption><b>Findings by category</b> · six clusters.</figcaption></figure>
     </div>
     <div class="lk-fr rv">
       <div class="lk-fr-col"><span class="lk-k">6 findings</span>
@@ -963,31 +902,24 @@ loko = """
       </div>
     </div>
 
-    <h2 data-toc-skip>Mapping the service</h2>
-    <p class="gist"><span>In short</span>Three maps showed where partnering breaks down, who counts as a partner, and the gap we missed in matching.</p>
-    <p>We built three maps to see Loko as a service, not just a set of screens. Each taught us something
-      different, and one showed us where our thinking was thin.</p>
+    <p class="sx-eb">Service mapping</p>
+    <h2 data-toc-skip>Three maps showed where partnering breaks down</h2>
     <div class="shots wide">
       <figure class="shot-fig rv"><a class="shot" href="img/loko/journey.webp" data-zoom><img src="img/loko/journey.webp" alt="User journey map across five phases with actions, thoughts, emotions, pain points and opportunities" loading="lazy"></a>
-        <figcaption><b>Journey map</b> · a café owner looking for a partner, across five phases. Click to
-          read it at full size.</figcaption></figure>
+        <figcaption><b>Journey map</b> · no structured way to find a partner, outreach goes unanswered,
+          plans get scattered.</figcaption></figure>
     </div>
-    <p><b>The journey map</b> showed where the process breaks down: there's no structured way to find a
-      partner, outreach goes unanswered, and plans get scattered across messages.</p>
     <div class="shots two">
       <figure class="shot-fig rv"><a class="shot" href="img/loko-ecosystem.jpg" data-zoom><img src="img/loko-ecosystem.jpg" alt="Ecosystem map of relationships around a local café" loading="lazy"></a>
-        <figcaption><b>Ecosystem map</b> · who surrounds a local café.</figcaption></figure>
+        <figcaption><b>Ecosystem map</b> · partners aren't just other cafés: student groups, neighbors,
+          district events.</figcaption></figure>
       <figure class="shot-fig rv"><a class="shot" href="img/loko-blueprint.jpg" data-zoom><img src="img/loko-blueprint.jpg" alt="Service blueprint for the collaboration platform" loading="lazy"></a>
-        <figcaption><b>Service blueprint</b> · what has to happen behind each screen.</figcaption></figure>
+        <figcaption><b>Service blueprint</b> · matching was a single box, the gap our professor later
+          flagged.</figcaption></figure>
     </div>
-    <p><b>The ecosystem map</b> widened who counts as a partner. Student groups, neighboring shops and
-      district events all shape a café's community, not just other cafés.</p>
-    <p><b>The service blueprint</b> made the backstage visible: notifications, scheduling and the matching
-      system that would power discovery. Looking back, it also showed our blind spot. The matching system
-      was a single box. We never worked out what data it would need, which is the exact gap our professor
-      pointed to at the end.</p>
 
-    <h2 data-toc-skip>The key decision: matching instead of searching</h2>
+    <p class="sx-eb">Key decision</p>
+    <h2 data-toc-skip>I proposed matching instead of searching</h2>
     <div class="lk-flow rv">
       <div class="lk-flow-row old"><span class="lk-k">Searching today</span>
         <ol><li>Search</li><li>Vet</li><li>Cold message</li><li>Wait, often with no reply</li></ol></div>
@@ -998,90 +930,56 @@ loko = """
       <div class="pair rv">
         <div class="pain"><span class="tag-s">What I heard</span>
           <h3>No time to go looking</h3>
-          <p>Owners run the business in the gaps of a shift, <em>“when things slow down,”</em> and some juggle
-            other jobs. Searching, vetting and cold-messaging partners is one more task they never get
-            to.</p></div>
+          <p>Owners work in the gaps of a shift, <em>“when things slow down.”</em></p></div>
         <div class="fix"><span class="tag-f">What I proposed</span>
           <h3>Bring good matches to them</h3>
-          <p>A swipe-based home screen that serves up one relevant business at a time, so finding a partner
-            takes a few minutes between orders, and a mutual yes means both sides are already
-            interested.</p></div>
+          <p>One relevant business at a time. A mutual yes means both sides are interested.</p></div>
       </div>
     </div>
-    <p>I didn't want Loko to stop at the match. A swipe only starts a relationship, so I pushed for the
-      service to carry it further: direct messages, profiles rich enough to judge a partner, and tools to
-      plan and run events together. The goal was never more followers. It was making it easier to find
-      support and build something with your neighbors.</p>
-
-    <h3>Why an app, when an owner told us downloads are a barrier?</h3>
-    <p>We heard it in co-design: <em>“If I had to download an app to use it, it's inconvenient.”</em> We
-      planned both a website and an app, and with one quarter, designed mobile first because swiping,
-      replies and the day's plans happen on a phone between orders. The download is the trade-off, the same
-      adoption question our TA raised.</p>
+    <p class="sx-sub">Then past the match: I pushed for messaging, richer profiles and event tools, so a swipe
+      could become a real partnership.</p>
     <div class="lk-door rv">
-      <div><span class="lk-k">Website</span><b>The front door</b><span>A link an owner can open, nothing to install.</span></div>
+      <div><span class="lk-k">Website</span><b>The front door</b><span>Nothing to install.</span></div>
       <span class="lk-fr-arr" aria-hidden="true">&rarr;</span>
-      <div class="on"><span class="lk-k">App · designed first</span><b>Where collaborations live</b><span>For managing partners and events day to day.</span></div>
+      <div class="on"><span class="lk-k">App · designed first</span><b>Where collaborations live</b><span>Mobile first, despite the download trade-off.</span></div>
     </div>
 
-    <h2 data-toc-skip>From low-fidelity to final</h2>
-    <p>Our first wireframes laid out the structure. The final screens show how the concept sharpened.</p>
+    <p class="sx-eb">Iteration</p>
+    <h2 data-toc-skip>From wireframes to final screens</h2>
     <div class="ba rv">
       <div class="ba-col"><span class="ba-tag before">Low-fi</span>
         <a class="shot phone" href="img/loko/lofi-home.webp" data-zoom><img src="img/loko/lofi-home.webp" alt="Low-fidelity home screen: search bar, Match tabs and a stack of grey business cards to swipe, with pass, info and like buttons" loading="lazy"></a>
-        <p class="ba-cap">The wireframe: a search bar, Match tabs and a stack of business cards to swipe
-          through, with pass, info and like.</p></div>
+        <p class="ba-cap">Search bar, tabs and a card stack.</p></div>
       <div class="ba-col"><span class="ba-tag after">Final</span>
         <a class="shot phone" href="img/loko/home.webp" data-zoom><img src="img/loko/home.webp" alt="Final home screen: Meet your next collaborator, with a swipeable business card" loading="lazy"></a>
-        <p class="ba-cap">Matching became the home screen: <em>Meet your next collaborator</em>, one
-          business at a time.</p></div>
+        <p class="ba-cap">Matching <b>is</b> the home screen.</p></div>
       <div class="ba-col"><span class="ba-tag before">Low-fi</span>
         <a class="shot phone" href="img/loko/lofi-explore.webp" data-zoom><img src="img/loko/lofi-explore.webp" alt="Low-fidelity explore screen with a grid of grey placeholder cards" loading="lazy"></a>
-        <p class="ba-cap">Explore was a grid of placeholders, with filters planned for business type,
-          <b>values</b> and location.</p></div>
+        <p class="ba-cap">Placeholders; filters by type, values, location.</p></div>
       <div class="ba-col"><span class="ba-tag after">Final</span>
         <a class="shot phone" href="img/loko/explore.webp" data-zoom><img src="img/loko/explore.webp" alt="Final explore screen with category chips and business cards" loading="lazy"></a>
-        <p class="ba-cap">Category chips and real business cards, filtered by distance, budget and type.
-          Values didn't make it in, a loss I come back to below.</p></div>
+        <p class="ba-cap">Real cards; distance, budget, type. <b>Values</b> got cut.</p></div>
     </div>
-    <p>Our early account notes also listed a calendar of events with current partners. That grew into
-      <em>My Collaborations</em> and a full event page, the part of the service that supports a partnership
-      after the match.</p>
 
-    <h2 data-toc="Design">The design</h2>
-    <p>Every screen answers something owners told us. I designed the core flow, from discovering a partner
-      to running an event together, and set a visual direction calm enough for a busy owner to scan in a
-      minute: cream and sage, deep olive accents, rounded cards and soft shapes.</p>
-
+    <p class="sx-eb">The design</p>
+    <h2 data-toc="Design">I designed the core flow, from first match to a shared event</h2>
+    <p class="sx-sub">Calm enough for a busy owner to scan in a minute: cream and sage, olive accents, rounded
+      cards.</p>
     <div class="media-row rv">
       <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_ONBOARD}"></div></div>
       <div class="media-text">
         <h3>Onboarding · sign up and set up</h3>
-        <p>A short welcome, then a profile setup: business type, who you want to work with and your
-          collaboration goals, the data matching runs on.</p>
-        <ul class="keys plain"><li><b>Answers:</b> “similar” isn't always “compatible,” so matching has to
-          know what each side is looking for.</li></ul>
+        <p>A short welcome, then a profile: business type, who you want to work with, and your goals.</p>
+        <ul class="keys plain"><li><b>Answers:</b> “similar” isn't always “compatible.”</li></ul>
       </div>
     </div>
 
     <div class="media-row rv">
       <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_HOME}"></div></div>
       <div class="media-text">
-        <h3>Home · swipe to discover</h3>
-        <p>One business at a time, with a photo, what they offer and a quick read on fit. Pass, like or tap
-          for more.</p>
-        <ul class="keys plain"><li><b>Answers:</b> owners have minutes, not hours, to look for partners.</li></ul>
-      </div>
-    </div>
-
-    <div class="media-row rv">
-      <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_PROFILE}"></div></div>
-      <div class="media-text">
-        <h3>Business profile · judge the fit</h3>
-        <p>Collaboration goals, who they want to work with, how many people they can host, past
-          collaborations, social links, and a <em>“You have a lot in common”</em> summary.</p>
-        <ul class="keys plain"><li><b>Answers:</b> owners vet partners by history and turnout, and need to know
-          what each side brings.</li></ul>
+        <h3>Home and profiles · discover, then judge the fit</h3>
+        <p>Swipe through one business at a time, then open a profile with their goals, capacity, past collaborations and a <em>“You have a lot in common”</em> summary.</p>
+        <ul class="keys plain"><li><b>Answers:</b> owners have minutes, not hours, and vet partners by track record.</li></ul>
       </div>
     </div>
 
@@ -1089,21 +987,8 @@ loko = """
       <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_EXPLORE}"></div></div>
       <div class="media-text">
         <h3>Explore · browse with intent</h3>
-        <p>For owners who already know what they're after: search, category chips, and filters for distance,
-          budget and twelve business types.</p>
-        <ul class="keys plain"><li><b>Answers:</b> a cost has to make sense, and a partner has to be close enough
-          to share customers.</li></ul>
-      </div>
-    </div>
-
-    <div class="media-row rv">
-      <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_INBOX}"></div></div>
-      <div class="media-text">
-        <h3>Messages and account · keep the conversation going</h3>
-        <p>A match only starts the relationship. Messages keep every partner in one inbox, with unread
-          threads in bold, and the account page gathers your profile, collaborations, posts and settings.</p>
-        <ul class="keys plain"><li><b>Answers:</b> outreach that goes unanswered, and plans that get scattered
-          across different apps.</li></ul>
+        <p>Search, category chips and filters for distance, budget and twelve business types.</p>
+        <ul class="keys plain"><li><b>Answers:</b> a cost has to make sense, and a partner has to be close.</li></ul>
       </div>
     </div>
 
@@ -1111,116 +996,80 @@ loko = """
       <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_EVENTS}"></div></div>
       <div class="media-text">
         <h3>Events · every collaboration, planned together</h3>
-        <p><em>My Collaborations</em> lines up each partnership by date, with tabs for current, requested and
-          past collaborations. Open one and the event page holds the date, place, reminders, collaborators,
-          a shared prep checklist and notes on who brings what.</p>
-        <ul class="keys plain"><li><b>Answers:</b> owners juggling several partners need to see what's coming up
-          at a glance, and plans scattered across DMs fall through.</li></ul>
+        <p>Each partnership by date, with one shared page for the time, place, reminders and prep checklist.</p>
+        <ul class="keys plain"><li><b>Answers:</b> plans scattered across DMs fall through.</li></ul>
       </div>
     </div>
 
-    <h2 data-toc="Prototype">The interactive prototype</h2>
-    <p>The product deliverable: a high-fidelity Figma prototype of the core flow, from swiping a match and
-      reading their profile to filtering, messaging and planning a pop-up together.</p>
+    <div class="media-row rv">
+      <div class="feat-stage"><div class="pdemo" data-demo="{FEAT_INBOX}"></div></div>
+      <div class="media-text">
+        <h3>Messages and account · keep the conversation going</h3>
+        <p>Every partner in one inbox, and one page for your profile, collaborations and posts.</p>
+        <ul class="keys plain"><li><b>Answers:</b> outreach that goes unanswered.</li></ul>
+      </div>
+    </div>
+
+    <p class="sx-eb">Prototype</p>
+    <h2 data-toc="Prototype">A high-fidelity prototype of the core flow</h2>
     <div class="proto-stage rv"><div class="pdemo" data-demo="{LOKO_DEMO}"></div></div>
-    <p class="cap-note">The prototype playing through its own flow. Screens and hotspots come from the
-      Figma file.</p>
     <div class="links rv">
       <a href="https://www.figma.com/proto/LRH1DC8coj2SWRNdShwwEd/Local-Cafe-Prototype?node-id=1-948&amp;t=wNmGHuCRIsE6QLjT-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener"><span class="lk-k">Figma prototype</span>Try the Loko prototype yourself<i>&rarr;</i></a>
     </div>
 
-    <h2 data-toc-skip>The narrative video</h2>
-    <p>The screens show how Loko works. The video shows why it matters. Before any design work, we told
-      the story of the service: a café owner whose messages go unanswered, a friend who suggests Loko, a
-      bakery owner who replies, and the pop-up they run together.</p>
+    <p class="sx-eb">Narrative video</p>
+    <h2 data-toc-skip>The screens show how Loko works. The video shows why.</h2>
+    <p class="sx-sub">An owner's messages go unanswered, a friend suggests Loko, a bakery replies, and they run a
+      pop-up together. I wrote most of the script.</p>
     <div class="film rv">
       <iframe src="https://www.youtube-nocookie.com/embed/eM2sakVMyEQ" title="Loko narrative prototype video" loading="lazy"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
-    <p>Acting it out taught us something the screens wouldn't have. Busy owners can't keep up with social
-      media, so Loko couldn't become one more feed. It had to be a focused, business-only space. Our
-      professor noted we were the only team to clearly explain what we learned from making the video.</p>
+    <div class="sx-take rv"><span class="sx-k">What acting it out taught us</span>
+      <b>Loko couldn't be one more feed. It had to be a focused, business-only space.</b>
+      <span class="sx-badge">Our professor: the only team to clearly explain what we learned from the video</span></div>
 
-    <h2 data-toc-skip>A collaboration platform, not a marketing tool</h2>
-    <p class="gist"><span>In short</span>Exposure was a side effect. The point was helping isolated owners find the right people.</p>
-    <p>At the showcase, a visitor asked whether Loko was really a marketing product. Every owner wanted more
-      people through the door, and a good collaboration often brings that. But what they kept describing was
-      <b>isolation</b>: no one to ask about permits, no way to know who was open to working together, no time
-      to find out. Loko is built around that.</p>
-
-    <h2 data-toc-skip>What the feedback told us</h2>
-    <p class="gist"><span>In short</span>The concept held up. The intelligence behind the matching was thin.</p>
-    <p>We tested the prototype and presented it at our final showcase to 15+ classmates, professors and
-      industry guests. The showcase was the end of the quarter, so this feedback became reflection rather
-      than another round of changes.</p>
-    <div class="lk-land rv">
-      <div class="yes"><span class="lk-k">What landed</span><ul><li>Calm, polished, easy to follow</li><li>Useful filters</li><li>The swipe idea</li></ul></div>
-      <div class="no"><span class="lk-k">What to improve</span><ul><li>Budget and size filters</li><li>Organized messages</li><li>More structured sign-up prompts</li><li>Swiping confused non-dating-app users</li></ul></div>
-      <p class="lk-land-q">The bluntest note: <b>“too bare-boned”</b>, so <b>“take a bigger swing.”</b></p>
+    <p class="sx-eb">Feedback</p>
+    <h2 data-toc-skip>The concept held up. The matching behind it was thin.</h2>
+    <p class="sx-sub">From 15+ classmates, professors and industry guests at our final showcase.</p>
+    <div class="sx-pull rv"><span class="sx-k">The bluntest note</span>
+      <b>“too bare-boned,” so “take a bigger swing.”</b></div>
+    <div class="sx-chips rv"><span class="sx-k">What landed</span>
+      <i>✓ Calm, polished, easy to follow</i><i>✓ Useful filters</i><i>✓ The swipe idea</i></div>
+    <div class="sx-fb rv">
+      <div class="sx-fb-h"><span>Feedback</span><span></span><span>What it means for Loko</span></div>
+      <div class="sx-fb-r"><div class="q"><span class="sx-k">Teaching assistant</span><b>Why would owners stay?</b><span>Busy owners already have tech fatigue.</span></div>
+        <i aria-hidden="true">&rarr;</i><div class="a">Give owners a reason to come back after the first match.</div></div>
+      <div class="sx-fb-r"><div class="q"><span class="sx-k">Professor</span><b>“The magic of your design idea”</b><span>But sign-up collects too little to match on.</span></div>
+        <i aria-hidden="true">&rarr;</i><div class="a">Match on what owners told us: track record, competitors, follow-through.</div></div>
+      <div class="sx-fb-r"><div class="q"><span class="sx-k">Professor</span><b>Lead with the need</b><span>“Build community” was too vague.</span></div>
+        <i aria-hidden="true">&rarr;</i><div class="a">Frame Loko around owners' isolation, not “community.”</div></div>
     </div>
-    <div class="impact rv">
-      <div class="imp"><span class="imp-k">Teaching assistant</span><b>Why would owners stay?</b>
-        <span>Our TA praised the focus and the polish, then asked the hard question. Our own research found
-          technology fatigue, so why would busy owners join yet another platform, and what would bring them
-          back after the first match?</span></div>
-      <div class="imp"><span class="imp-k">Professor</span><b>The matching is the magic</b>
-        <span>He called matching <em>“the magic of your design idea”</em> but felt it was undersold. The
-          sign-up collects too little to match on, the filters stay surface-level, and a dating metaphor
-          may not be the right one. Tags, keywords and a business's “vibe” could make matching smarter and
-          take social pressure off.</span></div>
-      <div class="imp"><span class="imp-k">Professor</span><b>Lead with the need</b>
-        <span>“Build community” was too vague. The strongest argument for our work was the pain point
-          itself: starting a business is slow and hard, with no structured way to find partners.</span></div>
-    </div>
-    <p>We knew owners vet partners by <b>track record</b>, avoid <b>competitors</b> and worry about
-      <b>follow-through</b>. Matching should have been built from those signals.</p>
+    <div class="sx-chips ask rv"><span class="sx-k">What to improve</span>
+      <i>Budget and size filters</i><i>Organized messages</i><i>More structured sign-up</i><i>Swiping confused non-dating-app users</i></div>
 
+    <p class="sx-eb">Reflection</p>
     <h2 data-toc="Reflection">What I learned</h2>
-    <p>Loko was my first time helping guide a project from the first field visit to the final showcase.
-      A few lessons I'm taking with me:</p>
-    <ol class="lessons">
-      <li><b>Test the method, not just the product.</b> Our co-design pilot in class felt like a formality
-        until it failed in three ways: unclear grouping, design jargon and a role-play that fell flat. Fixing
-        those before the real sessions is why they worked. Now I pilot any activity I'm asking people to do.</li>
-      <li><b>Carry the research all the way into the details.</b> We knew owners vet partners by track record,
-        avoid competitors and worry about follow-through. But our sign-up and filters didn't reflect that,
-        and the feedback caught it: the matching was <em>“the magic”</em> but felt <em>“too bare-boned.”</em>
-        A strong concept isn't enough if the research stops shaping decisions halfway through.</li>
-      <li><b>Familiar patterns aren't familiar to everyone.</b> Swiping made Loko instantly clear to people
-        who'd used dating apps, and confusing to people who hadn't. A metaphor brings its expectations with
-        it, so I'd test who a pattern is familiar to before building around it.</li>
-      <li><b>Name the trade-offs out loud.</b> Choosing mobile first when an owner had told us downloads were
-        a barrier was the right call for a single quarter, but it was a trade-off, not a free choice. Saying
-        so plainly made our reasoning easier to defend when the TA asked why owners would join.</li>
-      <li><b>Clear roles make a team faster.</b> Early on, our team lost time working out who was doing what.
-        Once I started assigning work and scheduling team time ahead of each deliverable, things moved more
-        smoothly. I'd set that up from day one next time.</li>
-    </ol>
+    <div class="sx-nums rv">
+      <div><i>01</i><div><span class="sx-k">Research to details</span><b>Test the method, then let research shape every detail.</b>
+        <p>Piloting saved our sessions, but sign-up never used what owners said about vetting partners. Now I
+          trace each decision back to a finding.</p></div></div>
+      <div><i>02</i><div><span class="sx-k">Patterns and trade-offs</span><b>Question familiar patterns and name the trade-offs.</b>
+        <p>Swiping confused people who'd never used dating apps. I'd test who a pattern suits and say the
+          trade-off out loud.</p></div></div>
+      <div><i>03</i><div><span class="sx-k">Teamwork</span><b>Clear roles make a team faster.</b>
+        <p>Assigning work and scheduling time before each deliverable fixed our slow start. Next time, day
+          one.</p></div></div>
+    </div>
 
+    <p class="sx-eb">My role</p>
     <h2 data-toc="My Role">What I owned</h2>
-    <p>Loko was a team effort across five people. Here's what I contributed.</p>
-    <div class="own">
-      <div class="own-row rv"><span class="own-k">Leadership</span>
-        <div><h3>Set the vision and kept us on track</h3>
-        <p>Established the project vision and aligned the team around it, defined deliverables and
-          milestones, assigned work based on each person's strengths and availability, and ran our team
-          meetings through the quarter.</p></div></div>
-      <div class="own-row rv"><span class="own-k">Research</span>
-        <div><h3>Planned and ran the research that shaped the concept</h3>
-        <p>Set our research objectives and questions, ran the Mee Sum field study, wrote the interview
-          guide, interviewed the Grean Matcha co-owner and a graduated HCDE PhD student opening her café, designed the
-          co-design protocol, and facilitated both co-design sessions after piloting it in class.</p></div></div>
-      <div class="own-row rv"><span class="own-k">Product</span>
-        <div><h3>Proposed swipe-based matching, and pushed past it</h3>
-        <p>Turned the time-poor owner insight into the swipe concept, and argued for messaging, richer
-          profiles and event planning so the service would support relationships after the match.</p></div></div>
-      <div class="own-row rv"><span class="own-k">Design</span>
-        <div><h3>Visual direction and core screens</h3>
-        <p>Set the visual style and typography, and designed the home and swipe, business profile, explore,
-          My Collaborations and event screens. I also helped teammates build onboarding and filters.</p></div></div>
-      <div class="own-row rv"><span class="own-k">Story</span>
-        <div><h3>Wrote the narrative video</h3>
-        <p>Wrote most of the script and scenarios. The team produced the final video together.</p></div></div>
+    <div class="sx-own rv">
+      <div><span class="sx-k">Leadership</span><b>Set the vision, kept us on track</b><span>Deliverables, milestones, assigning work, running meetings.</span></div>
+      <div><span class="sx-k">Research</span><b>Planned and ran the research</b><span>Mee Sum field study, interview guide, two interviews, both co-design sessions.</span></div>
+      <div><span class="sx-k">Product</span><b>Proposed swipe matching</b><span>And pushed for messaging, profiles and event tools.</span></div>
+      <div><span class="sx-k">Design</span><b>Visual direction and core screens</b><span>Home, profile, explore, collaborations and events. Helped on onboarding and filters.</span></div>
+      <div><span class="sx-k">Story</span><b>Wrote the narrative video</b><span>Most of the script and scenarios.</span></div>
     </div>
 
     <div class="contact rv" style="margin-top:50px">
@@ -1304,7 +1153,8 @@ def results_grid():
 
 
 hinge = """
-<div class="cs-hero">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<div class="cs-hero t-hinge">
   <div class="wrap">
     <div class="cs-cover">
       <div class="hinge-cover"><img class="hc-logo" src="img/hinge/hinge-logo.png" alt="Hinge" loading="eager"></div>
@@ -1329,7 +1179,7 @@ hinge = """
   </div>
 </div>
 
-<div class="narrow cs-body">
+<div class="narrow cs-body t-hinge">
   <section style="padding-top:44px">
 
     <h2 data-toc="Overview">At a glance</h2>
