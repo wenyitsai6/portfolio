@@ -230,7 +230,7 @@
   var introduced = figs && figs.previousElementSibling && figs.previousElementSibling.tagName === 'H2';
   if (figs && !introduced) marks.push({ el: figs, label: 'Highlights', id: 'highlights' });
   body.querySelectorAll('h2').forEach(function (h) {
-    if (h.closest('.contact')) return;
+    if (h.closest('.contact') || h.hasAttribute('data-toc-skip')) return;
     var label = h.getAttribute('data-toc') || h.textContent.trim();
     var id = label.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     marks.push({ el: h, label: label, id: id });
@@ -240,7 +240,7 @@
 
   var nav = document.createElement('nav');
   nav.className = 'toc'; nav.setAttribute('aria-label', 'Case study contents');
-  nav.innerHTML = '<div class="toc-in"><span class="toc-h">Contents</span><ol>' +
+  nav.innerHTML = '<div class="toc-in"><ol>' +
     marks.map(function (m) {
       return '<li><a href="#' + m.el.id + '">' + m.label.replace(/</g, '&lt;') + '</a></li>';
     }).join('') + '</ol><a class="toc-top" href="#top">Back to top &uarr;</a></div>';
@@ -405,6 +405,7 @@
     var o = document.createElement('div'); o.className = 'zoom';
     o.innerHTML = '<img alt="">'; o.firstChild.src = a.getAttribute('href');
     o.firstChild.alt = (a.querySelector('img') || {}).alt || '';
+    o.firstChild.onload = function () { if (this.naturalHeight / this.naturalWidth > 2.6) o.classList.add('long'); };
     document.body.appendChild(o); requestAnimationFrame(function () { o.classList.add('show'); });
     function close() { o.classList.remove('show'); setTimeout(function () { o.remove(); }, 250);
       document.removeEventListener('keydown', esc); }

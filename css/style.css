@@ -354,7 +354,7 @@ section{padding:68px 0}
 .cs-body li{margin-bottom:.45em;opacity:.88}
 blockquote{margin:26px 0;padding:22px 26px;background:var(--sage-bg);border-radius:var(--r-md);
            border-left:4px solid var(--lime)}
-blockquote p{font-family:var(--display);font-weight:400;font-size:1.12rem;color:var(--olive);margin:0 0 .4em}
+blockquote p{font-family:var(--body);font-weight:500;font-size:1.04rem;line-height:1.6;color:var(--olive);margin:0 0 .5em;letter-spacing:-.003em}
 blockquote cite{font-style:normal;font-size:12.5px;color:var(--sage-ink);font-weight:600}
 
 figure{margin:30px 0}
@@ -774,7 +774,7 @@ footer a:hover{color:var(--olive)}
 @media(max-width:860px){
   :root{--pad:20px}
   .about-top{grid-template-columns:1fr;gap:26px}
-  .folder{position:static;max-width:290px;margin:0 auto}
+  .folder{position:relative;top:auto;width:100%;max-width:290px;margin:0 auto}  /* stays the anchor for its absolute layers */
   .hero .wrap{padding-bottom:170px}
   .proj{grid-template-columns:1fr;gap:24px;padding:20px}
   .proj{padding:14px 14px 22px}
@@ -838,7 +838,7 @@ body{overflow-x:clip}  /* full-bleed bands (100vw) never cause a sideways scroll
 .tldr p{margin:0;font-size:.98rem;line-height:1.6}
 .tldr b{color:var(--olive)}
 blockquote.hmw{border-left-color:var(--olive)}
-blockquote.hmw p{font-size:1.22rem}
+blockquote.hmw p{font-size:1.14rem;font-weight:600;line-height:1.5}
 /* struggle -> change pairs */
 .pairs{display:grid;gap:16px;margin:22px 0 10px}
 .pair{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--rule)}
@@ -953,3 +953,95 @@ blockquote.hmw p{font-size:1.22rem}
 .cs-body .lessons li::before{content:counter(ls,decimal-leading-zero);position:absolute;left:0;top:1px;
   font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--olive);opacity:.55}
 .cs-body .lessons li b{display:block;margin-bottom:2px;font-size:1.04rem;color:var(--olive);opacity:1}
+
+/* ── Loko case study ── */
+.loko-hero{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,34px);margin-top:34px;
+  padding:clamp(22px,4vw,44px) 20px 0;border-radius:var(--r-card);overflow:hidden;
+  background:url(../img/cover-loko.webp) center/cover}
+.loko-hero img{width:clamp(110px,22vw,230px);border-radius:22px 22px 0 0;border:6px solid #1f1f1f;border-bottom:0;
+  box-shadow:0 18px 40px rgba(72,89,34,.18);display:block}
+.loko-hero img:nth-child(2){width:clamp(124px,25vw,262px)}
+.shot.phone{aspect-ratio:4/5}
+.media-text h3{margin:0 0 8px}
+.cs-body .media-text .keys{margin-top:12px}
+.proto-stage{position:relative;aspect-ratio:4/3;margin:20px 0 10px;border-radius:var(--r-card);overflow:hidden;
+  background:url(../img/cover-loko.webp) center/cover}
+.cap-note{font-size:.84rem;color:var(--sage-ink);margin:0 0 6px}
+.film iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:640px){.proto-stage{aspect-ratio:3/4}}
+.cs-body .finds{margin:0;padding-left:20px;display:grid;gap:9px}
+.finds li{font-size:.93rem;line-height:1.5;padding-left:4px}
+.finds li::marker{color:var(--olive);font-weight:700}
+.finds b{color:var(--olive)}
+.shots.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.shots.four .shot{padding:8px}
+@media(max-width:640px){.shots.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ── Hinge case study ── */
+.rqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.rq{padding:18px 18px 16px;border-radius:var(--r-card);background:var(--sage-bg)}
+.rq span{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px;background:var(--olive);color:var(--cream);margin-bottom:10px}
+.rq p{margin:0;font-size:.93rem;line-height:1.5;color:var(--olive)}
+@media(max-width:640px){.rqs{grid-template-columns:1fr}}
+.cs-body .tasks{margin:12px 0 18px;padding-left:22px;display:grid;gap:6px}
+.tasks li::marker{color:var(--olive);font-weight:700}
+.fnd{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:30px;align-items:start;margin:26px 0 34px;padding:26px;border-radius:var(--r-card);background:var(--cream);border:1px solid var(--rule)}
+.fnd-shot{margin:0;position:sticky;top:100px}
+.fnd-shot .shot{display:block;padding:8px;border-radius:22px;background:var(--sage-bg)}
+.fnd-shot img{width:100%;display:block;border-radius:15px}
+.fnd-n{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-ink);margin-bottom:6px}
+.fnd-body h3{margin:0 0 10px;font-size:1.25rem}
+.fnd-body p{font-size:.95rem;line-height:1.6}
+.fnd-stat{padding:10px 14px;border-radius:12px;background:var(--butter);color:var(--olive)}
+.fnd-stat b{font-family:var(--display);font-size:1.15rem}
+.fnd-body blockquote{margin:14px 0;padding:14px 18px}
+.fnd-body blockquote p{font-size:.97rem;margin:0 0 .35em}
+.fnd-why b,.fnd-rec b,.fnd-more b{color:var(--olive)}
+.fnd-rec{padding:12px 16px;border-radius:12px;background:var(--leaf)}
+.fnd-more{font-size:.93rem;color:var(--slate)}
+@media(max-width:640px){.fnd{grid-template-columns:1fr;padding:18px}.fnd-shot{position:static;max-width:200px}}
+.outgrid{margin:16px 0 18px}
+.og-scroll{overflow-x:auto}
+.outgrid table{border-collapse:separate;border-spacing:4px;width:100%;font-size:.86rem}
+.outgrid th{font-weight:600;color:var(--olive);text-align:left;padding:0 8px 0 0;white-space:nowrap}
+.outgrid thead th{font-size:11px;color:var(--sage-ink);text-align:center;padding:0}
+.outgrid td{height:30px;min-width:28px;border-radius:8px}
+.o-s{background:var(--olive)}
+.o-m{background:var(--lime)}
+.o-x{background:var(--butter)}
+.o-f{background:var(--rule);box-shadow:inset 0 0 0 1.5px var(--sage-ink)}
+.og-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:12.5px;color:var(--sage-ink);font-weight:600}
+.og-key span{display:inline-flex;align-items:center;gap:7px}
+.og-key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* Hinge finding screens: larger, framed like a phone */
+.fnd{grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;padding:24px}
+.fnd-shot .shot{padding:18px 18px 16px;border-radius:24px;background:linear-gradient(160deg,var(--sage-bg),var(--butter));transition:transform .3s ease}
+.fnd-shot .shot:hover{transform:translateY(-3px)}
+.fnd-shot img{border:1px solid var(--rule);border-radius:18px;box-shadow:0 10px 26px rgba(72,89,34,.14);background:#fff}
+@media(max-width:760px){.fnd{grid-template-columns:minmax(0,220px) minmax(0,1fr)}}
+@media(max-width:640px){.fnd-shot{max-width:260px;margin:0 auto}}
+.fnd-shot .shot.phone{aspect-ratio:auto;height:auto}
+.fnd-shot .shot img{height:auto;object-fit:contain;aspect-ratio:auto}
+
+/* Case-study hero facts: one item per line, plain and quiet */
+.fact .fact-list{display:flex;flex-direction:column;gap:3px;font-weight:500}
+.fact .fact-list span{font-size:.92rem;line-height:1.4}
+/* Loko co-design photos: show each photo whole, no letterboxing */
+.cd-notes{gap:18px;margin:22px 0 10px;align-items:start}
+.cd-notes .shot,.cd-flip .shot{aspect-ratio:auto;padding:8px}
+.cd-notes .shot img,.cd-flip .shot img{height:auto;border-radius:12px}
+.cd-flip{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:640px){.cd-flip .media-text{order:2}}
+/* Quote boxes: italic, wrapped in curly quotes */
+blockquote:not(.hmw) p{font-style:normal;transform:skewX(-6deg);transform-origin:left bottom}
+blockquote:not(.hmw) p:first-of-type::before{content:"“"}
+blockquote:not(.hmw) p:last-of-type::after{content:"”"}
+/* Zoom viewer: always fit the window; very long full-page screens scroll at phone width */
+.zoom{overflow-y:auto}
+.zoom img{width:auto;height:auto;max-width:min(92vw,1100px);max-height:88vh;object-fit:contain}
+.zoom.long{place-items:start center}
+.zoom.long img{max-height:none;width:min(400px,88vw);margin:2vh 0}
+/* Loko screens: no sage frame, just the screen */
+.shot.bare{background:none;border:0;box-shadow:none}
+.keys.plain li{background:none;padding:0;border:0;color:var(--sage-ink)}
+.keys.plain li::before{display:none}
