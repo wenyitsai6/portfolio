@@ -803,26 +803,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
 ::selection{background:var(--lime);color:var(--olive)}
 
 /* ── reach me (home): a full-width olive band, personal line left, links right ── */
-.reach{width:100vw;margin:clamp(40px,6vw,80px) 0 0 calc(50% - 50vw);padding:0;color:#FFFDF5;overflow:hidden;
+.reach{width:100vw;margin:clamp(40px,6vw,80px) 0 0 calc(50% - 50vw);margin-bottom:0;padding:0;color:#FFFDF5;overflow:hidden;
   background-color:#485922;
   background-image:radial-gradient(circle,rgba(226,245,176,.12) 1.2px,transparent 1.5px),
     radial-gradient(ellipse 50% 90% at 92% 10%,rgba(200,232,120,.28),transparent 70%),
     radial-gradient(ellipse 45% 80% at 0% 100%,rgba(113,185,112,.35),transparent 70%);
   background-size:26px 26px,100% 100%,100% 100%}
 [data-theme="dark"] .reach{background-color:#1F2816}
-.reach-inner{max-width:1320px;margin:0 auto;padding:clamp(48px,7vw,92px) var(--pad);
+.reach-inner{max-width:1320px;margin:0 auto;padding:clamp(40px,5.5vw,72px) var(--pad) clamp(30px,4vw,48px);
   display:flex;justify-content:space-between;align-items:center;gap:40px}
-.reach-made{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.7rem);
+.reach-made{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.5vw,2.15rem);
   line-height:1.1;letter-spacing:-.01em;max-width:16em;color:#FFFDF5}
 .reach-cup{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.12em;margin-left:.22em}
 .nowrap{white-space:nowrap}
-.reach-note{margin:14px 0 0;font-size:.95rem;color:rgba(255,253,245,.72)}
+.reach-note{margin:12px 0 0;font-size:.88rem;color:rgba(255,253,245,.72)}
 .reach-cta{display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right}
 .reach-title{display:inline-flex;align-items:center;gap:12px;margin:0;font-family:var(--display);font-weight:700;
-  font-size:clamp(1.5rem,2.6vw,2.2rem);color:#C8E878}
+  font-size:clamp(1.25rem,2vw,1.75rem);color:#C8E878}
 .reach-title img{width:1.4em;height:auto;transform:rotate(8deg)}
 .reach-links{display:flex;flex-wrap:wrap;gap:clamp(16px,2.2vw,30px)}
-.reach-links a{position:relative;color:#FFFDF5;text-decoration:none;font-size:clamp(.88rem,1.1vw,1rem);font-weight:600}
+.reach-links a{position:relative;color:#FFFDF5;text-decoration:none;font-size:clamp(.84rem,1vw,.94rem);font-weight:600}
 .reach-links a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;
   background:#C8E878;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .reach-links a:hover::after,.reach-links a:focus-visible::after{transform:scaleX(1)}
@@ -1868,3 +1868,47 @@ html[data-theme="dark"] .t-loko .sx-badge{background:#D6E9A6;color:#18140F}
 .lk-cover.brand .lkc-chip.match{left:47%}
 @media(max-width:860px){.lk-cover.brand .lkc-chip.match{left:4%}}
 @media(max-width:520px){.lk-cover.brand .lkc-chip.match{left:50%;width:max-content;max-width:92%}}
+
+/* the copyright line lives at the bottom of the reach band, which is now the page's footer */
+.reach-copy{max-width:1320px;margin:0 auto;padding:16px var(--pad) 22px;border-top:1px solid rgba(255,253,245,.14);
+  font-size:12px;font-weight:500;color:rgba(255,253,245,.6);position:relative}
+.reach-copy::before{content:"";position:absolute;top:-1px;left:0;right:0}
+body>.reach:last-child,main>.reach:last-child{margin-bottom:0}
+.pond-area ~ .reach{margin-top:0}
+.reach-copy{border-top:0;background:linear-gradient(rgba(255,253,245,.14),rgba(255,253,245,.14)) var(--pad) 0/calc(100% - 2 * var(--pad)) 1px no-repeat}
+/* tighter footer band */
+.reach-inner{padding:clamp(28px,3.6vw,48px) var(--pad) clamp(18px,2.2vw,26px)}
+.reach-copy{padding:12px var(--pad) 16px}
+
+/* ── resume preview window ── */
+html.dlg-open{overflow:hidden}
+.resume-dlg{width:min(860px,94vw);max-height:92vh;padding:0;border:0;border-radius:22px;overflow:hidden;
+  background:#FFFDF5;color:var(--olive);box-shadow:0 40px 90px -30px rgba(30,40,15,.55);display:none;flex-direction:column}
+.resume-dlg[open]{display:flex;animation:dlgIn .35s cubic-bezier(.2,.8,.2,1)}
+.resume-dlg::backdrop{background:rgba(28,36,16,.55);backdrop-filter:blur(4px)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.resume-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 22px;
+  border-bottom:1px solid var(--rule);background:#EEF5E1}
+.resume-bar b{font-family:var(--display);font-size:1.15rem}
+.resume-acts{display:flex;align-items:center;gap:8px}
+.resume-btn{padding:8px 15px;border-radius:999px;font-size:.84rem;font-weight:600;text-decoration:none;color:var(--olive);
+  box-shadow:inset 0 0 0 1.5px rgba(72,89,34,.25);transition:background .2s}
+.resume-btn:hover{background:rgba(72,89,34,.08)}
+.resume-btn.main{background:var(--lime);box-shadow:none}
+.resume-btn.main:hover{background:#B9DE62}
+.resume-x{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--olive);font-size:1.6rem;line-height:1;cursor:pointer}
+.resume-x:hover{background:rgba(72,89,34,.1)}
+.resume-page{overflow:auto;padding:22px;background:#E9EDE0}
+.resume-page img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 30px -12px rgba(30,40,15,.35)}
+[data-theme="dark"] .resume-dlg{background:#1B2014;color:#EEF2E2}
+[data-theme="dark"] .resume-bar{background:#232B18;border-color:rgba(255,255,255,.08)}
+[data-theme="dark"] .resume-bar b,[data-theme="dark"] .resume-btn,[data-theme="dark"] .resume-x{color:#EEF2E2}
+[data-theme="dark"] .resume-btn{box-shadow:inset 0 0 0 1.5px rgba(238,242,226,.25)}
+[data-theme="dark"] .resume-btn.main{color:#243014}
+[data-theme="dark"] .resume-page{background:#12160D}
+@media(max-width:560px){.resume-bar{padding:10px 10px 10px 16px}.resume-btn:not(.main){display:none}.resume-page{padding:12px}}
+/* the preview sits above the custom cursor, so use the normal cursor while it's open */
+.resume-dlg,.resume-dlg *{cursor:auto}
+.resume-dlg a,.resume-dlg button{cursor:pointer}
+html.dlg-open #cur{opacity:0}
+@media(max-width:560px){.resume-btn.main{display:inline-block}}

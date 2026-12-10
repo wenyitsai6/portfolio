@@ -66,7 +66,7 @@ try{{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.datase
 
 def page(slug, title, desc, body):
     html = SHELL.format(title=title, desc=desc, body=body,
-                        nav=NAV, defs=DEFS, footer=FOOTER, cursor=CURSOR)
+                        nav=NAV, defs=DEFS, footer='' if 'class="reach"' in body else FOOTER, cursor=CURSOR)   # the reach band is the footer there
     (OUT / slug).write_text(html, encoding="utf-8")
     print(f"  {slug:22} {len(html)//1024}KB")
 
@@ -266,12 +266,11 @@ REACH = """  <section id="contact" class="reach">
         <nav class="reach-links" aria-label="Contact links">
           <a href="mailto:wenyitsai6@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/wenyi-tsai" target="_blank" rel="noopener">LinkedIn</a>
-          <!-- placeholder: add href (and target="_blank" rel="noopener") once the resume link exists -->
-          <a href="https://www.instagram.com/tsai_wenyi/" target="_blank" rel="noopener">Instagram</a>
-          <a aria-disabled="true">Resume</a>
+          <a href="media/Wenyi-Tsai-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a>
         </nav>
       </div>
     </div>
+    <p class="reach-copy">© 2026 Wenyi Tsai — Product Designer &amp; UX Researcher</p>
   </section>"""
 
 # ═══════════════════════════════════════════════════════════════

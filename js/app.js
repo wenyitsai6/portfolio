@@ -615,3 +615,28 @@
   document.addEventListener('visibilitychange', function () { !document.hidden && inView ? start() : stop(); });
 })();
 
+
+/* ── Resume: preview the page in a window, with download / open buttons ── */
+(function () {
+  var links = document.querySelectorAll('[data-resume]');
+  if (!links.length || !window.HTMLDialogElement) return;   /* old browsers just open the PDF */
+  var pdf = links[0].getAttribute('href'), dlg = document.createElement('dialog');
+  dlg.className = 'resume-dlg'; dlg.setAttribute('aria-label', 'Wenyi Tsai resume');
+  dlg.innerHTML =
+    '<div class="resume-bar"><b>Resume</b><span class="resume-acts">' +
+      '<a class="resume-btn main" href="' + pdf + '" target="_blank" rel="noopener">Open in new tab</a>' +
+      '<button class="resume-x" type="button" aria-label="Close">&times;</button></span></div>' +
+    '<div class="resume-page"><img alt="Wenyi Tsai resume: education at the University of Washington (HCDE, 2022 to 2026), research experience, selected research and design projects, leadership and skills" decoding="async"></div>';
+  document.body.appendChild(dlg);
+  var img = dlg.querySelector('img');
+  function open(e) {
+    e.preventDefault();
+    if (!img.src) img.src = 'img/resume.webp';
+    dlg.showModal(); document.documentElement.classList.add('dlg-open');
+    dlg.querySelector('.resume-page').scrollTop = 0;
+  }
+  links.forEach(function (a) { a.addEventListener('click', open); });
+  dlg.querySelector('.resume-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   /* click outside the sheet */
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('dlg-open'); });
+})();
