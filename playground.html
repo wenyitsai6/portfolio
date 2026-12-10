@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground — Wenyi Tsai</title>
+<title>Play — Wenyi Tsai</title>
 <meta name="description" content="Posters, photography, motion and everything that isn't a case study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/demo.js"></script>
 <script>document.documentElement.classList.add('js');
 try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -28,114 +29,367 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
   <div class="nlinks">
     <a href="index.html#work">Work</a>
     <a href="index.html#about">About</a>
-    <a href="playground.html">Playground</a>
-    <a href="mailto:wenyitsai6@gmail.com" class="cta">Contact me</a>
-    <button class="tog" aria-label="Toggle dark mode">&#9790;</button>
+    <a href="playground.html">Play</a>
+    <button class="tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="tog-ico tog-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="tog-ico tog-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span>
+      <span class="tog-knob"><span class="k-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="k-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span></span>
+    </button>
   </div>
 </nav>
 
-<div class="cs-hero">
-  <div class="wrap">
-    <span class="label">Playground</span>
-    <h1>Everything that isn't a case study.</h1>
-    <p class="lede">The things I make when there's no research question attached — posters, film
-      photos, edits, doodles at 1am. It's where the taste comes from. Drag them around.</p>
+<div class="pond-area" id="pondArea">
+<div class="cs-hero pg-hero">
+  <div class="wrap wide">
+    <span class="label">Play</span>
+    <h1>My playground</h1>
+    <p class="lede">Where my creative side gets to wander: color, type and visual ideas I love playing with.</p>
   </div>
 </div>
 
-<div class="wrap">
-  <section style="padding-top:36px">
-    <div class="board" id="board"></div>
-    <div class="gv" id="gv">
-      <div class="sec-head"><h2 id="gvTitle">—</h2>
-        <button class="btn ghost" id="gvClose">← All shelves</button></div>
-      <div class="masonry" id="gvGrid"></div>
+<section class="pg">
+    <div class="desk" id="desk">
+      <span class="desk-glow g1" aria-hidden="true"></span>
+      <span class="desk-glow g2" aria-hidden="true"></span>
+      <span class="desk-glow g3" aria-hidden="true"></span>
+      <button class="desk-tidy" id="deskTidy" type="button">Tidy up</button>
     </div>
-  </section>
+</section>
+</div>
+<script src="js/water.js" defer></script>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-panel">
+    <div class="lb-head">
+      <div><h2 id="lbTitle"></h2><span id="lbMeta"></span></div>
+      <button class="lb-x" id="lbX" aria-label="Close">&times;</button>
+    </div>
+    <div class="lb-grid" id="lbGrid"></div>
+  </div>
 </div>
 
 <script>
-/* Add work here — see portfolio-content-spec.md §7b for the schema.
-   items: {type:'image',src,alt} | {type:'video',src,poster} | {type:'note',text} */
-var SHELVES = [
-  { id:'posters', title:'Posters & Social', emoji:'🎨', x:3,  y:2,  rot:-4, items:[] },
-  { id:'photo',   title:'Photography',      emoji:'📷', x:29, y:22, rot:3,  items:[] },
-  { id:'motion',  title:'Motion & Edits',   emoji:'🎞️', x:55, y:1,  rot:-2, items:[] },
-  { id:'sketch',  title:'Sketches',         emoji:'✏️', x:14, y:52, rot:5,  items:[] },
-  { id:'life',    title:'The Collage',      emoji:'🌱', x:47, y:48, rot:-6, items:[] }
+/* ── Add work here ─────────────────────────────────────────────
+   Each entry is one print on the desk. Its preview plays through every slide on its own;
+   clicking (without dragging) opens every piece at once. Web copies live in img/playground/
+   (made from the Artwork folder: 1080px wide, never cropped).
+   at: where it sits on the desk — x in % of desk width, y in px, r = tilt in degrees
+   slide: {src, w, h, title?} */
+var P = 'img/playground/';
+function seq(dir, n){ var a=[]; for(var i=1;i<=n;i++)
+  a.push({src:P+dir+'/'+(i<10?'0':'')+i+'.webp', w:1080, h:1350}); return a; }
+function poster(file, title, h){ return {src:P+'posters/'+file, w:1080, h:h, title:title}; }
+
+var WORK = [
+  /* Board 25-26 cover + Wenyi's card, Core 24-25 cover, General Officers cover, Wenyi's Core intro */
+  {id:'officers', title:'SASE Officer Intros', meta:'Club projects · 2024–2026', tape:'leaf',
+   at:{x:2.5, y:70, r:-4}, slides:seq('officers',5)},
+  {id:'posters', title:'SASE Event Posters', meta:'Club projects · 2024–2026', tape:'lime',
+   at:{x:26.5, y:190, r:3}, slides:[
+    poster('ice-skate.webp', 'Ice Skate with SASE', 1397),
+    poster('makers-fair-smiski.webp', "Maker's Fair", 1440),
+    poster('industry-networking-night.webp', 'Industry Networking Night', 1397),
+    poster('sase-17th-birthday.webp', 'SASE turns 17', 1080),
+    poster('pots-and-paints.webp', 'Pots & Paints · Spring General Meeting', 1350),
+    poster('labubu-fundraiser.webp', 'Labubu Fundraiser', 1350),
+    poster('fall-general-meeting.webp', 'Fall General Meeting', 1080),
+    poster('professional-headshots.jpg', 'Free Professional Headshots', 1303),
+    poster('makers-fair-miffy-ticket.webp', 'Makers Fair', 1397),
+    poster('winter-general-meeting.webp', 'Winter General Meeting', 1080),
+    poster('officer-application.webp', 'General Officer Application', 1080),
+    poster('red-square-collectibles.webp', 'Collectibles & Free Cookies', 1080),
+    poster('makers-fair-miffy-keychains.webp', 'Miffy in STEM', 1350),
+    poster('stickers-and-totes.webp', 'Stickers & Tote Bags', 1080)
+  ]},
+  /* frames cropped from the case-study slides, told in order: identity → print → wayfinding → on site */
+  {id:'love', title:'Love Festival', meta:'Event branding & wayfinding · Class project · Fall 2024', tape:'leaf',
+   at:{x:74.5, y:170, r:5}, slides:[
+    {src:P+'love-festival/01.webp', w:1080, h:1350, title:'The wordmark'},
+    {src:P+'love-festival/02.webp', w:1080, h:1350, title:'Wordmark system: B&W, color and variations'},
+    {src:P+'love-festival/03.webp', w:1080, h:1350, title:'Poster iterations'},
+    {src:P+'love-festival/04.webp', w:1080, h:1350, title:'Final poster'},
+    {src:P+'love-festival/05.webp', w:1080, h:1350, title:'Festival map'},
+    {src:P+'love-festival/06.webp', w:1080, h:1350, title:'Freestanding sign · 3 × 7 ft'},
+    {src:P+'love-festival/07.webp', w:1080, h:1350, title:'The sign on campus, to scale'}
+  ]},
+  /* FigBuild 2025 hackathon, team Pigma. Screens exported from the team's Figma deck */
+  /* demo: the cover runs the Figma prototype on its own. Screens are the prototype frames
+     (393 wide, h = frame height); each tap is [screen, x, y, next screen] using the hotspot
+     centres from the prototype's own links, in frame px. */
+  {id:'emokin', title:'Emotion Kin', meta:'Hackathon project · FigBuild 2025', tape:'butter',
+   at:{x:50.5, y:40, r:-2.5}, badge:'Prototype demo',
+   demo:{vw:393, vh:852, fit:'contain', screens:[914,961,852,852,853,852,852,852,852].map(function(h,i){
+           return {src:P+'emotion-kin/proto/0'+(i+1)+'.webp', h:h}; }),
+         /* [screen, x, y, w, h, next, what happens]: the tapped element's box in frame px,
+            from the prototype's own hotspots (checked against the screens) */
+         taps:[[0, 16,374,361,88, 1, 'Tap the Anxiety check-in'],
+               [1,103,847, 88,80, 2, 'Open Talk'],
+               [2,287,220, 76,32, 3, 'Tap “Let’s talk”'],
+               [3,341, 68, 48,48, 4, 'Start a video call'],
+               [4,311,745, 52,52, 3, 'End the call'],
+               [3,  4, 68, 48,48, 2, 'Back to Chats'],
+               [2,297,738, 88,80, 5, 'Open Shelter'],
+               [5,147,664,232,50, 6, 'Tap “Set Time”'],
+               [6, 16,342,361,40, 7, 'Rest for 3 hours'],
+               [7,147,664,232,50, 8, 'Tap “Activate Shelter”'],
+               [8,204,550,144,40, 0, 'Tap “Exit Shelter”']]},
+   slides:[
+    {src:P+'emotion-kin/01.webp', w:1080, h:1350, title:'Emotion Kin: emotions, your closest companions'},
+    {src:P+'emotion-kin/02.webp', w:1080, h:1350, title:'Home: check current events & emotions'},
+    {src:P+'emotion-kin/03.webp', w:1080, h:1350, title:'Emotion Center: tracking the emotional flow'},
+    {src:P+'emotion-kin/04.webp', w:1080, h:1350, title:'Chat: talking with your Emotion Kin'},
+    {src:P+'emotion-kin/05.webp', w:1080, h:1350, title:'Video call with Anxiety'},
+    {src:P+'emotion-kin/06.webp', w:1080, h:1350, title:'Shelter: setting a pause'},
+    {src:P+'emotion-kin/07.webp', w:1080, h:1350, title:'Shelter: resting, then returning'}
+  ]}
+,
+  /* Eventure: team ticketing app (Wenyi: ticket details + discounts). The cover runs the
+     mobile prototype; taps are the prototype's own hotspots (375 x 812 frames). */
+  {id:'eventure', title:'Eventure', meta:'Ticketing app · Team project', tape:'lime',
+   at:{x:38, y:640, r:-3}, badge:'Prototype demo',
+   demo:{vw:375, vh:812, fit:'top',
+         bg:'radial-gradient(circle at 15% 15%,rgba(31,78,217,.28),transparent 45%),radial-gradient(circle at 85% 85%,rgba(194,219,239,.9),transparent 50%),#FBF6E3',
+         screens:[1,2,3,4,5,6,7].map(function(i){ return {src:P+'eventure/proto/0'+i+'.webp', h:812}; }),
+         taps:[[0, 97,768, 25,24, 1, 'Search'],
+               [1,332,168, 14,14, 2, 'Open filters'],
+               [2, 36,580, 93,34, 3, 'Concerts'],
+               [3, 62,698,263,36, 4, 'Search'],
+               [4, 38,263,298,159,5, 'Tyler, The Creator'],
+               [5,  1,383,374,66, 6, 'Pick a date'],
+               [6,175,754, 40,30, 0, 'Home']]},
+   slides:[
+    {src:P+'eventure/01.webp', w:1080, h:1350, title:'Home and Explore'},
+    {src:P+'eventure/02.webp', w:1080, h:1350, title:'Filtering by location, price and category'},
+    {src:P+'eventure/03.webp', w:1080, h:1350, title:'Concert results and ticket details with discounts'}
+  ]}
+];
+/* little things on the desk — draggable, purely decorative */
+var STICKERS = [
+  {id:'logo', html:'<img src="img/wt-logo.png" alt="" draggable="false">',
+   cls:'stk logo', at:{x:88, y:24, r:-12}}
 ];
 
 (function(){
-  var board=document.getElementById('board'), gv=document.getElementById('gv'),
-      grid=document.getElementById('gvGrid'), title=document.getElementById('gvTitle'),
-      cur=document.getElementById('cur'), H=[300,210,380,250,330,190];
+  var DUR=1600, still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      flat=function(){ return matchMedia('(max-width:860px) and (hover:none)').matches; },   /* touch phones: stacked list */
+      desk=document.getElementById('desk'), cur=document.getElementById('cur'),
+      players=[], items=[], top=10, KEY='wt-play-desk-11', saved={};
 
-  SHELVES.forEach(function(s){
-    var el=document.createElement('div');
-    el.className='shelf'; el.tabIndex=0; el.setAttribute('role','button');
-    el.style.left=s.x+'%'; el.style.top=s.y+'%'; el.style.transform='rotate('+s.rot+'deg)';
-    el.innerHTML='<div class="th">'+s.emoji+'</div><h3>'+s.title+'</h3>'+
-      '<div class="cnt">'+(s.items.length?s.items.length+' pieces':'Empty — add yours')+'</div>';
-    el.addEventListener('click',function(){ if(!el.dataset.moved) open(s); });
-    el.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(s); }});
-    drag(el); board.appendChild(el);
+  /* ── prints ── */
+  WORK.forEach(function(g, gi){
+    var tall=g.slides.reduce(function(m,s){ return s.h/s.w>m.h/m.w?s:m; });
+    var el=document.createElement('button'); el.type='button'; el.className='print';
+    el.setAttribute('aria-label',g.title+', '+g.meta+'. '+g.slides.length+' pieces, opens a gallery');
+    el.innerHTML='<span class="tape t-'+g.tape+'" aria-hidden="true"></span>'+
+      '<span class="print-photo" style="aspect-ratio:'+tall.w+'/'+tall.h+'">'+
+      '<img class="on" alt="" decoding="async" draggable="false"><img alt="" decoding="async" draggable="false">'+
+      '<span class="print-count">'+(g.badge||'1 / '+g.slides.length)+'</span></span>'+
+      '<span class="print-cap"><b>'+g.title+'</b><span>'+g.meta+'</span></span>';
+    desk.appendChild(el);
+
+    if(g.demo){ players.push(demoPlayer(g, el, gi));
+      items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }}); return; }
+    var imgs=el.querySelectorAll('img'), badge=el.querySelector('.print-count'),
+        p={i:0, cur:0, timer:null, seen:false, gi:gi, el:el}, seq=g.preview||g.slides;
+    imgs[0].src=seq[0].src;
+    function go(n){
+      var s=seq[n], pre=new Image();
+      pre.onload=function(){
+        var next=imgs[1-p.cur]; next.src=s.src;
+        next.classList.add('on'); imgs[p.cur].classList.remove('on');
+        p.cur=1-p.cur; p.i=n; if(!g.badge) badge.textContent=(n+1)+' / '+g.slides.length;
+      };
+      pre.src=s.src;
+    }
+    p.start=function(){ if(still||p.timer) return;
+      p.timer=setInterval(function(){ go((p.i+1)%seq.length); },g.dur||DUR); };
+    p.stop=function(){ clearInterval(p.timer); p.timer=null; };
+    players.push(p);
+    items.push({el:el, id:g.id, at:g.at, open:function(){ openViewer(g, el); }});
   });
 
-  function open(s){
-    title.textContent=s.title; grid.innerHTML='';
-    if(!s.items.length){
-      H.forEach(function(h,i){
-        var d=document.createElement('div'); d.className='slot'; d.style.height=h+'px';
-        d.innerHTML='<div><em>Slot '+String(i+1).padStart(2,'0')+'</em>'+
-                    '<span class="label">'+s.title+'</span></div>';
-        grid.appendChild(d);
-      });
-    } else {
-      s.items.forEach(function(it){
-        var d=document.createElement('div'); d.className='slot';
-        if(it.type==='note'){ d.style.padding='26px';
-          d.innerHTML='<p style="margin:0;font-size:.95rem">'+it.text+'</p>'; }
-        else { d.style.cssText='padding:0;border-style:solid;overflow:hidden';
-          d.innerHTML = it.type==='video'
-            ? '<video src="'+it.src+'" poster="'+(it.poster||'')+'" muted loop playsinline autoplay style="width:100%;display:block"></video>'
-            : '<img src="'+it.src+'" alt="'+(it.alt||'')+'" style="width:100%;display:block" loading="lazy">'; }
-        grid.appendChild(d);
-      });
-    }
-    board.classList.add('off'); gv.classList.add('on');
-    window.scrollTo({top:0,behavior:'smooth'});
+  /* ── prototype demo (js/demo.js): the tapped element lights up, a finger presses it ── */
+  function demoPlayer(g, el, gi){
+    var photo=el.querySelector('.print-photo');
+    photo.querySelectorAll('img').forEach(function(i){ i.remove(); });
+    var p=window.wtDemo(photo, g.demo);
+    p.gi=gi; p.el=el; return p;
   }
-  document.getElementById('gvClose').onclick=function(){
-    gv.classList.remove('on'); board.classList.remove('off'); };
 
-  function drag(el){
-    var sx,sy,ox,oy,on=false;
-    el.addEventListener('pointerdown',function(e){
-      if(matchMedia('(max-width:860px)').matches) return;
-      on=true; delete el.dataset.moved; el.setPointerCapture(e.pointerId);
-      el.classList.add('drag'); if(cur) cur.classList.add('grabbing');
-      sx=e.clientX; sy=e.clientY;
-      var r=el.getBoundingClientRect(), p=board.getBoundingClientRect();
-      ox=r.left-p.left; oy=r.top-p.top;
-    });
-    el.addEventListener('pointermove',function(e){
-      if(!on) return;
-      var dx=e.clientX-sx, dy=e.clientY-sy;
-      if(Math.abs(dx)>4||Math.abs(dy)>4) el.dataset.moved='1';
-      el.style.left=(ox+dx)+'px'; el.style.top=(oy+dy)+'px';
-    });
-    function end(){ if(!on) return; on=false; el.classList.remove('drag');
-      if(cur) cur.classList.remove('grabbing');
-      setTimeout(function(){ delete el.dataset.moved; },60); }
-    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  /* ── stickers ── */
+  STICKERS.forEach(function(s){
+    var el=document.createElement('div'); el.className='desk-item '+s.cls;
+    el.setAttribute('aria-hidden','true'); el.innerHTML=s.html;
+    desk.appendChild(el); items.push({el:el, id:s.id, at:s.at});
+  });
+
+  /* ── placement ── */
+  function place(it, x, y, r){
+    it.x=x; it.y=y; it.r=r;
+    it.el.style.left=x+'%'; it.el.style.top=y+'px'; it.el.style.setProperty('--r', r+'deg');
   }
+  /* three across when they fit side by side (pads and all), otherwise two at a time */
+  function cols(){
+    var p=desk.querySelector('.print'), W=desk.clientWidth;
+    return p&&3*p.offsetWidth*1.3+40<=W ? 3 : 2;
+  }
+  function gridAt(n){
+    var W=desk.clientWidth, o={}, by={}, y=60,
+        rows=n===3 ? [['officers','posters','emokin'],['love','eventure']]
+                   : [['officers','posters'],['emokin','love'],['eventure']],
+        cx=n===3 ? [[1/6,1/2,5/6],[1/3,2/3]] : [[1/4,3/4],[1/4,3/4],[1/2]];
+    items.forEach(function(it){ by[it.id]=it; });
+    rows.forEach(function(row, ri){
+      var h=0;
+      row.forEach(function(id, k){ var it=by[id]; if(!it) return;
+        var w=it.el.offsetWidth; h=Math.max(h, it.el.offsetHeight);
+        o[id]={x:(cx[ri][k]*W-w/2)/W*100, y:y, r:it.at.r}; });
+      y+=h+150;
+    });
+    var h1=document.querySelector('.pg-hero h1'), lg=by.logo;      /* the WT sticker sits right beside the title */
+    if(h1&&lg){ var rg=document.createRange(); rg.selectNodeContents(h1);
+      var tr=rg.getBoundingClientRect(), d=desk.getBoundingClientRect(), lw=lg.el.offsetWidth, lh=lg.el.offsetHeight;
+      o.logo={x:Math.min(tr.right-d.left+24, W-lw-10)/W*100, y:tr.bottom-d.top-lh-4, r:-12}; }   /* bottom level with the title, clear of the description */
+    items.forEach(function(it){ if(!o[it.id]) o[it.id]=it.at; });
+    return o;
+  }
+  var mode=null;                       /* each layout (3 across / 2 across) remembers its own arrangement */
+  function key(){ return KEY+'-'+mode; }
+  function load(){ try { saved=JSON.parse(localStorage.getItem(key()))||{}; } catch(e) { saved={}; } }
+  function layout(fresh){
+    var n=cols(); if(n!==mode){ mode=n; load(); }
+    var auto=gridAt(n);
+    items.forEach(function(it){
+      var s=!fresh&&saved[it.id], a=auto?auto[it.id]:it.at;
+      place(it, s?s.x:a.x, s?s.y:a.y, s?s.r:a.r);
+      it.el.style.zIndex=s&&s.z?s.z:'';
+      if(s&&s.z>top) top=s.z;
+    });
+  }
+  /* the pond is as tall as the pieces need (no empty water below them) */
+  function fit(){
+    if(flat()){ desk.style.height=''; return; }
+    var m=0; items.forEach(function(it){ m=Math.max(m, it.el.offsetTop+it.el.offsetHeight); });
+    desk.style.height=Math.max(m+120, innerHeight-60, 560)+'px';
+  }
+  function save(){
+    fit();
+    var o={}; items.forEach(function(it){ o[it.id]={x:it.x, y:it.y, r:it.r, z:+it.el.style.zIndex||0}; });
+    saved=o;
+    try { localStorage.setItem(key(), JSON.stringify(o)); } catch(e) {}
+  }
+  layout(false); fit();
+  addEventListener('resize', function(){                /* untouched pond: keep the grid in step with the window */
+    if(cols()!==mode || !Object.keys(saved).length){ layout(false); fit(); } });
+  addEventListener('load', fit); addEventListener('resize', fit); setTimeout(fit, 1200);
+  function settle(){ if(!Object.keys(saved).length){ layout(false); fit(); } }   /* fonts change the title's size */
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load', settle);
+  document.getElementById('deskTidy').onclick=function(){
+    try { localStorage.removeItem(key()); } catch(e) {}
+    saved={}; top=10; desk.classList.add('tidying');
+    layout(true); setTimeout(function(){ desk.classList.remove('tidying'); fit(); },700);
+  };
+
+  /* ── drag: pick up, tilt with the motion, settle where dropped ── */
+  items.forEach(function(it){
+    var sx, sy, ox, oy, lx, moving=false, down=false, W, H, TOP;
+    it.el.addEventListener('pointerdown', function(e){
+      if(flat()||e.button>0) return;
+      down=true; moving=false; sx=lx=e.clientX; sy=e.clientY;
+      var d=desk.getBoundingClientRect(), r=it.el.getBoundingClientRect(),
+          A=document.getElementById('pondArea'), a=A?A.getBoundingClientRect():d;
+      W=d.width; H=d.height; TOP=a.top-d.top+8;          /* as high as the top of the pond */
+      ox=it.el.offsetLeft; oy=it.el.offsetTop;
+      it.el.setPointerCapture(e.pointerId);
+    });
+    it.el.addEventListener('pointermove', function(e){
+      if(!down) return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(!moving){ if(Math.abs(dx)<5&&Math.abs(dy)<5) return;
+        moving=true; it.el.classList.add('lifted'); it.el.style.zIndex=++top;
+        if(cur) cur.classList.add('grabbing'); }
+      var ew=it.el.offsetWidth, eh=it.el.offsetHeight,
+          nx=Math.max(-ew*.35, Math.min(W-ew*.65, ox+dx)),
+          ny=Math.max(TOP, oy+dy);
+      if(ny+eh+140>desk.offsetHeight) desk.style.height=(ny+eh+140)+'px';   /* the pond grows as you go */
+      it.el.style.left=(nx/W*100)+'%'; it.el.style.top=ny+'px';
+      var tilt=Math.max(-14, Math.min(14, (e.clientX-lx)*0.9));
+      it.el.style.setProperty('--tilt', tilt+'deg'); lx=e.clientX;
+    });
+    function end(){
+      if(!down) return; down=false;
+      if(cur) cur.classList.remove('grabbing');
+      if(!moving) return;
+      it.el.classList.remove('lifted'); it.el.style.setProperty('--tilt','0deg');
+      it.x=parseFloat(it.el.style.left); it.y=parseFloat(it.el.style.top);
+      it.r=Math.round((it.r+(Math.random()*4-2))*10)/10; it.el.style.setProperty('--r', it.r+'deg');
+      save();
+    }
+    it.el.addEventListener('pointerup', end);
+    it.el.addEventListener('pointercancel', end);
+    it.el.addEventListener('click', function(e){
+      if(moving){ moving=false; e.preventDefault(); return; }   /* that was a drag */
+      if(it.open) it.open();
+    });
+  });
+
+  /* ── background drifts gently with the cursor ── */
+  if(!still) desk.addEventListener('pointermove', function(e){
+    var d=desk.getBoundingClientRect();
+    desk.style.setProperty('--mx', ((e.clientX-d.left)/d.width-.5).toFixed(3));
+    desk.style.setProperty('--my', ((e.clientY-d.top)/d.height-.5).toFixed(3));
+  });
+
+  /* previews play only while on screen; staggered so they don't flip in unison */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    var p=players.filter(function(x){ return x.el===e.target; })[0];
+    if(e.isIntersecting){ if(!p.seen){ p.seen=true; setTimeout(p.start, p.gi*400); } else p.start(); }
+    else p.stop();
+  }); },{threshold:.25});
+  players.forEach(function(p){ io.observe(p.el); });
+  document.addEventListener('visibilitychange',function(){
+    players.forEach(function(p){ if(document.hidden) p.stop(); else if(p.seen) p.start(); }); });
+
+  /* ── gallery: every piece in the folder at once, natural size, never cropped ── */
+  var lb=document.getElementById('lb'), grid=document.getElementById('lbGrid'), opener=null;
+  function openViewer(g, from){
+    opener=from;
+    document.getElementById('lbTitle').textContent=g.title;
+    document.getElementById('lbMeta').textContent=g.meta+' · '+g.slides.length+' pieces';
+    grid.innerHTML=g.slides.map(function(s,k){
+      var alt=(s.title||g.title+', '+(k+1)+' of '+g.slides.length);
+      return '<figure><img src="'+s.src+'" width="'+s.w+'" height="'+s.h+'" alt="'+alt.replace(/"/g,'&quot;')+
+        '" loading="lazy" decoding="async">'+(s.title?'<figcaption>'+s.title+'</figcaption>':'')+'</figure>';
+    }).join('');
+    lb.hidden=false; lb.scrollTop=0;
+    players.forEach(function(p){ p.stop(); });
+    document.documentElement.classList.add('lb-open'); document.getElementById('lbX').focus();
+  }
+  function close(){ lb.hidden=true; grid.innerHTML='';
+    document.documentElement.classList.remove('lb-open');
+    players.forEach(function(p){ if(p.seen) p.start(); }); if(opener) opener.focus(); }
+  document.getElementById('lbX').onclick=close;
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.hidden&&e.key==='Escape') close(); });
 })();
-</script>
-<div class="wrap"><footer>
-  <span>© 2026 Wenyi Tsai — Product Designer &amp; UX Researcher</span>
-  <span><a href="mailto:wenyitsai6@gmail.com">wenyitsai6@gmail.com</a> · <a href="index.html#work">Work</a> · <a href="index.html#about">About</a></span>
-</footer></div>
+</script>  <section id="contact" class="reach">
+    <div class="reach-inner">
+      <div class="reach-tag">
+        <p class="reach-made">Made with lots of matcha, naps, and late-night <span class="nowrap">iterations<svg class="reach-cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h17v6.5A8.5 8.5 0 0 1 14.5 26h0A8.5 8.5 0 0 1 6 17.5Z" fill="#C8E878"/><path d="M23 13.5h1.8a3.2 3.2 0 0 1 0 6.4H22" fill="none" stroke="#C8E878" stroke-width="2.2" stroke-linecap="round"/><path d="M11 4.5c-1.2 1.5 1.2 2.5 0 4M15.5 3.5c-1.2 1.5 1.2 2.5 0 4M20 4.5c-1.2 1.5 1.2 2.5 0 4" fill="none" stroke="#EAF3B0" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M8.5 15.5c3 1.4 9 1.4 12 0" fill="none" stroke="#485922" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg></span></p>
+        <p class="reach-note">Open to product design and UX research roles.</p>
+      </div>
+      <div class="reach-cta">
+        <p class="reach-title">Let&rsquo;s get in touch <img src="img/wt-logo.png" alt=""></p>
+        <nav class="reach-links" aria-label="Contact links">
+          <a href="mailto:wenyitsai6@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/wenyi-tsai" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="media/Wenyi-Tsai-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a>
+        </nav>
+      </div>
+    </div>
+    <p class="reach-copy">© 2026 Wenyi Tsai — Product Designer &amp; UX Researcher</p>
+  </section>
+
 <img id="cur" src="img/wt-logo.png" alt="" aria-hidden="true">
 <script src="js/app.js"></script>
 </body>

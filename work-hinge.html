@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hinge Usability Study — Wenyi Tsai</title>
-<meta name="description" content="A usability study of Hinge's onboarding flow and dealbreaker filters.">
+<meta name="description" content="A ten-person think-aloud study of where Hinge's first-run experience breaks down, and what we'd fix first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Baloo+2:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/demo.js"></script>
 <script>document.documentElement.classList.add('js');
 try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -28,192 +29,352 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
   <div class="nlinks">
     <a href="index.html#work">Work</a>
     <a href="index.html#about">About</a>
-    <a href="playground.html">Playground</a>
-    <a href="mailto:wenyitsai6@gmail.com" class="cta">Contact me</a>
-    <button class="tog" aria-label="Toggle dark mode">&#9790;</button>
+    <a href="playground.html">Play</a>
+    <button class="tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="tog-ico tog-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="tog-ico tog-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span>
+      <span class="tog-knob"><span class="k-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="k-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></span></span>
+    </button>
   </div>
 </nav>
 
-<div class="cs-hero">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<div class="cs-hero t-hinge">
   <div class="wrap">
-    <span class="label">Usability study · HCDE 417 · Team of 5</span>
-    <h1>Ten people. One missing button.</h1>
-    <p class="lede">We ran think-aloud usability sessions on Hinge's new-user experience with ten
-      participants. Every single one of them hit the same wall — you cannot go back during
-      onboarding. It became the highest-priority fix in our report.</p>
-    <div class="facts">
-      <div class="fact"><span class="label">Role</span><b>UX Experience &amp; UX Researcher</b></div>
-      <div class="fact"><span class="label">Method</span><b>1:1 think-aloud usability testing</b></div>
-      <div class="fact"><span class="label">Participants</span><b>10 — 8 new, 2 lapsed</b></div>
-      <div class="fact"><span class="label">Year</span><b>2025</b></div>
+    <div class="cs-cover">
+      <div class="hinge-cover"><img class="hc-logo" src="img/hinge/hinge-logo.png" alt="Hinge" loading="eager"></div>
+    </div>
+    <div class="cs-intro">
+      <div class="cs-title">
+        <span class="label">Usability study · HCDE 417 · Academic project, not affiliated with Hinge</span>
+        <h1>Finding where Hinge's first impression breaks down</h1>
+      </div>
+      <div class="cs-meta">
+        <p class="lede">We watched ten young adults set up Hinge for the first time, thinking aloud as they
+          went. Onboarding left no room to fix a mistake, the settings that shape your matches were hard to
+          find, and the line between free and paid only showed up when people hit it.</p>
+        <div class="facts">
+          <div class="fact"><span class="label">My role</span><b class="fact-list"><span>UX Researcher</span><span>Moderator</span></b></div>
+          <div class="fact"><span class="label">Skills</span><b class="fact-list"><span>User Research</span><span>Usability Testing</span><span>Qualitative Coding</span><span>Research Synthesis</span></b></div>
+          <div class="fact"><span class="label">Team</span><b class="fact-list"><span>Wenyi Tsai</span><span>Angel Torres-Puga</span><span>Christian Chung</span><span>Justis Peppin</span><span>Michelle Nguyen</span></b></div>
+          <div class="fact"><span class="label">Timeline</span><b class="fact-list"><span>Sep–Dec 2025</span></b></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="narrow cs-body">
+<div class="narrow cs-body t-hinge">
   <section style="padding-top:44px">
-    <div class="figs rv">
-      <div class="fig"><b>10</b><span>Participants</span></div>
-      <div class="fig"><b>30–45</b><span>Minutes per session</span></div>
-      <div class="fig"><b>3</b><span>Core findings</span></div>
-      <div class="fig"><b>8</b><span>Ranked recommendations</span></div>
+
+    <h2 data-toc="Overview">At a glance</h2>
+    <div class="tldr rv">
+      <p><b>The question.</b> Where do new users get stuck, confused or frustrated in their first session
+        with Hinge, from creating an account to setting who they want to see?</p>
+      <p><b>What we did.</b> Ten moderated, one-on-one think-aloud sessions over Zoom, three tasks each,
+        followed by a short interview. We coded every session and built the findings on a shared affinity
+        board.</p>
+      <p><b>What we found.</b> Three patterns: onboarding is rigid and overwhelming, Dating Preferences and
+        Dealbreakers are hard to find and understand, and premium limits aren't communicated until users
+        run into them.</p>
+      <p><b>What we recommended.</b> Twelve fixes ranked by severity and reach, led by a back button in
+        onboarding. These are proposals. We didn't get to test them.</p>
     </div>
 
-    <h2>What we were asking</h2>
-    <p>Hinge markets itself as "designed to be deleted" — a dating app built for intentional
-      relationships. But getting to the app itself means answering 20+ demographic questions
-      first, covering everything from age to political and religious belief.</p>
-    <p>We evaluated two things: the new-user experience through onboarding, and whether people
-      could find and understand <strong>Dating Preferences</strong> and <strong>Dealbreakers</strong>
-      — the controls that shape who you see and who sees you.</p>
+    <h2 data-toc="Research Questions">What we wanted to know</h2>
+    <p>Hinge's onboarding asks 20+ questions, one per screen, from age and pronouns to religion and
+      politics, before you see a single profile. That is a lot to ask of someone who hasn't decided whether
+      they like the app yet. Three questions guided the study:</p>
+    <div class="rqs">
+      <div class="rq rv"><span>RQ1</span><p>What parts of onboarding feel frustrating, unnecessary or
+        overwhelming?</p></div>
+      <div class="rq rv"><span>RQ2</span><p>Can users find and adjust their Dating Preferences and
+        Dealbreakers?</p></div>
+      <div class="rq rv"><span>RQ3</span><p>Where do users get stuck or confused while navigating the
+        app?</p></div>
+    </div>
+    <p>We also went in with one hypothesis. While exploring the app before the study, we noticed there was
+      no way to go back during onboarding. Rather than just report that, we built a task around it: midway
+      through setup, the moderator asks the participant to go back and change an earlier answer. The goal
+      wasn't to see whether they could (they can't) but how they'd react and what they'd do next.</p>
 
-    <h3>Who we tested with</h3>
-    <p>Ten participants aged 18–29, split into two groups: eight who had never used Hinge, and two
-      lapsed users inactive for six months or more. That split let us separate genuine first-run
-      confusion from habits formed by prior use.</p>
+    <h2 data-toc="Method">How we ran it</h2>
+    <div class="figs rv">
+      <div class="fig"><b>10</b><span>participants, ages 18–29: 8 new to Hinge, 2 lapsed 6+ months</span></div>
+      <div class="fig"><b>3</b><span>tasks per session, plus a follow-up interview</span></div>
+      <div class="fig"><b>30–45</b><span>minutes per session, one-on-one over Zoom</span></div>
+      <div class="fig"><b>≤15</b><span>minutes: our target for finishing onboarding</span></div>
+    </div>
+    <p>Participants shared their phone screens and thought aloud while a moderator guided them and at least
+      one teammate took notes. The three tasks mapped to our questions:</p>
+    <ol class="tasks">
+      <li><b>Create a profile and finish onboarding</b>, answering as if it were real.</li>
+      <li><b>Go back and change an earlier answer</b>, prompted partway through.</li>
+      <li><b>Find and adjust Dating Preferences and Dealbreakers.</b></li>
+    </ol>
+    <p>To keep five moderators comparable, we shared one script and one note-taking template. Each task
+      was scored on a four-level scale, from <em>Success</em> to <em>Delayed success (minor issues)</em>,
+      <em>Delayed success (significant issues)</em> and <em>Failed</em>. We also set a concrete bar for
+      onboarding: done in 15 minutes or less. Of the sessions where we recorded a time, one participant
+      finished in 12 minutes, and two took 18 and 23.</p>
+    <p>As a moderator, I followed the script, kept my prompts neutral (<em>“How does
+      that make you feel?” “What are you thinking right now?”</em>) and only stepped in when a participant
+      was fully stuck.</p>
 
-    <h3>How we ran it</h3>
-    <p>Each session was moderated 1:1 over Zoom with phone screen-sharing, one moderator and at
-      least one notetaker. Participants thought aloud while completing tasks, then answered
-      follow-up interview questions. We scored each task against a shared success-criteria table —
-      from <em>Success</em> through <em>Delayed Success</em> to <em>Failed</em> — so results stayed
-      comparable across different moderators.</p>
-    <p>Afterwards we open-coded the recordings and migrated everything to Miro for affinity
-      diagramming: one sticky color per participant, ten categories, then grouped into themes.</p>
+    <h2 data-toc-skip>From observations to findings</h2>
+    <p>Each session produced a screen recording, a transcript and a page of structured notes. We open-coded
+      them for behaviors, usability issues and emotional reactions, then moved every coded note onto a
+      shared Miro board.</p>
+    <div class="media-row rv">
+      <figure class="shot-fig"><a class="shot" href="img/hinge/affinity.webp" data-zoom><img src="img/hinge/affinity.webp" alt="Section of the Miro affinity board: colored sticky notes grouped under onboarding, dating preferences and dealbreaker themes" loading="lazy"></a>
+        <figcaption><b>Part of our Miro affinity board</b> · one sticky color per participant.</figcaption></figure>
+      <div class="media-text">
+        <p>The most useful decision was giving each participant their own sticky color. When we grouped notes
+          into themes, a cluster in one color meant one person had a strong opinion. A cluster in many
+          colors meant a pattern.</p>
+        <p>That's how the missing back button stood out: it came from all ten participants. It's also how
+          premium transparency became a finding even though no task asked about it: surprise paywalls kept
+          coming up, from seven different people.</p>
+      </div>
+    </div>
+    <p>Grouping by theme gave us three findings, each split into sub-issues backed by evidence from
+      multiple participants.</p>
 
-    <h2>Finding 01 — Onboarding is long, rigid, and overwhelming</h2>
-    <p>This was the biggest section of the study and produced the most severe issues. Six separate
-      problems compound into one bad first impression.</p>
+    <h3>Task outcomes across all ten sessions</h3>
+    <figure class="rv outgrid">
+  <div class="og-scroll"><table><thead><tr><th></th><th scope='col'>P1</th><th scope='col'>P2</th><th scope='col'>P3</th><th scope='col'>P4</th><th scope='col'>P5</th><th scope='col'>P6</th><th scope='col'>P7</th><th scope='col'>P8</th><th scope='col'>P9</th><th scope='col'>P10</th></tr></thead><tbody><tr><th scope='row'>Onboarding</th><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-x" title="Delayed, significant issues"><span class="sr-only">Delayed, significant issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-x" title="Delayed, significant issues"><span class="sr-only">Delayed, significant issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td></tr><tr><th scope='row'>Going back to edit answers</th><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td><td class="o-f" title="Failed"><span class="sr-only">Failed</span></td></tr><tr><th scope='row'>Dating Preferences</th><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-x" title="Delayed, significant issues"><span class="sr-only">Delayed, significant issues</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td></tr><tr><th scope='row'>Dealbreakers</th><td class="o-x" title="Delayed, significant issues"><span class="sr-only">Delayed, significant issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-x" title="Delayed, significant issues"><span class="sr-only">Delayed, significant issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-m" title="Delayed, minor issues"><span class="sr-only">Delayed, minor issues</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td><td class="o-s" title="Success"><span class="sr-only">Success</span></td></tr></tbody></table></div>
+  <figcaption class="og-key"><span><i class="o-s"></i>Success</span><span><i class="o-m"></i>Delayed, minor issues</span><span><i class="o-x"></i>Delayed, significant issues</span><span><i class="o-f"></i>Failed</span></figcaption>
+</figure>
+    <p>Read across the rows and the study's shape is clear. Almost no one finished onboarding without some
+      friction, no one could go back, and Dating Preferences and Dealbreakers split participants.</p>
 
-    <h3>There is no back button. At all.</h3>
-    <p><strong>10 out of 10 participants</strong> were frustrated by this — the single most
-      universal finding in the study. Moving forward is effortless; going back is impossible. One
-      participant said it would make them consider deleting the app.</p>
-    <blockquote><p>You can't, like, go back and adjust your preferences as you're doing it
-      initially. You have to go through the whole onboarding and then adjust it later, which I
-      think is… a little goofy.</p><cite>P3</cite></blockquote>
-    <blockquote><p>There's no clear back path to adjust previous answers during onboarding. [This
-      feels] kinda annoying. I'm thinking negatively about that.</p><cite>P4</cite></blockquote>
+    <h2 data-toc="Findings">Finding 1: Onboarding is rigid and overwhelming</h2>
+    <p>Onboarding produced the most issues, and they compound. Each one alone is minor. Together they make
+      the first ten minutes feel like a form you can't get out of.</p>
 
-    <h3>Terminology people can't parse</h3>
-    <p>Five of nine participants hit words they didn't understand — and the app offered no
-      explanation. Two didn't know what <em>monogamy</em> and <em>non-monogamy</em> meant. Two
-      couldn't tell <em>life partner</em> from <em>long-term</em>. One skipped the gender identity
-      question entirely rather than answer something they didn't understand.</p>
-    <blockquote><p>I'm not entirely sure what these mean. I'm just gonna assume monogamy is, like,
-      two people in it… so maybe they should have the definition somewhere.</p><cite>P5</cite></blockquote>
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge-proto/02.webp" data-zoom><img src="img/hinge-proto/02.webp" alt="Hinge onboarding screen asking for pronouns, with a forward arrow but no back button" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">1.2 · Highest priority</span>
+        <h3>There is no way back</h3>
+        <p class="fnd-stat"><b>10/10</b> participants were frustrated they couldn't return to an earlier
+          question.</p>
+        <p>Every participant looked for a back button. Some reopened the app hoping one would appear.
+          Several knew they could probably fix answers later, and were still annoyed they couldn't fix them
+          now.</p>
+        <blockquote><p>I accidentally skipped my hometown. And I'm unable to go back. That's kinda annoying.</p>
+          <cite>Participant in a session I moderated</cite></blockquote>
+        <blockquote><p>If it saves from where it was, I'd probably not go forward with it. I'd probably delete
+          the app.</p><cite>Participant</cite></blockquote>
+        <p class="fnd-why"><b>Why it matters.</b> Moving forward is effortless and going back is impossible,
+          so any mistake feels permanent. That breaks user control and freedom at the moment people are
+          deciding whether to trust the app.</p>
+        <p class="fnd-rec"><b>Recommendation.</b> Add a back button opposite the forward arrow on every
+          onboarding screen.</p>
+      </div>
+    </div>
 
-    <h3>Pop-ups fragment the flow</h3>
-    <p>Permissions, hints and Hinge+ upsells interrupt setup repeatedly. Participants understood
-      why they existed and still found them intrusive — one noted premium prompts appeared before
-      they'd had any chance to evaluate the free tier.</p>
-    <blockquote><p>I keep getting these pop-ups every two seconds. I'm gonna blow this app up,
-      bro… I get that they're necessary, but they break up the flow.</p><cite>P3</cite></blockquote>
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge/relationship.webp" data-zoom><img src="img/hinge/relationship.webp" alt="Hinge onboarding screen: What type of relationship are you looking for, with monogamy and non-monogamy options" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">1.5</span>
+        <h3>Terms people couldn't define</h3>
+        <p class="fnd-stat"><b>5/9</b> participants hit terminology they didn't understand.</p>
+        <p>Two didn't know what monogamy and non-monogamy meant. Two couldn't tell “life partner” from
+          “long-term relationship.” One skipped the gender identity question because they didn't understand
+          it. Nobody found an explanation in the app, because there isn't one.</p>
+        <blockquote><p>What's the difference between life partner and long-term relationship? … Is there a
+          question mark anywhere that I can click on?</p><cite>Participant</cite></blockquote>
+        <p class="fnd-why"><b>Why it matters.</b> These answers decide who you're matched with. Guessing at
+          them means the profile may not say what the person meant.</p>
+        <p class="fnd-rec"><b>Recommendation.</b> Short, tappable definitions for the terms people
+          struggled with.</p>
+      </div>
+    </div>
 
-    <h3>Skipping is possible but invisible</h3>
-    <p>Two participants wanted to skip questions; only one worked out how. The skip control is so
-      low-contrast that P8 assumed it didn't exist and tapped at random until something worked.</p>
-    <blockquote><p>Oh, I can skip some questions, but it's not obvious that I can.</p><cite>P1</cite></blockquote>
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge-proto/03.webp" data-zoom><img src="img/hinge-proto/03.webp" alt="Hinge notifications pop-up with a large Enable notifications button and a faint Not now link" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">1.3 · 1.4</span>
+        <h3>Pop-ups interrupt, and the way out is hidden</h3>
+        <p class="fnd-stat"><b>4/10</b> were annoyed by repeated pop-ups. <b>2</b> wanted to skip
+          questions, and only one figured out how.</p>
+        <p>Notification requests and Hinge+ upsells appeared mid-setup. Participants dismissed them on
+          reflex. On this screen, the “Not now” option is so faint that one participant missed it entirely.</p>
+        <blockquote><p>I didn't see an X button, so I just tapped anywhere else, and it seemed to work.</p>
+          <cite>Participant</cite></blockquote>
+        <blockquote><p>I keep getting pop ups. I'm gonna blow this app up.</p><cite>Participant</cite></blockquote>
+        <p class="fnd-rec"><b>Recommendation.</b> Hold prompts until setup is done, and give skip and dismiss
+          options real contrast.</p>
+      </div>
+    </div>
+    <p class="fnd-more"><b>Also in this finding:</b> 5/10 found the sheer number of questions overwhelming,
+      and 2 hit bugs that blocked them, including one who couldn't create an account until they'd tried
+      three emails.</p>
 
-    <h2>Finding 02 — Dealbreakers are hard to find and harder to understand</h2>
-    <p>Dating Preferences and Dealbreakers are how you control your match pool. Both fail at the
-      first step: discovery.</p>
-    <ul>
-      <li>Every participant prompted to find Dating Preferences needed multiple attempts, wandering
-        between pages until they stumbled on it. The icon is small and gives no clue what it does.</li>
-      <li><strong>5 of 10</strong> could not easily locate Dealbreaker options — they're scattered
-        across individual preference categories rather than centralized anywhere.</li>
-      <li><strong>4 of 10</strong> didn't understand what a Dealbreaker <em>is</em>. One thought it
-        was a tiebreaker for choosing between similar profiles, rather than a filter that excludes
-        people.</li>
-      <li>Hinge does display "Dealbreakers will limit who you see and who sees you" — none of those
-        four noticed it.</li>
-    </ul>
-    <blockquote><p>The dating preference… finding that… I could find everything else but that.
-      It's kind of like a small icon on the top left. You would not think that's that.</p>
-      <cite>P6</cite></blockquote>
-    <blockquote><p>I don't know, that one says Dealbreaker, and nothing else says Dealbreaker,
-      so…</p><cite>P8</cite></blockquote>
+    <h2 data-toc-skip>Finding 2: The controls that shape your matches are hard to find</h2>
+    <p>Dating Preferences and Dealbreakers decide who you see. Once participants found them, they could use
+      them without trouble. Finding and understanding them was the problem.</p>
 
-    <h2>Finding 03 — People can't tell what's free</h2>
-    <p>Participants weren't hostile to premium features. They were frustrated by not knowing where
-      the line was until they hit it.</p>
-    <ul>
-      <li><strong>7 of 10</strong> didn't realize how many features were premium-locked until they
-        ran into them mid-exploration.</li>
-      <li>Two discovered that preferences they'd set during <em>free</em> onboarding — like Dating
-        Intentions — couldn't be changed later without upgrading. The choice was made before anyone
-        said it was permanent.</li>
-      <li>One participant found the swipe limit only by exhausting it. No counter, no warning.</li>
-    </ul>
-    <blockquote><p>Nope, that takes Hinge+. Dating intentions, that takes Hinge+. Active today,
-      that takes Hinge+. Let me guess.</p><cite>P8</cite></blockquote>
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge-proto/04.webp" data-zoom><img src="img/hinge-proto/04.webp" alt="Hinge profile tab with a small sliders icon in the top corner that opens Dating Preferences" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">2.1</span>
+        <h3>A small icon hides the most important settings</h3>
+        <p class="fnd-stat"><b>6/10</b> needed several tries to find Dating Preferences.</p>
+        <p>The entry point is an unlabeled sliders icon at the top of the profile tab. People wandered
+          through other pages until they stumbled on it, and some weren't sure they'd arrived.</p>
+        <blockquote><p>I could find everything else but that. It's kind of like a small icon on the top left.
+          You would not think that's that.</p><cite>Participant</cite></blockquote>
+        <p class="fnd-rec"><b>Recommendation.</b> A labeled, more prominent entry point, and an icon that
+          says what it does.</p>
+      </div>
+    </div>
 
-    <h2>What we recommended</h2>
-    <p>We ranked every fix by frequency and severity — how many participants hit it, and how badly
-      it blocked them. Prioritising by user count rather than engineering effort kept the
-      conversation on impact.</p>
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge-proto/05.webp" data-zoom><img src="img/hinge-proto/05.webp" alt="Dating Preferences list where only Age Range shows a Dealbreaker label" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">2.2 · 2.3</span>
+        <h3>Dealbreakers are scattered, and their purpose goes unread</h3>
+        <p class="fnd-stat"><b>5/10</b> couldn't easily find Dealbreaker options. <b>4/10</b> didn't
+          understand what a Dealbreaker does.</p>
+        <p>Dealbreakers live inside each preference instead of in one place, and only Age Range shows the
+          label. One participant assumed it was the only free Dealbreaker and stopped looking. Hinge does
+          explain the feature (“this will limit who you see and who sees you”), but four participants never
+          noticed the line.</p>
+        <blockquote><p>I don't know, that one says Deal Breaker, and nothing else says Deal Breaker, so…</p>
+          <cite>Participant</cite></blockquote>
+        <p class="fnd-why"><b>Why it matters.</b> A feature being available doesn't mean people can find it
+          or know what it does. Their picture of the app didn't match how it's organized.</p>
+        <p class="fnd-rec"><b>Recommendation.</b> Manage all Dealbreakers in one place, and make the
+          explanation hard to miss.</p>
+      </div>
+    </div>
+
+    <h2 data-toc-skip>Finding 3: People found the paywall by walking into it</h2>
+    <p>This one we didn't set out to study. It surfaced across tasks and interviews: participants accepted
+      that Hinge charges for some features, but couldn't tell where the free experience ended.</p>
+
+    <div class="fnd rv">
+      <figure class="fnd-shot"><a class="shot phone" href="img/hinge/upsell.webp" data-zoom><img src="img/hinge/upsell.webp" alt="Hinge subscription pop-up: Subscribers go on twice as many dates, with Check it out and Maybe later buttons" loading="lazy"></a></figure>
+      <div class="fnd-body">
+        <span class="fnd-n">3.1 · 3.2 · 3.3</span>
+        <h3>Limits appear only when you hit them</h3>
+        <p class="fnd-stat"><b>7/10</b> didn't realize how much was premium until they ran into it.</p>
+        <p><b>2</b> found that Dating Intentions, chosen for free during onboarding, couldn't be changed later
+          without paying. <b>1</b> discovered the daily swipe limit only by running out.</p>
+        <blockquote><p>Nope, that takes Hinge+. Dating intentions, that takes Hinge+. Active today, that takes
+          Hinge+. Let me guess.</p><cite>Participant</cite></blockquote>
+        <blockquote><p>Oh! It's asking me to pay money. That's a shame.</p><cite>Participant</cite></blockquote>
+        <p class="fnd-why"><b>Why it matters.</b> The problem isn't that features cost money. It's that the
+          boundary is invisible, so each limit feels like a surprise rather than a choice, and that wears
+          down trust.</p>
+        <p class="fnd-rec"><b>Recommendation.</b> Mark which choices lock after setup, label premium features
+          up front, and show remaining swipes.</p>
+      </div>
+    </div>
+
+    <h2 data-toc="Prioritization">How we prioritized</h2>
+    <p>We ranked each fix by how severe the issue was (does it block a core task, does it break a basic
+      usability principle) and how many participants it affected. Severity came first: a settings lock that
+      surprised two people ranks above a pop-up that annoyed four, because the lock takes away a choice
+      people thought they'd already made.</p>
     <figure class="rv chart">
   <table class="recs">
-    <caption>Recommendations ranked by how many of the ten participants each issue affected.</caption>
-    <thead><tr><th scope="col">Recommendation</th><th scope="col">Users affected</th>
+    <caption>Ranked by severity first, then by how many participants each issue affected. Two counts follow
+      the findings rather than the report's summary table, which listed 7/10 and 3/10. Terminology is out of 9
+      because one session didn't cover those questions.</caption>
+    <thead><tr><th scope="col">Recommendation</th><th scope="col">Participants</th>
       <th scope="col">Usability impact</th></tr></thead>
     <tbody><tr>
       <th scope="row"><span class="pri high">High</span>Add a back button during onboarding</th>
       <td class="bar-cell"><span class="track"><span class="bar" style="--w:100%"></span></span><b>10/10</b></td>
       <td class="impact">Cannot recover from errors</td>
     </tr><tr>
-      <th scope="row"><span class="pri medium">Medium</span>Improve Dating Preferences visibility</th>
-      <td class="bar-cell"><span class="track"><span class="bar" style="--w:70%"></span></span><b>7/10</b></td>
+      <th scope="row"><span class="pri high">High</span>Warn about settings that lock after setup</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:20%"></span></span><b>2/10</b></td>
+      <td class="impact">Unexpected system constraints</td>
+    </tr><tr>
+      <th scope="row"><span class="pri medium">Medium</span>Make Dating Preferences easier to find</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:60%"></span></span><b>6/10</b></td>
       <td class="impact">Cannot find core features</td>
     </tr><tr>
-      <th scope="row"><span class="pri medium">Medium</span>Clarify free vs. premium features upfront</th>
+      <th scope="row"><span class="pri medium">Medium</span>Show free vs. premium features up front</th>
       <td class="bar-cell"><span class="track"><span class="bar" style="--w:70%"></span></span><b>7/10</b></td>
-      <td class="impact">Lack of system status visibility</td>
+      <td class="impact">No visibility of what's included</td>
     </tr><tr>
       <th scope="row"><span class="pri medium">Medium</span>Centralize Dealbreaker management</th>
       <td class="bar-cell"><span class="track"><span class="bar" style="--w:50%"></span></span><b>5/10</b></td>
       <td class="impact">Scattered options prevent discovery</td>
     </tr><tr>
-      <th scope="row"><span class="pri medium">Medium</span>Add tooltips for unclear terminology</th>
-      <td class="bar-cell"><span class="track"><span class="bar" style="--w:50%"></span></span><b>5/10</b></td>
-      <td class="impact">Cannot make informed selections</td>
+      <th scope="row"><span class="pri medium">Medium</span>Add definitions for unclear terms</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:56%"></span></span><b>5/9</b></td>
+      <td class="impact">Cannot make informed choices</td>
     </tr><tr>
       <th scope="row"><span class="pri medium">Medium</span>Reduce pop-up interruptions</th>
       <td class="bar-cell"><span class="track"><span class="bar" style="--w:40%"></span></span><b>4/10</b></td>
-      <td class="impact">Disrupts task flow</td>
+      <td class="impact">Breaks the task flow</td>
     </tr><tr>
-      <th scope="row"><span class="pri high">High</span>Warn about locked settings during setup</th>
-      <td class="bar-cell"><span class="track"><span class="bar" style="--w:30%"></span></span><b>3/10</b></td>
-      <td class="impact">Unexpected system constraints</td>
-    </tr><tr>
-      <th scope="row"><span class="pri medium">Medium</span>Display a swipe-limit counter</th>
+      <th scope="row"><span class="pri medium">Medium</span>Show a swipe-limit counter</th>
       <td class="bar-cell"><span class="track"><span class="bar" style="--w:10%"></span></span><b>1/10</b></td>
-      <td class="impact">No warning before interruption</td>
+      <td class="impact">No warning before the cutoff</td>
+    </tr><tr>
+      <th scope="row"><span class="pri low">Low</span>Break onboarding into stages</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:50%"></span></span><b>5/10</b></td>
+      <td class="impact">High cognitive load</td>
+    </tr><tr>
+      <th scope="row"><span class="pri low">Low</span>Make skip options more visible</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:20%"></span></span><b>2/10</b></td>
+      <td class="impact">Low affordance</td>
+    </tr><tr>
+      <th scope="row"><span class="pri low">Low</span>Fix account-creation bugs</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:20%"></span></span><b>2/10</b></td>
+      <td class="impact">Blocks task completion</td>
+    </tr><tr>
+      <th scope="row"><span class="pri low">Low</span>Offer a free trial of premium filters</th>
+      <td class="bar-cell"><span class="track"><span class="bar" style="--w:70%"></span></span><b>7/10</b></td>
+      <td class="impact">Cannot evaluate before upgrading</td>
     </tr></tbody>
   </table>
 </figure>
-    <p>The back button tops the list because it is the rare case where severity and reach line up
-      perfectly: it affected everyone, it blocks error recovery entirely, and it is a small,
-      well-understood piece of interface to add.</p>
 
-    <h2>What I'd do differently</h2>
-    <ul>
-      <li>We used convenience and snowball sampling — most participants had an existing connection
-        to someone on the team. That likely made people more comfortable than a stranger would
-        have been, and more generous in their feedback.</li>
-      <li>Eight new users to two lapsed users is lopsided. A more even split would have said more
-        about what brings someone back after six months away.</li>
-      <li>Everyone was 18–29. That's Hinge's core demographic, but it means we can say nothing
-        about how the same onboarding reads to someone older.</li>
-      <li>Two sessions were disrupted by genuine app bugs. Useful data about reliability, but it
-        cost us task time we'd planned for the dealbreaker section.</li>
+    <h2 data-toc-skip>The issues, step by step</h2>
+    <p>A walkthrough on the screens participants saw, with each issue and its evidence called out.</p>
+    <div class="proto-stage rv"><div class="pdemo" data-demo="{&quot;vw&quot;: 442, &quot;vh&quot;: 903, &quot;fit&quot;: &quot;top&quot;, &quot;speed&quot;: 1.4, &quot;screens&quot;: [{&quot;src&quot;: &quot;img/hinge-proto/01.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/02.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/03.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/04.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/05.webp&quot;, &quot;h&quot;: 903}, {&quot;src&quot;: &quot;img/hinge-proto/06.webp&quot;, &quot;h&quot;: 903}], &quot;taps&quot;: [[0, 10, 215, 420, 122, 0, &quot;Life partner vs long-term&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 1.9, &quot;note&quot;: {&quot;n&quot;: &quot;1.5&quot;, &quot;t&quot;: &quot;Unclear terminology&quot;, &quot;s&quot;: &quot;2 participants couldn&#x27;t tell \u201clife partner\u201d from \u201clong-term\u201d&quot;}}], [0, 383, 843, 50, 50, 1, &quot;Next&quot;], [1, 6, 22, 52, 52, 1, &quot;Try to go back&quot;, {&quot;fail&quot;: true, &quot;zoom&quot;: 2.3, &quot;note&quot;: {&quot;n&quot;: &quot;1.2&quot;, &quot;t&quot;: &quot;No back button&quot;, &quot;s&quot;: &quot;All 10 participants were frustrated they couldn&#x27;t go back&quot;}}], [1, 377, 842, 56, 56, 2, &quot;Next&quot;], [2, 150, 700, 110, 40, 3, &quot;Not now&quot;, {&quot;zoom&quot;: 2.1, &quot;note&quot;: {&quot;n&quot;: &quot;1.4&quot;, &quot;t&quot;: &quot;Skip is barely visible&quot;, &quot;s&quot;: &quot;One participant saw no way out and tapped anywhere else&quot;}}], [3, 352, 37, 36, 36, 4, &quot;Find preferences&quot;, {&quot;zoom&quot;: 1.6, &quot;path&quot;: [[230, 270], [370, 270], [405, 55]], &quot;note&quot;: {&quot;n&quot;: &quot;2.1&quot;, &quot;t&quot;: &quot;Preferences are hard to find&quot;, &quot;s&quot;: &quot;6/10 needed several tries to find the icon&quot;}}], [4, 300, 236, 136, 30, 4, &quot;Only Age Range says Dealbreaker&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 2.2, &quot;note&quot;: {&quot;n&quot;: &quot;2.2&quot;, &quot;t&quot;: &quot;Only one visible dealbreaker&quot;, &quot;s&quot;: &quot;5/10 couldn&#x27;t easily find the other dealbreaker options&quot;}}], [4, 8, 706, 428, 52, 4, &quot;Locked after onboarding&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 1.9, &quot;note&quot;: {&quot;n&quot;: &quot;3.1&quot;, &quot;t&quot;: &quot;Locked after onboarding&quot;, &quot;s&quot;: &quot;Dating Intentions, set free at sign-up, now needs a subscription&quot;}}], [4, 8, 172, 428, 46, 5, &quot;Maximum distance&quot;], [5, 52, 226, 330, 24, 5, &quot;The definition&quot;, {&quot;look&quot;: true, &quot;zoom&quot;: 2.3, &quot;note&quot;: {&quot;n&quot;: &quot;2.3&quot;, &quot;t&quot;: &quot;Definition goes unnoticed&quot;, &quot;s&quot;: &quot;4/10 missed what a dealbreaker does&quot;}}], [5, 2, 4, 40, 40, 0, &quot;Back&quot;]]}"></div></div>
+
+    <h2 data-toc="Limits">What this study can and can't tell us</h2>
+    <p>Ten think-aloud sessions are good at showing where and why people struggle. They can't show how
+      often it happens across Hinge's users, or what people do afterwards. A few things to keep in mind:</p>
+    <ul class="keys">
+      <li><b>Stated intent isn't behavior.</b> “I'd probably delete the app” tells us how frustrating the
+        moment was, not that the person would actually leave.</li>
+      <li><b>Our sample was close to us.</b> Participants came through our own networks, and some started
+        out skeptical of dating apps. Both can shape what people say.</li>
+      <li><b>Five moderators, slightly different sessions.</b> Not everyone asked the same follow-ups, and
+        some participants did onboarding steps others skipped. That's why terminology is out of 9.</li>
+      <li><b>Missing timestamps.</b> Only some sessions were timed, so we can't report a reliable average
+        time to complete onboarding.</li>
+      <li><b>Familiarity helped.</b> One lapsed user moved noticeably faster thanks to prior experience.</li>
     </ul>
+    <p>What the study does establish is that these problems are real and repeatable: the back button
+      affected everyone, and the other findings came from several people independently. What it can't say
+      is whether our fixes work. That needs another round of testing.</p>
+
+    <h2 data-toc="Reflection">What I'd do differently</h2>
+    <ol class="lessons">
+      <li><b>Pilot the protocol and align moderators first.</b> Small differences between five moderators
+        left gaps we couldn't fill afterwards. One practice run together would have caught most of them.</li>
+      <li><b>Timestamp every session.</b> We set a 15-minute target and then couldn't measure it for most
+        participants. A defined metric needs a plan for collecting it.</li>
+      <li><b>Stay closer to raw transcripts.</b> Cleaned-up transcripts are easier to read but drift from
+        what people actually said. For this case study I went back to the original recordings for every
+        quote.</li>
+      <li><b>Test the fixes.</b> The natural next step is a second round with a prototype that adds a back
+        button and a single Dealbreaker screen, to see whether the friction actually goes away.</li>
+    </ol>
 
     <div class="contact rv" style="margin-top:50px">
       <h2>Next case study</h2>
-      <p>Two quarters of community research for a Seattle food bank — and the award that came
-        with it.</p>
+      <p>Two quarters of community research for a Seattle food bank, and the award that came with it.</p>
       <div class="cbtns">
         <a class="btn" href="work-rvfb.html">Rainier Valley Food Bank →</a>
         <a class="btn ghost" href="index.html#work">All work</a>
