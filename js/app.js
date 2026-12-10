@@ -414,3 +414,204 @@
   });
 })();
 
+
+/* ── hero bugs: critters on the grass carrying labels; catch one, carry it, let it go.
+      In dark mode every bug becomes a firefly. Labels live in the markup (.bug-seed). ── */
+(function () {
+  var art = document.getElementById('heroArt'), host = document.getElementById('bugs'),
+      hero = document.querySelector('.hero'), root = document.documentElement;
+  if (!art || !host || !hero) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches,
+      INK = '#2B2015', LEGS = '<g class="legs" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round" fill="none">' +
+        '<path class="l1" d="M-11-6-21-12M11-6 21-12"/><path class="l2" d="M-13 2H-24M13 2H24"/>' +
+        '<path class="l1" d="M-11 10-21 16M11 10 21 16"/></g>',
+      ANT = '<path d="M-3-20q-3-7-7-8M3-20q3-7 7-8" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+      ART = {
+        ladybug: LEGS + ANT + '<circle cy="-15" r="7" fill="' + INK + '"/><ellipse cy="2" rx="14" ry="16" fill="#E8674F"/>' +
+          '<path d="M0-13V18" stroke="' + INK + '" stroke-width="1.6"/><g fill="' + INK + '"><circle cx="-7" cy="-3" r="3"/><circle cx="7" cy="-1" r="3"/>' +
+          '<circle cx="-6" cy="9" r="2.6"/><circle cx="6" cy="10" r="2.6"/></g><ellipse cx="-6" cy="-8" rx="3" ry="1.8" fill="#fff" opacity=".55"/>',
+        beetle: LEGS + ANT + '<circle cy="-19" r="5" fill="' + INK + '"/><ellipse cy="-11" rx="9" ry="6" fill="#3F7A3C"/>' +
+          '<ellipse cy="5" rx="12" ry="15" fill="#71B970"/><path d="M0-6V19" stroke="#3F7A3C" stroke-width="1.6"/>' +
+          '<ellipse cx="-5" cy="0" rx="2.4" ry="6" fill="#fff" opacity=".4"/>',
+        snail: '<g class="stalks" stroke="#9C7A45" stroke-width="2" stroke-linecap="round"><path d="M-3-17-6-27M3-17 6-27"/></g>' +
+          '<circle cx="-6" cy="-27" r="2" fill="' + INK + '"/><circle cx="6" cy="-27" r="2" fill="' + INK + '"/>' +
+          '<ellipse cy="0" rx="7" ry="20" fill="#E2C48E"/><circle cy="5" r="12.5" fill="#C27C3E"/>' +
+          '<path d="M0 5m-7 0a7 7 0 1 1 7 7a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="#7A4A1E" stroke-width="2" stroke-linecap="round"/>',
+        bee: '<g class="wings"><ellipse class="wl" cx="-10" cy="-4" rx="9" ry="5.5" transform="rotate(-25 -10 -4)"/>' +
+          '<ellipse class="wr" cx="10" cy="-4" rx="9" ry="5.5" transform="rotate(25 10 -4)"/></g>' +
+          '<ellipse cy="3" rx="8" ry="13" fill="#F5C84B"/><path d="M-7.6 1h15.2M-7 7.5h14M-5 13h10" stroke="' + INK + '" stroke-width="3"/>' +
+          '<circle cy="-11" r="5.5" fill="' + INK + '"/>' + ANT,
+        butterfly: '<g class="wings"><g class="wl"><path d="M-1-4c-13-16-27-8-19 6 6 6 14 2 19-2Z" fill="#C8E878" stroke="#485922" stroke-width="1.4"/>' +
+          '<path d="M-1 2c-13 4-17 18-5 16 4-2 5-8 5-14Z" fill="#EAF3B0" stroke="#485922" stroke-width="1.4"/><circle cx="-12" cy="-6" r="2.4" fill="#485922"/></g>' +
+          '<g class="wr"><path d="M1-4c13-16 27-8 19 6-6 6-14 2-19-2Z" fill="#C8E878" stroke="#485922" stroke-width="1.4"/>' +
+          '<path d="M1 2c13 4 17 18 5 16-4-2-5-8-5-14Z" fill="#EAF3B0" stroke="#485922" stroke-width="1.4"/><circle cx="12" cy="-6" r="2.4" fill="#485922"/></g></g>' +
+          '<ellipse cy="2" rx="2.3" ry="12" fill="' + INK + '"/>' + ANT.replace(/-20/g, '-9').replace(/-28/g, '-18'),
+        dragonfly: '<g class="wings"><g class="wl"><ellipse cx="-13" cy="-8" rx="13" ry="3.6" transform="rotate(-12 -13 -8)"/>' +
+          '<ellipse cx="-12" cy="-1" rx="11" ry="3.2" transform="rotate(10 -12 -1)"/></g>' +
+          '<g class="wr"><ellipse cx="13" cy="-8" rx="13" ry="3.6" transform="rotate(12 13 -8)"/>' +
+          '<ellipse cx="12" cy="-1" rx="11" ry="3.2" transform="rotate(-10 12 -1)"/></g></g>' +
+          '<rect x="-2.4" y="-6" width="4.8" height="30" rx="2.4" fill="#2E8C8A"/><ellipse cy="-9" rx="4" ry="4.5" fill="#2E8C8A"/>' +
+          '<circle cx="-3" cy="-15" r="3.4" fill="#1F5F5E"/><circle cx="3" cy="-15" r="3.4" fill="#1F5F5E"/>',
+        firefly: '<g class="wings"><ellipse class="wl" cx="-9" cy="0" rx="8" ry="4.5" transform="rotate(-30 -9 0)"/>' +
+          '<ellipse class="wr" cx="9" cy="0" rx="8" ry="4.5" transform="rotate(30 9 0)"/></g>' +
+          '<ellipse class="lamp" cy="12" rx="5.5" ry="5.5"/><ellipse cy="2" rx="5.5" ry="9" fill="#3A2A18"/>' +
+          '<ellipse cy="-7" rx="5" ry="3.8" fill="#D9822B"/><circle cy="-12" r="3.4" fill="#2B2015"/>' + ANT.replace(/-20/g, '-14').replace(/-28/g, '-21')
+      },
+      FLY = { bee: 1, butterfly: 1, dragonfly: 1, firefly: 1 },
+      SPEED = { ladybug: 26, beetle: 30, snail: 9, bee: 46, butterfly: 34, dragonfly: 58, firefly: 24 },
+      START = [[.18, .16], [.72, .12], [.14, .52], [.58, .46], [.86, .7], [.34, .82], [.84, .32]],
+      START_C = [[.1, .2], [.88, .22], [.07, .58], [.92, .55], [.16, .86], [.84, .86], [.3, .1]],
+      copy = hero.querySelector('.hero-copy'), wide = false, keep = null, band = false,
+      bugs = [], W = 0, H = 0, night = false, running = false, last = 0;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function wrapA(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+  function size() {
+    var r = art.getBoundingClientRect(); W = r.width; H = r.height;
+    wide = getComputedStyle(art).position === 'absolute';
+    if (wide && copy) {                                       /* the text block, padded, that bugs walk around */
+      var c = copy.getBoundingClientRect();
+      keep = { l: c.left - r.left - 46, r: c.right - r.left + 46, t: c.top - r.top - 70, b: c.bottom - r.top + 40 };
+      band = keep.r - keep.l > W * .55;               /* text spans the width: bugs live above and below it */
+    } else { keep = null; band = false; }
+  }
+  function seedPos(i) {                                       /* where bug i starts, for the current layout */
+    var n = bugs.length || 6;
+    if (wide && band && keep) {
+      var half = Math.ceil(n / 2), top = i < half, k = top ? i : i - half, m = top ? half : n - half,
+          y0 = top ? Math.max(H * .08, 30) : keep.b + 30, y1 = top ? keep.t : H * .86;
+      var pad = Math.max(W * .06, 58);
+      return [pad + (W - 2 * pad) * (k + .5) / m + rnd(-10, 10), y0 + (y1 - y0) * (k % 2 ? .62 : .32)];
+    }
+    var L = wide ? START_C : START, s = L[i % L.length];
+    return [s[0] * W, s[1] * H];
+  }
+
+  wide = getComputedStyle(art).position === 'absolute';      /* centered hero: the bugs roam the whole grass */
+  [].slice.call(host.querySelectorAll('.bug-seed')).forEach(function (seed, i) {
+    var el = document.createElement('div'), L = wide ? START_C : START, s = L[i % L.length];
+    el.innerHTML = '<span class="bug-glow"></span><svg class="bug-sp" viewBox="-30 -30 60 60"><g></g></svg>' +
+                   '<span class="bug-tag">' + seed.textContent + '</span>';
+    host.replaceChild(el, seed);
+    var b = { el: el, sp: el.querySelector('.bug-sp'), g: el.querySelector('.bug-sp g'), day: seed.dataset.kind,
+              x: 0, y: 0, nx: s[0], ny: s[1], h: rnd(-Math.PI, Math.PI), turn: 0, nextTurn: 0, pause: 0,
+              burst: 0, held: false, hover: false, ph: rnd(0, 6.28) };
+    el.style.setProperty('--blink', rnd(2.2, 4.2).toFixed(2) + 's');
+    el.style.setProperty('--delay', (-rnd(0, 4)).toFixed(2) + 's');
+    bugs.push(b); grab(b);
+  });
+
+  function dress() {
+    night = root.dataset.theme === 'dark';
+    bugs.forEach(function (b) {
+      b.kind = night ? 'firefly' : b.day;
+      b.fly = !!FLY[b.kind]; b.v0 = SPEED[b.kind] * rnd(.85, 1.15);
+      b.el.className = 'bug ' + b.kind + (b.fly ? ' flyer' : ' crawler') + (b.held ? ' held' : '');
+      b.g.innerHTML = ART[b.kind];
+    });
+  }
+
+  function place() {
+    size();
+    bugs.forEach(function (b, i) { if (!b.x && !b.y) { var s = seedPos(i); b.x = s[0]; b.y = s[1]; } });
+    render(0);
+  }
+
+  function render(t) {
+    bugs.forEach(function (b) {
+      var bob = b.fly && !b.held ? Math.sin(t * (night ? 1.4 : 2.4) + b.ph) * (night ? 7 : 4) : 0;
+      b.el.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + (b.y + bob).toFixed(1) + 'px,0)';
+      b.sp.style.rotate = ((b.h * 180 / Math.PI) + 90).toFixed(1) + 'deg';
+    });
+  }
+
+  function step(dt, t) {
+    var minX = Math.max(W * .06, 58), maxX = W - Math.max(W * .06, 58), minY = Math.max(H * (wide ? .06 : .05), 34), maxY = H * (wide ? .85 : .78);
+    bugs.forEach(function (b, i) {
+      if (b.held) return;
+      if (t > b.nextTurn) { b.turn = rnd(-1, 1) * (b.fly ? 1.3 : 1.7); b.nextTurn = t + rnd(.5, 1.6); }
+      if (!b.fly && b.pause <= 0 && Math.random() < dt * .12) b.pause = rnd(.7, 2.2);   /* crawlers stop and look around */
+      b.pause -= dt;
+      var still = !b.fly && b.pause > 0;
+      b.el.classList.toggle('still', still);
+      b.h = wrapA(b.h + b.turn * dt * (still ? .3 : 1));
+      if (b.x < minX || b.x > maxX || b.y < minY || b.y > maxY) {               /* steer back onto the grass */
+        var to = Math.atan2(H * .45 - b.y, W * .5 - b.x), d = wrapA(to - b.h);
+        b.h = wrapA(b.h + Math.max(-1, Math.min(1, d)) * dt * 3.2);
+      }
+      if (keep && b.x > keep.l && b.x < keep.r && b.y > keep.t && b.y < keep.b) {   /* walk around the text */
+        var el_ = b.x - keep.l, er = keep.r - b.x, et = b.y - keep.t, eb = keep.b - b.y, m_ = Math.min(el_, er, et, eb),
+            out = m_ === el_ ? Math.PI : m_ === er ? 0 : m_ === et ? -Math.PI / 2 : Math.PI / 2, dk = wrapA(out - b.h);
+        b.h = wrapA(b.h + Math.max(-1, Math.min(1, dk)) * dt * 5);
+        b.x += Math.cos(out) * dt * 40; b.y += Math.sin(out) * dt * 40;
+      }
+      for (var j = 0; j < bugs.length; j++) {                                     /* give each other room */
+        if (j === i) continue;
+        var o = bugs[j], dx = b.x - o.x, dy = b.y - o.y, dd = dx * dx * .55 + dy * dy;
+        if (dd < 6400 && dd > .01) {
+          var away = Math.atan2(dy, dx), k = wrapA(away - b.h);
+          b.h = wrapA(b.h + k * dt * 1.6); b.x += dx / Math.sqrt(dd) * dt * 14; b.y += dy / Math.sqrt(dd) * dt * 14;
+        }
+      }
+      b.burst *= Math.exp(-dt * 1.6);
+      var v = still ? 0 : b.v0 * (1 + b.burst) * (b.hover && b.burst < .3 ? (b.fly ? .5 : .15) : 1);
+      b.x += Math.cos(b.h) * v * dt; b.y += Math.sin(b.h) * v * dt;
+    });
+  }
+
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    step(dt, now / 1000); render(now / 1000);
+    requestAnimationFrame(loop);
+  }
+  function start() { if (running || reduce) return; running = true; last = 0; requestAnimationFrame(loop); }
+  function stop() { running = false; }
+
+  function grab(b) {
+    var el = b.el, ox = 0, oy = 0, px = 0, py = 0, down = false;
+    el.addEventListener('pointerenter', function () { b.hover = true; });
+    el.addEventListener('pointerleave', function () { b.hover = false; });
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      e.preventDefault();
+      var r = art.getBoundingClientRect();
+      down = b.held = true; ox = e.clientX - r.left - b.x; oy = e.clientY - r.top - b.y; px = b.x; py = b.y;
+      el.setPointerCapture(e.pointerId); el.classList.add('held'); art.classList.add('played');
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var r = art.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      b.x = Math.max(hr.left - r.left, Math.min(hr.right - r.left, e.clientX - r.left - ox));
+      b.y = Math.max(hr.top - r.top, Math.min(hr.bottom - r.top, e.clientY - r.top - oy));
+      var dx = b.x - px, dy = b.y - py;
+      if (dx * dx + dy * dy > 9) { b.h = wrapA(b.h + wrapA(Math.atan2(dy, dx) - b.h) * .35); px = b.x; py = b.y; }
+      if (!running) render(0);
+    });
+    function letGo() {
+      if (!down) return;
+      down = b.held = false; b.hover = false; el.classList.remove('held');
+      if (b.fly) { b.h = -Math.PI / 2 + rnd(-1.1, 1.1); b.burst = 2.4; }   /* flyers take off */
+      else { b.burst = 1.6; b.pause = 0; }                                 /* crawlers scurry */
+    }
+    el.addEventListener('pointerup', letGo);
+    el.addEventListener('pointercancel', letGo);
+  }
+
+  dress(); place();
+  new MutationObserver(dress).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('resize', function () {
+    var w = W, h = H, was = wide, wasBand = band; size();
+    bugs.forEach(function (b, i) {
+      if (was !== wide || wasBand !== band) { var s = seedPos(i); b.x = s[0]; b.y = s[1]; }   /* layout changed */
+      else if (w) { b.x *= W / w; b.y *= H / h; }
+    });
+    render(0);
+  });
+  var inView = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; inView && !document.hidden ? start() : stop(); }).observe(hero);
+  } else start();
+  document.addEventListener('visibilitychange', function () { !document.hidden && inView ? start() : stop(); });
+})();
+

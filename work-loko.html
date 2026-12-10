@@ -41,10 +41,19 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
 <div class="cs-hero t-loko">
   <div class="wrap">
     <div class="cs-cover">
-      <div class="phone-trio" aria-hidden="true">
-        <img src="img/loko/profile.webp" alt="" loading="eager">
-        <img src="img/loko/home.webp" alt="" loading="eager">
-        <img src="img/loko/collabs.webp" alt="" loading="eager">
+      <div class="lk-cover simple brand" id="lkCover" role="img" aria-label="Loko, connect with local businesses: the home screen on a phone, with a match between Grean Matcha and Floranda Flowers and the pop-up they planned together">
+        <div class="lkc-disc" aria-hidden="true"></div>
+        <div class="lkc-brand" aria-hidden="true">
+          <span class="lkc-word">Connect with local businesses</span>
+          <span class="lkc-pills"><span class="on">Cafe</span><span>Bakery</span><span>Florist</span><span>Pop-ups</span><span>Food truck</span><span>Artist</span></span>
+        </div>
+        <div class="lkc-stage">
+          <div class="lkc-phone front"><img src="img/loko/home.webp" alt="" loading="eager"></div>
+        </div>
+        <div class="lkc-chip match" style="--d:1.4"><span class="duo"><i>GM</i><i>FF</i></span>
+          <span><small>It's a match</small><b>Grean Matcha × Floranda Flowers</b></span><em>♥</em></div>
+        <div class="lkc-chip event" style="--d:1.1"><span class="date"><small>JUN</small><b>07</b></span>
+          <span><small>Planned together</small><b>Matcha &amp; Flowers Pop-up</b><span class="sub">10:00 AM – 2:00 PM</span></span></div>
       </div>
     </div>
     <div class="cs-intro">
@@ -97,17 +106,17 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
       <div><b>387</b><span>notes synthesized</span></div>
     </div>
 
-    <h3><i class="sx-n">01</i> Field study · I observed Mee Sum for an hour</h3>
-    <div class="lk-spots rv"><span class="on">Mee Sum <i>mine</i></span><span>Bulldog News</span><span>Cafe Allegro</span><span>Leon Coffee House</span></div>
+    <h3><i class="sx-n">01</i> Field study</h3>
+    <div class="lk-spots rv"><span class="on">Mee Sum</span><span>Bulldog News</span><span>Cafe Allegro</span><span>Leon Coffee House</span></div>
     <div class="lk-obs rv">
       <div class="lk-obs-col yes"><span class="lk-k">Ready for community</span>
         <ul><li>Students stayed close to an hour</li><li>Board games and comics</li><li>Warm and quiet enough to talk</li></ul></div>
       <div class="lk-obs-col no"><span class="lk-k">But no way to make it happen</span>
         <ul><li>No flyers on the walls</li><li>The cashier sweeping between orders</li><li>One staff member fluent in English</li></ul></div>
-      <p class="lk-obs-q">My field note: <b>“would be a good space for social events.”</b></p>
+      <p class="lk-obs-q">Field note: <b>“would be a good space for social events.”</b></p>
     </div>
 
-    <h3><i class="sx-n">02</i> Interviews · I wrote the guide and interviewed two owners</h3>
+    <h3><i class="sx-n">02</i> Interviews</h3>
     <div class="lk-ppl">
       <div class="lk-p rv"><span class="lk-k">Café co-owner · Grean Matcha</span>
         <blockquote><p>Time and capacity are probably the biggest challenges.</p></blockquote>
@@ -117,7 +126,7 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
         <div class="lk-tags"><i>Time</i><i>Money</i><i>Permits</i></div></div>
     </div>
 
-    <h3><i class="sx-n">03</i> Co-design · I designed the protocol and piloted it first</h3>
+    <h3><i class="sx-n">03</i> Co-design</h3>
     <div class="sx-proc rv">
       <div><span class="sx-k">Step 1</span><b>Pilot in class</b><span>I tested the protocol on classmates first.</span></div>
       <div class="bad"><span class="sx-k">It broke</span><ul><li>Grouping was unclear</li><li>Jargon got in the way</li><li>Role-play fell flat</li></ul></div>
@@ -146,7 +155,7 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
         <figcaption><b>Why customers come</b> · learning, familiarity, friends.</figcaption></figure>
     </div>
 
-    <h3><i class="sx-n">04</i> Synthesis · 387 notes became 6 findings and 5 recommendations</h3>
+    <h3><i class="sx-n">04</i> Synthesis</h3>
     <div class="shots two">
       <figure class="shot-fig rv"><a class="shot tall" href="img/loko/affinity.webp" data-zoom><img src="img/loko/affinity.webp" alt="Affinity diagram of research notes grouped into themes" loading="lazy"></a>
         <figcaption><b>Affinity diagram</b> · click to enlarge.</figcaption></figure>
@@ -189,7 +198,7 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
     </div>
 
     <p class="sx-eb">Key decision</p>
-    <h2 data-toc-skip>I proposed matching instead of searching</h2>
+    <h2 data-toc-skip>Matching, not just searching</h2>
     <div class="lk-flow rv">
       <div class="lk-flow-row old"><span class="lk-k">Searching today</span>
         <ol><li>Search</li><li>Vet</li><li>Cold message</li><li>Wait, often with no reply</li></ol></div>
@@ -280,8 +289,7 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
       </div>
     </div>
 
-    <p class="sx-eb">Prototype</p>
-    <h2 data-toc="Prototype">A high-fidelity prototype of the core flow</h2>
+    <h2 class="sx-eb" data-toc="Prototype">Prototype</h2>
     <div class="proto-stage rv"><div class="pdemo" data-demo="{&quot;vw&quot;: 402, &quot;vh&quot;: 874, &quot;fit&quot;: &quot;top&quot;, &quot;screens&quot;: [{&quot;src&quot;: &quot;img/loko-proto/01.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/02.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/03.webp&quot;, &quot;h&quot;: 2696}, {&quot;src&quot;: &quot;img/loko-proto/04.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/05.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/06.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/07.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/08.webp&quot;, &quot;h&quot;: 874}, {&quot;src&quot;: &quot;img/loko-proto/09.webp&quot;, &quot;h&quot;: 1517}], &quot;taps&quot;: [[0, 11, 241, 374, 358, 1, &quot;Swipe a cafe card&quot;, {&quot;drag&quot;: [-150, 0], &quot;zoom&quot;: 1.45}], [1, 17, 238, 364, 348, 2, &quot;Open their profile&quot;, {&quot;zoom&quot;: 1.45}], [2, 133, 2621, 31, 31, 3, &quot;Scroll, then Explore&quot;, {&quot;scroll&quot;: 1822}], [3, 336, 121, 31, 31, 4, &quot;Open filters&quot;, {&quot;zoom&quot;: 2.1}], [4, 210, 773, 154, 35, 3, &quot;Apply filters&quot;, {&quot;zoom&quot;: 1.9}], [3, 230, 806, 34, 28, 5, &quot;Messages&quot;], [5, 320, 803, 25, 32, 6, &quot;Account&quot;], [6, 32, 474, 343, 58, 7, &quot;My Collaborations&quot;, {&quot;zoom&quot;: 1.8}], [7, 18, 210, 367, 111, 8, &quot;Open the pop-up&quot;, {&quot;zoom&quot;: 1.7}], [8, 48, 1442, 45, 40, 0, &quot;Scroll, then Home&quot;, {&quot;scroll&quot;: 643}]]}"></div></div>
     <div class="links rv">
       <a href="https://www.figma.com/proto/LRH1DC8coj2SWRNdShwwEd/Local-Cafe-Prototype?node-id=1-948&amp;t=wNmGHuCRIsE6QLjT-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener"><span class="lk-k">Figma prototype</span>Try the Loko prototype yourself<i>&rarr;</i></a>

@@ -37,7 +37,7 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero is-centered">
   <div class="hero-bg" aria-hidden="true">
     <img src="img/grass-poster.jpg" alt="">
     <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg" autoplay muted loop playsinline></video>
@@ -59,13 +59,15 @@ try{var t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset
       </div>
     </div>
     <div class="hero-art" id="heroArt" aria-hidden="true">
-      <span class="chip c1">UX research</span>
-      <span class="chip c2">Product design</span>
-      <span class="chip c3">Storytelling</span>
-      <span class="chip c4">Visual craft</span>
-      <span class="chip c5">Prototyping</span>
       <img class="hero-logo" src="img/wt-logo.png" alt="" draggable="false">
-      <span class="fcursor"><svg viewBox="0 0 20 22"><path d="M2 1.5V17l4.2-3.8 2.8 6.4 2.6-1.1-2.7-6.3 5.7-.2Z"/></svg><b>Wenyi</b></span>
+      <div class="bugs" id="bugs">
+        <span class="bug-seed" data-kind="ladybug">UX research</span>
+        <span class="bug-seed" data-kind="butterfly">Product design</span>
+        <span class="bug-seed" data-kind="snail">Systems thinking</span>
+        <span class="bug-seed" data-kind="beetle">Visual craft</span>
+        <span class="bug-seed" data-kind="bee">Prototyping</span>
+        <span class="bug-seed" data-kind="dragonfly">AI workflows</span>
+      </div>
     </div>
   </div>
 </header>

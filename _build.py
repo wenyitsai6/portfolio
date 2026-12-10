@@ -278,7 +278,7 @@ REACH = """  <section id="contact" class="reach">
 # HOME
 # ═══════════════════════════════════════════════════════════════
 home = f"""
-<header class="hero">
+<header class="hero is-centered">
   <div class="hero-bg" aria-hidden="true">
     <img src="img/grass-poster.jpg" alt="">
     <video src="media/grass-loop.mp4" poster="img/grass-poster.jpg" autoplay muted loop playsinline></video>
@@ -300,13 +300,15 @@ home = f"""
       </div>
     </div>
     <div class="hero-art" id="heroArt" aria-hidden="true">
-      <span class="chip c1">UX research</span>
-      <span class="chip c2">Product design</span>
-      <span class="chip c3">Storytelling</span>
-      <span class="chip c4">Visual craft</span>
-      <span class="chip c5">Prototyping</span>
       <img class="hero-logo" src="img/wt-logo.png" alt="" draggable="false">
-      <span class="fcursor"><svg viewBox="0 0 20 22"><path d="M2 1.5V17l4.2-3.8 2.8 6.4 2.6-1.1-2.7-6.3 5.7-.2Z"/></svg><b>Wenyi</b></span>
+      <div class="bugs" id="bugs">
+        <span class="bug-seed" data-kind="ladybug">UX research</span>
+        <span class="bug-seed" data-kind="butterfly">Product design</span>
+        <span class="bug-seed" data-kind="snail">Systems thinking</span>
+        <span class="bug-seed" data-kind="beetle">Visual craft</span>
+        <span class="bug-seed" data-kind="bee">Prototyping</span>
+        <span class="bug-seed" data-kind="dragonfly">AI workflows</span>
+      </div>
     </div>
   </div>
 </header>
@@ -726,13 +728,13 @@ rvfb = """
     <div class="rc-top rv"><span><b>Design lead</b> · the whole project</span><span><b>Project manager</b> · Phase 3, research to real designs</span></div>
     <div class="rcs">
       <div class="rc rv"><span class="rc-k">Design leadership</span><h3>Led the outreach system from concept to printed pieces</h3>
-        <ul><li>Set the visual direction for bus, transit, banner, flyer, tote and stickers</li><li>Held every piece to three checks: <em>legible</em>, <em>realistic</em> to produce, tied to a real barrier</li><li>Presented the designs to RVFB's marketing team and leadership for feedback and approval</li></ul></div>
+        <ul><li>Set the visual direction for bus, transit, banner, flyer, tote and stickers, making each easy to read, realistic to produce and tied to a barrier from research</li><li>Made the physical products for the showcase: the tote, stickers, flyers and pole banner</li><li>Presented the designs to RVFB's marketing team and leadership for feedback and approval</li></ul></div>
       <div class="rc rv"><span class="rc-k">Research</span><h3>Grounded the work in what we observed</h3>
-        <ul><li>Field study walkthrough and photo documentation</li><li>Contributed to the cultural synthesis behind our segments</li><li>Ran an in-depth interview; reviewed the translated surveys</li></ul></div>
+        <ul><li>Field study walkthrough and photo documentation</li><li>Contributed to the cultural synthesis behind our segments</li><li>Ran in-depth interviews and rapid interviews; reviewed the translated surveys</li></ul></div>
       <div class="rc rv"><span class="rc-k">Recruitment</span><h3>Got the right people into the study</h3>
-        <ul><li>Designed the survey recruitment flyer</li><li>Kept 50+ partner organizations engaged: responses rose from 12 to 21 in a week</li><li>Moved interview scheduling to Calendly and confirmed every session</li></ul></div>
+        <ul><li>Designed the survey recruitment flyer</li><li>Managed interview scheduling, emails and communication with interviewees</li><li>Sent outreach emails to 50+ partner organizations: responses rose from 12 to 21 in a week</li></ul></div>
       <div class="rc rv"><span class="rc-k">Leadership</span><h3>Kept a four-person team shipping</h3>
-        <ul><li>Clear owners and deadlines every week; sponsor kept updated</li><li>Planned around my own travel so nothing stalled</li><li>Re-planned sessions after a no-show, two weeks before the showcase</li></ul></div>
+        <ul><li>Set clear owners and deadlines; kept our RVFB sponsor updated</li><li>Tracked progress in detail and wrote reflections on how the team was doing</li><li>Reported progress to the class TA</li><li>Led the team in Phase 3, moving from research into real designs</li></ul></div>
     </div>
 
     <h2 data-toc="Reflection">What I'd do differently</h2>
@@ -771,10 +773,19 @@ loko = """
 <div class="cs-hero t-loko">
   <div class="wrap">
     <div class="cs-cover">
-      <div class="phone-trio" aria-hidden="true">
-        <img src="img/loko/profile.webp" alt="" loading="eager">
-        <img src="img/loko/home.webp" alt="" loading="eager">
-        <img src="img/loko/collabs.webp" alt="" loading="eager">
+      <div class="lk-cover simple brand" id="lkCover" role="img" aria-label="Loko, connect with local businesses: the home screen on a phone, with a match between Grean Matcha and Floranda Flowers and the pop-up they planned together">
+        <div class="lkc-disc" aria-hidden="true"></div>
+        <div class="lkc-brand" aria-hidden="true">
+          <span class="lkc-word">Connect with local businesses</span>
+          <span class="lkc-pills"><span class="on">Cafe</span><span>Bakery</span><span>Florist</span><span>Pop-ups</span><span>Food truck</span><span>Artist</span></span>
+        </div>
+        <div class="lkc-stage">
+          <div class="lkc-phone front"><img src="img/loko/home.webp" alt="" loading="eager"></div>
+        </div>
+        <div class="lkc-chip match" style="--d:1.4"><span class="duo"><i>GM</i><i>FF</i></span>
+          <span><small>It's a match</small><b>Grean Matcha × Floranda Flowers</b></span><em>♥</em></div>
+        <div class="lkc-chip event" style="--d:1.1"><span class="date"><small>JUN</small><b>07</b></span>
+          <span><small>Planned together</small><b>Matcha &amp; Flowers Pop-up</b><span class="sub">10:00 AM – 2:00 PM</span></span></div>
       </div>
     </div>
     <div class="cs-intro">
@@ -827,17 +838,17 @@ loko = """
       <div><b>387</b><span>notes synthesized</span></div>
     </div>
 
-    <h3><i class="sx-n">01</i> Field study · I observed Mee Sum for an hour</h3>
-    <div class="lk-spots rv"><span class="on">Mee Sum <i>mine</i></span><span>Bulldog News</span><span>Cafe Allegro</span><span>Leon Coffee House</span></div>
+    <h3><i class="sx-n">01</i> Field study</h3>
+    <div class="lk-spots rv"><span class="on">Mee Sum</span><span>Bulldog News</span><span>Cafe Allegro</span><span>Leon Coffee House</span></div>
     <div class="lk-obs rv">
       <div class="lk-obs-col yes"><span class="lk-k">Ready for community</span>
         <ul><li>Students stayed close to an hour</li><li>Board games and comics</li><li>Warm and quiet enough to talk</li></ul></div>
       <div class="lk-obs-col no"><span class="lk-k">But no way to make it happen</span>
         <ul><li>No flyers on the walls</li><li>The cashier sweeping between orders</li><li>One staff member fluent in English</li></ul></div>
-      <p class="lk-obs-q">My field note: <b>“would be a good space for social events.”</b></p>
+      <p class="lk-obs-q">Field note: <b>“would be a good space for social events.”</b></p>
     </div>
 
-    <h3><i class="sx-n">02</i> Interviews · I wrote the guide and interviewed two owners</h3>
+    <h3><i class="sx-n">02</i> Interviews</h3>
     <div class="lk-ppl">
       <div class="lk-p rv"><span class="lk-k">Café co-owner · Grean Matcha</span>
         <blockquote><p>Time and capacity are probably the biggest challenges.</p></blockquote>
@@ -847,7 +858,7 @@ loko = """
         <div class="lk-tags"><i>Time</i><i>Money</i><i>Permits</i></div></div>
     </div>
 
-    <h3><i class="sx-n">03</i> Co-design · I designed the protocol and piloted it first</h3>
+    <h3><i class="sx-n">03</i> Co-design</h3>
     <div class="sx-proc rv">
       <div><span class="sx-k">Step 1</span><b>Pilot in class</b><span>I tested the protocol on classmates first.</span></div>
       <div class="bad"><span class="sx-k">It broke</span><ul><li>Grouping was unclear</li><li>Jargon got in the way</li><li>Role-play fell flat</li></ul></div>
@@ -876,7 +887,7 @@ loko = """
         <figcaption><b>Why customers come</b> · learning, familiarity, friends.</figcaption></figure>
     </div>
 
-    <h3><i class="sx-n">04</i> Synthesis · 387 notes became 6 findings and 5 recommendations</h3>
+    <h3><i class="sx-n">04</i> Synthesis</h3>
     <div class="shots two">
       <figure class="shot-fig rv"><a class="shot tall" href="img/loko/affinity.webp" data-zoom><img src="img/loko/affinity.webp" alt="Affinity diagram of research notes grouped into themes" loading="lazy"></a>
         <figcaption><b>Affinity diagram</b> · click to enlarge.</figcaption></figure>
@@ -919,7 +930,7 @@ loko = """
     </div>
 
     <p class="sx-eb">Key decision</p>
-    <h2 data-toc-skip>I proposed matching instead of searching</h2>
+    <h2 data-toc-skip>Matching, not just searching</h2>
     <div class="lk-flow rv">
       <div class="lk-flow-row old"><span class="lk-k">Searching today</span>
         <ol><li>Search</li><li>Vet</li><li>Cold message</li><li>Wait, often with no reply</li></ol></div>
@@ -1010,8 +1021,7 @@ loko = """
       </div>
     </div>
 
-    <p class="sx-eb">Prototype</p>
-    <h2 data-toc="Prototype">A high-fidelity prototype of the core flow</h2>
+    <h2 class="sx-eb" data-toc="Prototype">Prototype</h2>
     <div class="proto-stage rv"><div class="pdemo" data-demo="{LOKO_DEMO}"></div></div>
     <div class="links rv">
       <a href="https://www.figma.com/proto/LRH1DC8coj2SWRNdShwwEd/Local-Cafe-Prototype?node-id=1-948&amp;t=wNmGHuCRIsE6QLjT-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener"><span class="lk-k">Figma prototype</span>Try the Loko prototype yourself<i>&rarr;</i></a>
@@ -1536,13 +1546,12 @@ about = """
 # PLAYGROUND
 # ═══════════════════════════════════════════════════════════════
 playground = """
+<div class="pond-area" id="pondArea">
 <div class="cs-hero pg-hero">
   <div class="wrap wide">
     <span class="label">Play</span>
-    <h1>Making things for the fun of it</h1>
-    <p class="lede">Posters, social graphics, event branding and app prototypes: the work I make
-      outside of research, where I get to play with type, color and illustration. Drag the pieces
-      around, or click one to see it all.</p>
+    <h1>My playground</h1>
+    <p class="lede">Where my creative side gets to wander: color, type and visual ideas I love playing with.</p>
   </div>
 </div>
 
@@ -1554,6 +1563,8 @@ playground = """
       <button class="desk-tidy" id="deskTidy" type="button">Tidy up</button>
     </div>
 </section>
+</div>
+<script src="js/water.js" defer></script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
   <div class="lb-panel">
@@ -1662,20 +1673,15 @@ var WORK = [
 ];
 /* little things on the desk — draggable, purely decorative */
 var STICKERS = [
-  {id:'dumpling', html:'<img src="'+P+'stickers/dumpling.webp" alt="" draggable="false">',
-   cls:'stk', at:{x:72, y:1180, r:14}},
   {id:'logo', html:'<img src="img/wt-logo.png" alt="" draggable="false">',
-   cls:'stk logo', at:{x:88, y:24, r:-12}},
-  {id:'dumpling2', html:'<img src="'+P+'stickers/dumpling.webp" alt="" draggable="false">',
-   cls:'stk small', at:{x:10, y:1150, r:-24}}
+   cls:'stk logo', at:{x:88, y:24, r:-12}}
 ];
 
 (function(){
   var DUR=1600, still=matchMedia('(prefers-reduced-motion: reduce)').matches,
-      flat=function(){ return matchMedia('(max-width:860px)').matches; },
+      flat=function(){ return matchMedia('(max-width:860px) and (hover:none)').matches; },   /* touch phones: stacked list */
       desk=document.getElementById('desk'), cur=document.getElementById('cur'),
-      players=[], items=[], top=10, KEY='wt-play-desk-7', saved={};
-  try { saved=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e) {}
+      players=[], items=[], top=10, KEY='wt-play-desk-11', saved={};
 
   /* ── prints ── */
   WORK.forEach(function(g, gi){
@@ -1730,33 +1736,78 @@ var STICKERS = [
     it.x=x; it.y=y; it.r=r;
     it.el.style.left=x+'%'; it.el.style.top=y+'px'; it.el.style.setProperty('--r', r+'deg');
   }
+  /* three across when they fit side by side (pads and all), otherwise two at a time */
+  function cols(){
+    var p=desk.querySelector('.print'), W=desk.clientWidth;
+    return p&&3*p.offsetWidth*1.3+40<=W ? 3 : 2;
+  }
+  function gridAt(n){
+    var W=desk.clientWidth, o={}, by={}, y=60,
+        rows=n===3 ? [['officers','posters','emokin'],['love','eventure']]
+                   : [['officers','posters'],['emokin','love'],['eventure']],
+        cx=n===3 ? [[1/6,1/2,5/6],[1/3,2/3]] : [[1/4,3/4],[1/4,3/4],[1/2]];
+    items.forEach(function(it){ by[it.id]=it; });
+    rows.forEach(function(row, ri){
+      var h=0;
+      row.forEach(function(id, k){ var it=by[id]; if(!it) return;
+        var w=it.el.offsetWidth; h=Math.max(h, it.el.offsetHeight);
+        o[id]={x:(cx[ri][k]*W-w/2)/W*100, y:y, r:it.at.r}; });
+      y+=h+150;
+    });
+    var h1=document.querySelector('.pg-hero h1'), lg=by.logo;      /* the WT sticker sits right beside the title */
+    if(h1&&lg){ var rg=document.createRange(); rg.selectNodeContents(h1);
+      var tr=rg.getBoundingClientRect(), d=desk.getBoundingClientRect(), lw=lg.el.offsetWidth, lh=lg.el.offsetHeight;
+      o.logo={x:Math.min(tr.right-d.left+24, W-lw-10)/W*100, y:tr.bottom-d.top-lh-4, r:-12}; }   /* bottom level with the title, clear of the description */
+    items.forEach(function(it){ if(!o[it.id]) o[it.id]=it.at; });
+    return o;
+  }
+  var mode=null;                       /* each layout (3 across / 2 across) remembers its own arrangement */
+  function key(){ return KEY+'-'+mode; }
+  function load(){ try { saved=JSON.parse(localStorage.getItem(key()))||{}; } catch(e) { saved={}; } }
   function layout(fresh){
+    var n=cols(); if(n!==mode){ mode=n; load(); }
+    var auto=gridAt(n);
     items.forEach(function(it){
-      var s=!fresh&&saved[it.id];
-      place(it, s?s.x:it.at.x, s?s.y:it.at.y, s?s.r:it.at.r);
+      var s=!fresh&&saved[it.id], a=auto?auto[it.id]:it.at;
+      place(it, s?s.x:a.x, s?s.y:a.y, s?s.r:a.r);
       it.el.style.zIndex=s&&s.z?s.z:'';
       if(s&&s.z>top) top=s.z;
     });
   }
-  function save(){
-    var o={}; items.forEach(function(it){ o[it.id]={x:it.x, y:it.y, r:it.r, z:+it.el.style.zIndex||0}; });
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {}
+  /* the pond is as tall as the pieces need (no empty water below them) */
+  function fit(){
+    if(flat()){ desk.style.height=''; return; }
+    var m=0; items.forEach(function(it){ m=Math.max(m, it.el.offsetTop+it.el.offsetHeight); });
+    desk.style.height=Math.max(m+120, innerHeight-60, 560)+'px';
   }
-  layout(false);
+  function save(){
+    fit();
+    var o={}; items.forEach(function(it){ o[it.id]={x:it.x, y:it.y, r:it.r, z:+it.el.style.zIndex||0}; });
+    saved=o;
+    try { localStorage.setItem(key(), JSON.stringify(o)); } catch(e) {}
+  }
+  layout(false); fit();
+  addEventListener('resize', function(){                /* untouched pond: keep the grid in step with the window */
+    if(cols()!==mode || !Object.keys(saved).length){ layout(false); fit(); } });
+  addEventListener('load', fit); addEventListener('resize', fit); setTimeout(fit, 1200);
+  function settle(){ if(!Object.keys(saved).length){ layout(false); fit(); } }   /* fonts change the title's size */
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load', settle);
   document.getElementById('deskTidy').onclick=function(){
-    try { localStorage.removeItem(KEY); } catch(e) {}
+    try { localStorage.removeItem(key()); } catch(e) {}
     saved={}; top=10; desk.classList.add('tidying');
-    layout(true); setTimeout(function(){ desk.classList.remove('tidying'); },700);
+    layout(true); setTimeout(function(){ desk.classList.remove('tidying'); fit(); },700);
   };
 
   /* ── drag: pick up, tilt with the motion, settle where dropped ── */
   items.forEach(function(it){
-    var sx, sy, ox, oy, lx, moving=false, down=false, W, H;
+    var sx, sy, ox, oy, lx, moving=false, down=false, W, H, TOP;
     it.el.addEventListener('pointerdown', function(e){
       if(flat()||e.button>0) return;
       down=true; moving=false; sx=lx=e.clientX; sy=e.clientY;
-      var d=desk.getBoundingClientRect(), r=it.el.getBoundingClientRect();
-      W=d.width; H=d.height;
+      var d=desk.getBoundingClientRect(), r=it.el.getBoundingClientRect(),
+          A=document.getElementById('pondArea'), a=A?A.getBoundingClientRect():d;
+      W=d.width; H=d.height; TOP=a.top-d.top+8;          /* as high as the top of the pond */
       ox=it.el.offsetLeft; oy=it.el.offsetTop;
       it.el.setPointerCapture(e.pointerId);
     });
@@ -1766,8 +1817,10 @@ var STICKERS = [
       if(!moving){ if(Math.abs(dx)<5&&Math.abs(dy)<5) return;
         moving=true; it.el.classList.add('lifted'); it.el.style.zIndex=++top;
         if(cur) cur.classList.add('grabbing'); }
-      var nx=Math.max(-40, Math.min(W-it.el.offsetWidth+40, ox+dx)),
-          ny=Math.max(-20, Math.min(H-it.el.offsetHeight+20, oy+dy));
+      var ew=it.el.offsetWidth, eh=it.el.offsetHeight,
+          nx=Math.max(-ew*.35, Math.min(W-ew*.65, ox+dx)),
+          ny=Math.max(TOP, oy+dy);
+      if(ny+eh+140>desk.offsetHeight) desk.style.height=(ny+eh+140)+'px';   /* the pond grows as you go */
       it.el.style.left=(nx/W*100)+'%'; it.el.style.top=ny+'px';
       var tilt=Math.max(-14, Math.min(14, (e.clientX-lx)*0.9));
       it.el.style.setProperty('--tilt', tilt+'deg'); lx=e.clientX;
